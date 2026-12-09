@@ -1,61 +1,684 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мой сайт</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Предложка видео — Что посмотреть</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       min-height: 100vh;
+      background: radial-gradient(circle at top, #1f1438 0%, #0b0912 65%);
+      color: #f4f1ff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 28px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
-      background: #0d0b14;
-      color: #f3f0ff;
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 20px;
-    }
-    .card {
-      max-width: 520px;
-      width: 100%;
-      background: #171326;
-      border: 1px solid #3b2d63;
-      border-radius: 16px;
-      padding: 36px;
-      text-align: center;
-      box-shadow: 0 0 40px rgba(139, 92, 246, 0.18);
-    }
-    h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-      color: #c4b5fd;
-    }
-    p {
-      color: #a8a0c2;
-      line-height: 1.6;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 24px;
     }
-    .badge {
-      display: inline-block;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(139, 92, 246, 0.2);
-      border: 1px solid #8b5cf6;
-      color: #ddd6fe;
+
+    h1 {
+      font-size: 1.85rem;
+      color: #d8c8ff;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: #a49bc2;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .admin-btn {
+      background: rgba(168, 85, 247, 0.14);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .admin-btn:hover,
+    .admin-btn.active {
+      background: #9333ea;
+      color: #fff;
+      border-color: #a855f7;
+    }
+
+    .card {
+      background: rgba(23, 18, 38, 0.9);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #100c1c;
+      border: 1px solid #352759;
+      color: #f4f1ff;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #a855f7;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.94;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sort-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: #161124;
+      color: #b5accf;
+      border: 1px solid #2e224d;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
       font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #7e22ce;
+      color: #fff;
+      border-color: #a855f7;
+    }
+
+    .count-label {
+      color: #988eb8;
+      font-size: 0.9rem;
+    }
+
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .post {
+      background: rgba(21, 16, 36, 0.92);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .post-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ede9fe;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .post-desc {
+      color: #bdb4d8;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-link {
+      display: inline-block;
+      color: #c084fc;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+
+    .post-link:hover {
+      text-decoration: underline;
+    }
+
+    .post-meta {
+      font-size: 0.82rem;
+      color: #857ba6;
+    }
+
+    .post-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .like-btn {
+      min-width: 66px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid #4c2d82;
+      background: #1d1533;
+      color: #e9d5ff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .like-btn:hover {
+      border-color: #a855f7;
+      background: #2b1d4d;
+    }
+
+    .like-btn.liked {
+      background: #9333ea;
+      border-color: #c084fc;
+      color: #fff;
+    }
+
+    .del-btn {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.25);
+      color: #fca5a5;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    body.admin-mode .del-btn {
+      display: inline-block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 10, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: #171226;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal h2 {
+      font-size: 1.2rem;
+      color: #e9d5ff;
+      margin-bottom: 14px;
+    }
+
+    .modal input {
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: #9333ea;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #271e3d;
+      color: #cfc6ea;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      min-height: 20px;
+    }
+
+    .msg.error { color: #f87171; }
+    .msg.ok { color: #86efac; }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: #988eb8;
+      background: rgba(21, 16, 36, 0.6);
+      border-radius: 14px;
+      border: 1px dashed rgba(139, 92, 246, 0.25);
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .post {
+        flex-direction: column;
+      }
+      .post-actions {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Сайт работает 24/7</h1>
-    <p>Страница успешно запущена на бесплатном хостинге GitHub Pages. Позже этот текст и дизайн можно заменить на что угодно.</p>
-    <span class="badge">Статус: Онлайн</span>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Предложка видео для YouTube</h1>
+        <p class="subtitle">Предлагайте идеи, видео или темы — голосуйте лайками за лучшее</p>
+      </div>
+      <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
+    </header>
+
+    <form class="card" id="ideaForm">
+      <div class="form-grid">
+        <div>
+          <input type="text" id="authorInput" placeholder="Ваш ник (необязательно)" maxlength="40" />
+        </div>
+        <div>
+          <input type="text" id="titleInput" placeholder="Название видео или идеи *" maxlength="120" required />
+        </div>
+        <div class="full">
+          <input type="url" id="linkInput" placeholder="Ссылка на YouTube (необязательно, https://...)" />
+        </div>
+        <div class="full">
+          <textarea id="descInput" placeholder="Почему стоит снять/посмотреть это? *" maxlength="500" required></textarea>
+        </div>
+      </div>
+      <button class="submit-btn" id="submitBtn" type="submit">Отправить предложение</button>
+      <div class="msg" id="formMsg"></div>
+    </form>
+
+    <div class="toolbar">
+      <div class="sort-tabs">
+        <button class="tab-btn active" id="sortLikesBtn" type="button">🔥 Топ по лайкам</button>
+        <button class="tab-btn" id="sortNewBtn" type="button">🕒 Новые</button>
+      </div>
+      <div class="count-label" id="countLabel">Загрузка...</div>
+    </div>
+
+    <div class="feed" id="feed"></div>
   </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <form class="modal" id="authForm">
+      <h2>Вход администратора</h2>
+      <input type="email" id="adminEmail" placeholder="Email аккаунта" required />
+      <input type="password" id="adminPass" placeholder="Пароль" required />
+      <div class="msg" id="authMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeModalBtn">Отмена</button>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">Войти</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      doc,
+      updateDoc,
+      deleteDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnT1P9lctKLrSzD5REm_S5PNyypqD0vtI",
+      authDomain: "my-site-9b996.firebaseapp.com",
+      projectId: "my-site-9b996",
+      storageBucket: "my-site-9b996.firebasestorage.app",
+      messagingSenderId: "872323690367",
+      appId: "1:872323690367:web:7a2679262a0d26a371344a",
+      measurementId: "G-SV3LQTP3TD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const ideasRef = collection(db, "youtube_ideas");
+
+    const ideaForm = document.getElementById("ideaForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formMsg = document.getElementById("formMsg");
+    const feedEl = document.getElementById("feed");
+    const countLabel = document.getElementById("countLabel");
+    const sortLikesBtn = document.getElementById("sortLikesBtn");
+    const sortNewBtn = document.getElementById("sortNewBtn");
+    const adminToggleBtn = document.getElementById("adminToggleBtn");
+
+    const authModal = document.getElementById("authModal");
+    const authForm = document.getElementById("authForm");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const authMsg = document.getElementById("authMsg");
+
+    let allIdeas = [];
+    let sortMode = "likes";
+    let isLoggedIn = false;
+
+    const LIKED_KEY = "yt_predlozhka_liked_v1";
+    const getLikedIds = () => {
+      try {
+        return JSON.parse(localStorage.getItem(LIKED_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    };
+    const saveLikedIds = (arr) => {
+      localStorage.setItem(LIKED_KEY, JSON.stringify(arr));
+    };
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isSafeUrl(url = "") {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      isLoggedIn = Boolean(user);
+      document.body.classList.toggle("admin-mode", isLoggedIn);
+      adminToggleBtn.classList.toggle("active", isLoggedIn);
+      adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
+    });
+
+    function renderFeed() {
+      const likedIds = getLikedIds();
+      const sorted = [...allIdeas].sort((a, b) => {
+        if (sortMode === "likes") {
+          const diff = (b.likes || 0) - (a.likes || 0);
+          if (diff !== 0) return diff;
+        }
+        const timeA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const timeB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return timeB - timeA;
+      });
+
+      countLabel.textContent = `Предложений: ${sorted.length}`;
+
+      if (!sorted.length) {
+        feedEl.innerHTML = `<div class="empty">Пока предложений нет. Будьте первым — напишите идею выше!</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = sorted.map((item) => {
+        const liked = likedIds.includes(item.id);
+        const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
+        const dateText = item.createdAt?.toDate
+          ? item.createdAt.toDate().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+          : "только что";
+
+        return `
+          <article class="post" data-id="${item.id}">
+            <div>
+              <div class="post-title">${escapeHtml(item.title)}</div>
+              <div class="post-desc">${escapeHtml(item.desc)}</div>
+              ${safeLink ? `<a class="post-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Открыть ссылку</a><br>` : ""}
+              <div class="post-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${dateText}</div>
+            </div>
+            <div class="post-actions">
+              <button class="like-btn ${liked ? "liked" : ""}" data-like-id="${item.id}" type="button">
+                ♥ ${item.likes || 0}
+              </button>
+              <button class="del-btn" data-del-id="${item.id}" type="button">Удалить</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    onSnapshot(ideasRef, (snapshot) => {
+      allIdeas = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderFeed();
+    }, (err) => {
+      feedEl.innerHTML = `<div class="empty">Ошибка загрузки базы: ${escapeHtml(err.message)}</div>`;
+    });
+
+    ideaForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      formMsg.textContent = "";
+      formMsg.className = "msg";
+
+      const author = document.getElementById("authorInput").value.trim().slice(0, 40) || "Аноним";
+      const title = document.getElementById("titleInput").value.trim().slice(0, 120);
+      const link = document.getElementById("linkInput").value.trim().slice(0, 300);
+      const desc = document.getElementById("descInput").value.trim().slice(0, 500);
+
+      if (!title || !desc) {
+        formMsg.textContent = "Заполните название и описание предложения.";
+        formMsg.className = "msg error";
+        return;
+      }
+
+      if (link && !isSafeUrl(link)) {
+        formMsg.textContent = "Ссылка должна начинаться с https:// или http://";
+        formMsg.className = "msg error";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        await addDoc(ideasRef, {
+          author,
+          title,
+          link,
+          desc,
+          likes: 0,
+          createdAt: serverTimestamp()
+        });
+        ideaForm.reset();
+        formMsg.textContent = "Предложение добавлено!";
+        formMsg.className = "msg ok";
+      } catch (err) {
+        formMsg.textContent = "Не удалось отправить: " + err.message;
+        formMsg.className = "msg error";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    feedEl.addEventListener("click", async (e) => {
+      const likeBtn = e.target.closest("[data-like-id]");
+      if (likeBtn) {
+        const id = likeBtn.getAttribute("data-like-id");
+        const likedIds = getLikedIds();
+        const alreadyLiked = likedIds.includes(id);
+        const delta = alreadyLiked ? -1 : 1;
+
+        const nextLiked = alreadyLiked
+          ? likedIds.filter((x) => x !== id)
+          : [...likedIds, id];
+        saveLikedIds(nextLiked);
+
+        try {
+          await updateDoc(doc(db, "youtube_ideas", id), {
+            likes: increment(delta)
+          });
+        } catch (err) {
+          console.error(err);
+        }
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-del-id]");
+      if (delBtn && isLoggedIn) {
+        const id = delBtn.getAttribute("data-del-id");
+        try {
+          await deleteDoc(doc(db, "youtube_ideas", id));
+        } catch (err) {
+          alert("Ошибка удаления: " + err.message);
+        }
+      }
+    });
+
+    sortLikesBtn.addEventListener("click", () => {
+      sortMode = "likes";
+      sortLikesBtn.classList.add("active");
+      sortNewBtn.classList.remove("active");
+      renderFeed();
+    });
+
+    sortNewBtn.addEventListener("click", () => {
+      sortMode = "new";
+      sortNewBtn.classList.add("active");
+      sortLikesBtn.classList.remove("active");
+      renderFeed();
+    });
+
+    adminToggleBtn.addEventListener("click", async () => {
+      if (isLoggedIn) {
+        await signOut(auth);
+        return;
+      }
+      authMsg.textContent = "";
+      authForm.reset();
+      authModal.classList.add("open");
+    });
+
+    closeModalBtn.addEventListener("click", () => {
+      authModal.classList.remove("open");
+    });
+
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) {
+        authModal.classList.remove("open");
+      }
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authMsg.textContent = "";
+      authMsg.className = "msg";
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        authModal.classList.remove("open");
+      } catch (err) {
+        authMsg.textContent = "Ошибка входа: проверьте email и пароль.";
+        authMsg.className = "msg error";
+      }
+    });
+  </script>
 </body>
 </html>
