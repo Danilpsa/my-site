@@ -405,25 +405,6 @@
       color: #fff;
     }
 
-    .comment-toggle-btn {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      background: rgba(29, 21, 51, 0.8);
-      color: #d8b4fe;
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: 0.18s;
-    }
-
-    .comment-toggle-btn:hover,
-    .comment-toggle-btn.open {
-      background: rgba(126, 34, 206, 0.35);
-      border-color: #c084fc;
-      color: #fff;
-    }
-
     .del-btn {
       display: none;
       padding: 6px 11px;
@@ -439,11 +420,44 @@
       display: inline-block;
     }
 
+    .entry-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(139, 92, 246, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .leave-comment-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      background: rgba(126, 34, 206, 0.18);
+      color: #e9d5ff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .leave-comment-btn:hover,
+    .leave-comment-btn.open {
+      background: #9333ea;
+      border-color: #c084fc;
+      color: #fff;
+    }
+
     .comments-panel {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(139, 92, 246, 0.18);
     }
 
     .comments-panel.open {
@@ -484,10 +498,10 @@
     }
 
     .comment-text {
-      font-size: 0.9rem;
-      color: #e2dcf5;
+      font-size: 0.92rem;
+      color: #ebe6fa;
       margin-top: 3px;
-      line-height: 1.42;
+      line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -510,24 +524,24 @@
 
     .comment-form {
       display: grid;
-      grid-template-columns: 180px 1fr auto;
+      grid-template-columns: 185px 1fr auto;
       gap: 8px;
       align-items: center;
     }
 
     .comment-form input {
-      padding: 9px 11px;
-      font-size: 0.88rem;
+      padding: 10px 12px;
+      font-size: 0.9rem;
     }
 
     .comment-send-btn {
-      padding: 9px 14px;
+      padding: 10px 16px;
       border-radius: 10px;
       border: none;
-      background: #9333ea;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
       color: #fff;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -658,7 +672,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Видео с предложкой, посты, лайки и комментарии под каждым предложением</p>
+        <p class="subtitle">Видео с предложкой, посты, лайки и комментарии под каждым видео</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
@@ -813,8 +827,8 @@
     let isLoggedIn = false;
 
     const openComments = new Set();
-    const commentsCache = new Map(); // ключ: `${colName}:${itemId}` -> массив комментариев
-    const commentListeners = new Map(); // ключ: `${colName}:${itemId}` -> unsubscribe
+    const commentsCache = new Map();
+    const commentListeners = new Map();
 
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
@@ -1031,13 +1045,13 @@
       const comments = commentsCache.get(key) || [];
 
       if (countEl) {
-        countEl.textContent = comments.length;
+        countEl.textContent = comments.length > 0 ? `(${comments.length})` : "";
       }
 
       if (!listEl) return;
 
       if (!comments.length) {
-        listEl.innerHTML = `<div class="comment-empty">Комментариев пока нет. Напишите первый!</div>`;
+        listEl.innerHTML = `<div class="comment-empty">Комментариев пока нет — напишите что-нибудь первым!</div>`;
         return;
       }
 
@@ -1060,20 +1074,29 @@
       `).join("");
     }
 
-    function buildCommentsHtml(colName, itemId) {
+    function buildFooterAndCommentsHtml(colName, itemId, placeholderText) {
       const key = `${colName}:${itemId}`;
       const isOpen = openComments.has(key);
       const cached = commentsCache.get(key);
-      const countText = cached ? cached.length : "💬";
+      const countBadge = cached && cached.length > 0 ? `(${cached.length})` : "";
 
       return `
+        <div class="entry-footer">
+          <button
+            class="leave-comment-btn ${isOpen ? "open" : ""}"
+            data-toggle-comments="${key}"
+            type="button"
+          >
+            💬 Оставить комментарий <span data-comment-count="${key}">${countBadge}</span>
+          </button>
+        </div>
         <div class="comments-panel ${isOpen ? "open" : ""}" data-comments-panel="${key}">
           <div class="comments-list" data-comments-list="${key}">
             ${cached ? "" : `<div class="comment-empty">Загрузка комментариев...</div>`}
           </div>
           <form class="comment-form" data-comment-form="${key}" data-col="${colName}" data-item-id="${itemId}">
             <input type="text" name="author" placeholder="Ваш ник (необязательно)" maxlength="40" />
-            <input type="text" name="text" placeholder="Написать комментарий..." maxlength="500" required />
+            <input type="text" name="text" placeholder="${placeholderText}" maxlength="500" required />
             <button type="submit" class="comment-send-btn">Отправить</button>
           </form>
           <div class="comment-status" data-comment-status="${key}"></div>
@@ -1097,9 +1120,6 @@
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
-          const key = `youtube_ideas:${item.id}`;
-          const isOpen = openComments.has(key);
-          const cachedComments = commentsCache.get(key);
 
           const thumbHtml = thumbUrl
             ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
@@ -1121,13 +1141,10 @@
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
                   </button>
-                  <button class="comment-toggle-btn ${isOpen ? "open" : ""}" data-toggle-comments="youtube_ideas:${item.id}" type="button">
-                    💬 <span data-comment-count="${key}">${cachedComments ? cachedComments.length : ""}</span>
-                  </button>
                   <button class="del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildCommentsHtml("youtube_ideas", item.id)}
+              ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео или оставьте комментарий...")}
             </article>
           `;
         }).join("");
@@ -1150,9 +1167,6 @@
           const liked = likedIds.includes(item.id);
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
-          const key = `youtube_posts:${item.id}`;
-          const isOpen = openComments.has(key);
-          const cachedComments = commentsCache.get(key);
 
           return `
             <article class="entry-shell" data-id="${item.id}">
@@ -1167,13 +1181,10 @@
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
                   </button>
-                  <button class="comment-toggle-btn ${isOpen ? "open" : ""}" data-toggle-comments="youtube_posts:${item.id}" type="button">
-                    💬 <span data-comment-count="${key}">${cachedComments ? cachedComments.length : ""}</span>
-                  </button>
                   <button class="del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildCommentsHtml("youtube_posts", item.id)}
+              ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту...")}
             </article>
           `;
         }).join("");
@@ -1389,7 +1400,7 @@
 
       if (!text) {
         if (statusEl) {
-          statusEl.textContent = "Введите текст комментария.";
+          statusEl.textContent = "Напишите текст комментария.";
           statusEl.className = "comment-status error";
         }
         return;
