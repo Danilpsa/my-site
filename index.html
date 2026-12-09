@@ -175,7 +175,7 @@
       grid-column: 1 / -1;
     }
 
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       background: #100b1d;
       border: 1px solid #352759;
@@ -188,7 +188,7 @@
       transition: border-color 0.2s;
     }
 
-    input:focus, textarea:focus {
+    input:focus, textarea:focus, select:focus {
       border-color: #a855f7;
     }
 
@@ -405,18 +405,30 @@
       color: #fff;
     }
 
-    .del-btn {
+    .mod-btn {
       display: none;
       padding: 6px 11px;
       border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
+    }
+
+    .del-btn {
       border: 1px solid rgba(239, 68, 68, 0.45);
       background: rgba(127, 29, 29, 0.25);
       color: #fca5a5;
-      font-size: 0.8rem;
-      cursor: pointer;
     }
 
-    body.admin-mode .del-btn {
+    .ban-btn {
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(120, 53, 15, 0.28);
+      color: #fcd34d;
+    }
+
+    body.admin-mode .mod-btn {
       display: inline-block;
     }
 
@@ -506,8 +518,27 @@
       word-break: break-word;
     }
 
-    .comment-del-btn {
+    .comment-mod-actions {
       display: none;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    body.admin-mode .comment-mod-actions {
+      display: flex;
+    }
+
+    .comment-mute-btn {
+      background: rgba(120, 53, 15, 0.32);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .comment-del-btn {
       background: rgba(127, 29, 29, 0.28);
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fca5a5;
@@ -515,11 +546,6 @@
       padding: 2px 7px;
       font-size: 0.76rem;
       cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    body.admin-mode .comment-del-btn {
-      display: inline-block;
     }
 
     .comment-form {
@@ -581,7 +607,7 @@
 
     .modal {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: #171226;
       border: 1px solid rgba(168, 85, 247, 0.4);
       border-radius: 16px;
@@ -592,11 +618,26 @@
     .modal h2 {
       font-size: 1.2rem;
       color: #e9d5ff;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
-    .modal input {
-      margin-bottom: 10px;
+    .modal-desc {
+      font-size: 0.88rem;
+      color: #b5accf;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .modal label {
+      display: block;
+      font-size: 0.82rem;
+      color: #c4b5fd;
+      margin-bottom: 6px;
+    }
+
+    .modal input,
+    .modal select {
+      margin-bottom: 12px;
     }
 
     .modal-actions {
@@ -616,6 +657,11 @@
 
     .btn-primary {
       background: #9333ea;
+      color: #fff;
+    }
+
+    .btn-warn {
+      background: #d97706;
       color: #fff;
     }
 
@@ -661,6 +707,9 @@
         width: 100%;
         justify-content: space-between;
       }
+      .mod-btn {
+        width: auto;
+      }
       .comment-form {
         grid-template-columns: 1fr;
       }
@@ -672,7 +721,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Видео с предложкой, посты, лайки, комментарии и антиспам-защита</p>
+        <p class="subtitle">Предложка видео, посты, лайки, комментарии и модерация</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
@@ -749,6 +798,7 @@
     <div class="feed" id="feed"></div>
   </div>
 
+  <!-- Модалка входа администратора -->
   <div class="modal-backdrop" id="authModal">
     <form class="modal" id="authForm">
       <h2>Вход администратора</h2>
@@ -762,6 +812,21 @@
     </form>
   </div>
 
+  <!-- Модалка выбора срока бана / мута -->
+  <div class="modal-backdrop" id="punishModal">
+    <form class="modal" id="punishForm">
+      <h2 id="punishTitle">Выдать наказание</h2>
+      <p class="modal-desc" id="punishDesc"></p>
+      <label for="punishDuration">Выберите срок:</label>
+      <select id="punishDuration"></select>
+      <div class="msg" id="punishMsg"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closePunishBtn">Отмена</button>
+        <button type="submit" class="btn-warn" id="confirmPunishBtn">Применить</button>
+      </div>
+    </form>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -770,6 +835,7 @@
       addDoc,
       onSnapshot,
       doc,
+      setDoc,
       updateDoc,
       deleteDoc,
       increment,
@@ -798,6 +864,7 @@
 
     const videosRef = collection(db, "youtube_ideas");
     const postsRef = collection(db, "youtube_posts");
+    const bansRef = collection(db, "moderation_bans");
 
     const tabVideosBtn = document.getElementById("tabVideosBtn");
     const tabPostsBtn = document.getElementById("tabPostsBtn");
@@ -820,17 +887,27 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const authMsg = document.getElementById("authMsg");
 
+    const punishModal = document.getElementById("punishModal");
+    const punishForm = document.getElementById("punishForm");
+    const punishTitle = document.getElementById("punishTitle");
+    const punishDesc = document.getElementById("punishDesc");
+    const punishDurationSelect = document.getElementById("punishDuration");
+    const punishMsg = document.getElementById("punishMsg");
+    const closePunishBtn = document.getElementById("closePunishBtn");
+    const confirmPunishBtn = document.getElementById("confirmPunishBtn");
+
     let activeSection = "videos";
     let sortMode = "likes";
     let allVideos = [];
     let allPosts = [];
+    let activeBans = new Map(); // ключ: `video:${nick}` или `mute:${nick}` -> { untilMs, label }
     let isLoggedIn = false;
+    let pendingPunish = null; // { type: 'ban' | 'mute', author: string }
 
     const openComments = new Set();
     const commentsCache = new Map();
     const commentListeners = new Map();
 
-    // Антиспам настройки (в секундах)
     const ENTRY_COOLDOWN_SEC = 20;
     const COMMENT_COOLDOWN_SEC = 10;
     const LIKE_COOLDOWN_MS = 350;
@@ -841,8 +918,22 @@
     let lastEntryFingerprint = "";
     let lastCommentFingerprint = "";
 
+    const CLIENT_ID_KEY = "yt_hub_client_id_v1";
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
+
+    const BAN_OPTIONS = [
+      { value: "1d", label: "На 1 день", ms: 24 * 60 * 60 * 1000 },
+      { value: "7d", label: "На 1 неделю", ms: 7 * 24 * 60 * 60 * 1000 },
+      { value: "30d", label: "На 1 месяц", ms: 30 * 24 * 60 * 60 * 1000 },
+      { value: "perm", label: "Навсегда", ms: 100 * 365 * 24 * 60 * 60 * 1000 }
+    ];
+
+    const MUTE_OPTIONS = [
+      { value: "1h", label: "На 1 час", ms: 60 * 60 * 1000 },
+      { value: "1d", label: "На 1 день", ms: 24 * 60 * 60 * 1000 },
+      { value: "7d", label: "На 1 неделю", ms: 7 * 24 * 60 * 60 * 1000 }
+    ];
 
     const BLOCKED_SHORTENERS = new Set([
       "bit.ly", "www.bit.ly",
@@ -853,6 +944,58 @@
       "rb.gy", "www.rb.gy",
       "is.gd", "www.is.gd"
     ]);
+
+    function getClientId() {
+      let id = localStorage.getItem(CLIENT_ID_KEY);
+      if (!id) {
+        id = "u_" + Math.random().toString(36).slice(2, 12);
+        localStorage.setItem(CLIENT_ID_KEY, id);
+      }
+      return id;
+    }
+
+    const clientId = getClientId();
+
+    function normalizeAuthorKey(author = "") {
+      return String(author || "Аноним").trim().toLowerCase().slice(0, 40) || "аноним";
+    }
+
+    function makeDocId(prefix, key) {
+      const safe = encodeURIComponent(key).replace(/%/g, "_").slice(0, 120);
+      return `${prefix}_${safe}`;
+    }
+
+    function formatRemaining(untilMs) {
+      const diffMs = untilMs - Date.now();
+      if (diffMs <= 0) return "";
+      const mins = Math.ceil(diffMs / 60000);
+      if (mins < 60) return `${mins} мин.`;
+      const hours = Math.ceil(diffMs / 3600000);
+      if (hours < 48) return `${hours} ч.`;
+      const days = Math.ceil(diffMs / 86400000);
+      return `${days} дн.`;
+    }
+
+    function getActivePunishment(type, author = "") {
+      const prefix = type === "ban" ? "video" : "mute";
+      const now = Date.now();
+      const authorKey = normalizeAuthorKey(author);
+      const candidates = [
+        `${prefix}:nick:${authorKey}`,
+        `${prefix}:client:${clientId}`
+      ];
+      if (authorKey === "аноним") {
+        candidates.push(`${prefix}:nick:аноним`);
+      }
+
+      for (const k of candidates) {
+        const entry = activeBans.get(k);
+        if (entry && entry.untilMs > now) {
+          return entry;
+        }
+      }
+      return null;
+    }
 
     const getLiked = (key) => {
       try {
@@ -1080,23 +1223,34 @@
         return;
       }
 
-      listEl.innerHTML = comments.map((c) => `
-        <div class="comment-item">
-          <div>
-            <span class="comment-author">${escapeHtml(c.author || "Аноним")}</span>
-            <span class="comment-time">${formatDate(c.createdAt)}</span>
-            <div class="comment-text">${escapeHtml(c.text)}</div>
+      listEl.innerHTML = comments.map((c) => {
+        const authorName = c.author || "Аноним";
+        return `
+          <div class="comment-item">
+            <div>
+              <span class="comment-author">${escapeHtml(authorName)}</span>
+              <span class="comment-time">${formatDate(c.createdAt)}</span>
+              <div class="comment-text">${escapeHtml(c.text)}</div>
+            </div>
+            <div class="comment-mod-actions">
+              <button
+                class="comment-mute-btn"
+                type="button"
+                data-open-punish="mute"
+                data-punish-author="${escapeHtml(authorName)}"
+              >Замутить</button>
+              <button
+                class="comment-del-btn"
+                type="button"
+                title="Удалить комментарий"
+                data-del-comment-col="${colName}"
+                data-del-comment-item="${itemId}"
+                data-del-comment-id="${c.id}"
+              >×</button>
+            </div>
           </div>
-          <button
-            class="comment-del-btn"
-            type="button"
-            title="Удалить комментарий"
-            data-del-comment-col="${colName}"
-            data-del-comment-item="${itemId}"
-            data-del-comment-id="${c.id}"
-          >×</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function buildFooterAndCommentsHtml(colName, itemId, placeholderText) {
@@ -1145,6 +1299,7 @@
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
+          const authorName = item.author || "Аноним";
 
           const thumbHtml = thumbUrl
             ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
@@ -1160,13 +1315,14 @@
                   <div class="item-title">${escapeHtml(item.title)}</div>
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
-                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+                  <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
                   </button>
-                  <button class="del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn ban-btn" data-open-punish="ban" data-punish-author="${escapeHtml(authorName)}" type="button">Забанить</button>
+                  <button class="mod-btn del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео или оставьте комментарий...")}
@@ -1192,6 +1348,7 @@
           const liked = likedIds.includes(item.id);
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
+          const authorName = item.author || "Аноним";
 
           return `
             <article class="entry-shell" data-id="${item.id}">
@@ -1200,13 +1357,13 @@
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
                   <div class="item-text">${escapeHtml(item.text)}</div>
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
-                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+                  <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
                   </button>
-                  <button class="del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту...")}
@@ -1239,6 +1396,91 @@
       }
     });
 
+    onSnapshot(bansRef, (snapshot) => {
+      const nextMap = new Map();
+      snapshot.docs.forEach((d) => {
+        const data = d.data();
+        if (data.key && typeof data.untilMs === "number") {
+          nextMap.set(data.key, {
+            untilMs: data.untilMs,
+            label: data.label || ""
+          });
+        }
+      });
+      activeBans = nextMap;
+    }, (err) => {
+      console.error("Bans listener error:", err);
+    });
+
+    function openPunishModal(type, author) {
+      if (!isLoggedIn) return;
+      pendingPunish = { type, author: author || "Аноним" };
+      punishMsg.textContent = "";
+      punishMsg.className = "msg";
+
+      const isBan = type === "ban";
+      const options = isBan ? BAN_OPTIONS : MUTE_OPTIONS;
+
+      punishTitle.textContent = isBan ? "Забанить на отправку видео" : "Замутить в комментариях";
+      punishDesc.textContent = isBan
+        ? `Пользователь «${pendingPunish.author}» не сможет отправлять видео до окончания срока.`
+        : `Пользователь «${pendingPunish.author}» не сможет писать комментарии до окончания срока.`;
+
+      punishDurationSelect.innerHTML = options
+        .map((opt) => `<option value="${opt.value}">${opt.label}</option>`)
+        .join("");
+
+      punishModal.classList.add("open");
+    }
+
+    closePunishBtn.addEventListener("click", () => {
+      punishModal.classList.remove("open");
+      pendingPunish = null;
+    });
+
+    punishModal.addEventListener("click", (e) => {
+      if (e.target === punishModal) {
+        punishModal.classList.remove("open");
+        pendingPunish = null;
+      }
+    });
+
+    punishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isLoggedIn || !pendingPunish) return;
+
+      const { type, author } = pendingPunish;
+      const isBan = type === "ban";
+      const options = isBan ? BAN_OPTIONS : MUTE_OPTIONS;
+      const chosen = options.find((o) => o.value === punishDurationSelect.value) || options[0];
+      const untilMs = Date.now() + chosen.ms;
+
+      confirmPunishBtn.disabled = true;
+      punishMsg.textContent = "";
+      punishMsg.className = "msg";
+
+      try {
+        const prefix = isBan ? "video" : "mute";
+        const nickKey = `${prefix}:nick:${normalizeAuthorKey(author)}`;
+        await setDoc(doc(db, "moderation_bans", makeDocId("nick", nickKey)), {
+          key: nickKey,
+          type,
+          targetAuthor: author,
+          label: chosen.label,
+          untilMs,
+          updatedAt: serverTimestamp()
+        });
+
+        punishModal.classList.remove("open");
+        pendingPunish = null;
+      } catch (err) {
+        punishMsg.textContent = "Ошибка сохранения: " + err.message;
+        punishMsg.className = "msg error";
+      } finally {
+        confirmPunishBtn.disabled = false;
+      }
+    });
+
     videoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("videoMsg");
@@ -1246,17 +1488,25 @@
       msgEl.textContent = "";
       msgEl.className = "msg";
 
+      const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
+      const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
+      const rawLink = document.getElementById("videoLink").value.trim().slice(0, 200);
+      const desc = document.getElementById("videoDesc").value.trim().slice(0, 600);
+
+      const banInfo = getActivePunishment("ban", author);
+      if (banInfo) {
+        const rem = formatRemaining(banInfo.untilMs);
+        msgEl.textContent = `Вам запрещено отправлять видео${rem ? ` (осталось примерно ${rem})` : ""}.`;
+        msgEl.className = "msg error";
+        return;
+      }
+
       const waitSec = checkCooldown(lastEntryAt, ENTRY_COOLDOWN_SEC);
       if (waitSec > 0) {
         msgEl.textContent = `Антиспам: подождите ${waitSec} сек. перед следующей отправкой.`;
         msgEl.className = "msg error";
         return;
       }
-
-      const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
-      const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
-      const rawLink = document.getElementById("videoLink").value.trim().slice(0, 200);
-      const desc = document.getElementById("videoDesc").value.trim().slice(0, 600);
 
       if (!title || !rawLink) {
         msgEl.textContent = "Укажите название и ссылку на видео YouTube.";
@@ -1379,6 +1629,14 @@
     });
 
     feedEl.addEventListener("click", async (e) => {
+      const punishBtn = e.target.closest("[data-open-punish]");
+      if (punishBtn && isLoggedIn) {
+        const type = punishBtn.getAttribute("data-open-punish");
+        const author = punishBtn.getAttribute("data-punish-author") || "Аноним";
+        openPunishModal(type, author);
+        return;
+      }
+
       const toggleBtn = e.target.closest("[data-toggle-comments]");
       if (toggleBtn) {
         const key = toggleBtn.getAttribute("data-toggle-comments");
@@ -1468,6 +1726,16 @@
       if (statusEl) {
         statusEl.textContent = "";
         statusEl.className = "comment-status";
+      }
+
+      const muteInfo = getActivePunishment("mute", author);
+      if (muteInfo) {
+        const rem = formatRemaining(muteInfo.untilMs);
+        if (statusEl) {
+          statusEl.textContent = `Вы замучены в комментариях${rem ? ` (осталось примерно ${rem})` : ""}.`;
+          statusEl.className = "comment-status error";
+        }
+        return;
       }
 
       const waitSec = checkCooldown(lastCommentAt, COMMENT_COOLDOWN_SEC);
