@@ -492,6 +492,76 @@
       grid-column: 1 / -1;
     }
 
+    .field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .photo-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #100b1d;
+      border: 1px dashed rgba(168, 85, 247, 0.42);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .photo-pick-btn {
+      background: rgba(147, 51, 234, 0.24);
+      color: #f3e8ff;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .photo-pick-btn:hover {
+      background: #9333ea;
+      color: #fff;
+    }
+
+    .photo-clear-btn {
+      background: rgba(127, 29, 29, 0.28);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .photo-clear-btn.visible {
+      display: inline-block;
+    }
+
+    .photo-hint {
+      font-size: 0.8rem;
+      color: #9e93c4;
+    }
+
+    .char-counter {
+      align-self: flex-end;
+      font-size: 0.76rem;
+      color: #8d82b0;
+      transition: color 0.15s ease;
+    }
+
+    .char-counter.near {
+      color: #fbbf24;
+    }
+
+    .char-counter.limit {
+      color: #f87171;
+      font-weight: 600;
+    }
+
     input, textarea, select {
       width: 100%;
       background: #100b1d;
@@ -540,6 +610,12 @@
       flex-shrink: 0;
     }
 
+    .preview-box.post-photo-preview img {
+      width: 140px;
+      height: 96px;
+      aspect-ratio: auto;
+    }
+
     .preview-caption {
       font-size: 0.86rem;
       color: #c4b5fd;
@@ -548,6 +624,28 @@
     .preview-caption.dup-warn {
       color: #fca5a5;
       font-weight: 600;
+    }
+
+    .post-photo-wrap {
+      margin: 6px 0 10px;
+    }
+
+    .post-photo-link {
+      display: inline-block;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      background: #120d21;
+      max-width: 100%;
+    }
+
+    .post-photo-img {
+      display: block;
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
     }
 
     .submit-btn {
@@ -775,6 +873,11 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
+    }
+
+    .post-body-col {
+      flex: 1;
+      min-width: 0;
     }
 
     .thumb-wrap {
@@ -1044,6 +1147,12 @@
       cursor: pointer;
     }
 
+    .comment-form-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .comment-form {
       display: grid;
       grid-template-columns: 185px 1fr auto;
@@ -1292,17 +1401,19 @@
         <button type="button" class="close-composer" data-close-composer>Скрыть</button>
       </div>
       <div class="form-grid">
-        <div>
+        <div class="field-wrap">
           <input type="text" id="videoAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
         </div>
-        <div>
+        <div class="field-wrap">
           <input type="text" id="videoTitle" placeholder="Название / тема видео *" maxlength="140" required />
+          <span class="char-counter" data-counter-for="videoTitle" data-max="140">0 / 140</span>
         </div>
-        <div class="full">
+        <div class="full field-wrap">
           <input type="url" id="videoLink" placeholder="Ссылка только на YouTube (https://youtube.com/... или https://youtu.be/...) *" required />
         </div>
-        <div class="full">
+        <div class="full field-wrap">
           <textarea id="videoDesc" placeholder="Комментарий или таймкод (необязательно)" maxlength="600"></textarea>
+          <span class="char-counter" data-counter-for="videoDesc" data-max="600">0 / 600</span>
         </div>
       </div>
 
@@ -1321,18 +1432,36 @@
         <button type="button" class="close-composer" data-close-composer>Скрыть</button>
       </div>
       <div class="form-grid">
-        <div>
+        <div class="field-wrap">
           <input type="text" id="postAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
         </div>
-        <div>
+        <div class="field-wrap">
           <input type="text" id="postTitle" placeholder="Заголовок поста (необязательно)" maxlength="140" />
+          <span class="char-counter" data-counter-for="postTitle" data-max="140">0 / 140</span>
         </div>
-        <div class="full">
+        <div class="full field-wrap">
           <textarea id="postText" placeholder="Текст поста * (можно короткий фрагмент кода, без целых HTML/CSS-простыней)" maxlength="1200" required></textarea>
+          <span class="char-counter" data-counter-for="postText" data-max="1200">0 / 1200</span>
         </div>
-        <div class="full">
+        <div class="full field-wrap">
+          <input type="file" id="postPhotoFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          <div class="photo-picker-row">
+            <button type="button" class="photo-pick-btn" id="postPhotoPickBtn">🖼️ Выбрать фото с устройства</button>
+            <button type="button" class="photo-clear-btn" id="postPhotoClearBtn">Убрать фото</button>
+            <span class="photo-hint" id="postPhotoFileLabel">Автосжатие в браузере (до 800px и ~250 КБ)</span>
+          </div>
+        </div>
+        <div class="full field-wrap">
+          <input type="url" id="postPhoto" placeholder="Или прямая ссылка на фото https:// (если не выбран файл)" maxlength="400" />
+        </div>
+        <div class="full field-wrap">
           <input type="url" id="postLink" placeholder="Безопасная ссылка https:// (необязательно, без сокращателей)" />
         </div>
+      </div>
+
+      <div class="preview-box post-photo-preview" id="postPhotoPreviewBox">
+        <img id="postPhotoPreviewImg" alt="Превью фото поста" />
+        <div class="preview-caption" id="postPhotoPreviewCaption">Фото будет прикреплено к посту</div>
       </div>
 
       <button class="submit-btn" id="postSubmitBtn" type="submit">Опубликовать пост</button>
@@ -1442,6 +1571,15 @@
     const videoPreviewImg = document.getElementById("videoPreviewImg");
     const videoPreviewCaption = document.getElementById("videoPreviewCaption");
 
+    const postPhotoFileInput = document.getElementById("postPhotoFile");
+    const postPhotoPickBtn = document.getElementById("postPhotoPickBtn");
+    const postPhotoClearBtn = document.getElementById("postPhotoClearBtn");
+    const postPhotoFileLabel = document.getElementById("postPhotoFileLabel");
+    const postPhotoInput = document.getElementById("postPhoto");
+    const postPhotoPreviewBox = document.getElementById("postPhotoPreviewBox");
+    const postPhotoPreviewImg = document.getElementById("postPhotoPreviewImg");
+    const postPhotoPreviewCaption = document.getElementById("postPhotoPreviewCaption");
+
     const searchInput = document.getElementById("searchInput");
     const searchClearBtn = document.getElementById("searchClearBtn");
 
@@ -1536,6 +1674,8 @@
     let isLoggedIn = false;
     let currentAdminEmail = "";
     let pendingPunish = null;
+    let uploadedPhotoDataUrl = "";
+    let uploadedPhotoSizeKb = 0;
 
     const openComments = new Set();
     const commentsCache = new Map();
@@ -1546,6 +1686,8 @@
     const LIKE_COOLDOWN_MS = 350;
     const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
     const MAX_POST_CODE_LENGTH = 350;
+    const MAX_RAW_FILE_BYTES = 10 * 1024 * 1024;
+    const MAX_COMPRESSED_DATA_URL_LEN = 360000;
 
     let lastEntryAt = 0;
     let lastCommentAt = 0;
@@ -1584,6 +1726,264 @@
     const LEET_TO_CHAR = {
       "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"
     };
+
+    function updateCounterElement(counterEl, currentLen, maxLen) {
+      if (!counterEl) return;
+      counterEl.textContent = `${currentLen} / ${maxLen}`;
+      counterEl.classList.remove("near", "limit");
+      if (currentLen >= maxLen) {
+        counterEl.classList.add("limit");
+      } else if (currentLen >= Math.floor(maxLen * 0.85)) {
+        counterEl.classList.add("near");
+      }
+    }
+
+    function syncStaticCounters() {
+      document.querySelectorAll("[data-counter-for]").forEach((counterEl) => {
+        const inputId = counterEl.getAttribute("data-counter-for");
+        const maxLen = Number(counterEl.getAttribute("data-max")) || 0;
+        const field = document.getElementById(inputId);
+        if (field && maxLen > 0) {
+          updateCounterElement(counterEl, field.value.length, maxLen);
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-counter-for]").forEach((counterEl) => {
+      const inputId = counterEl.getAttribute("data-counter-for");
+      const maxLen = Number(counterEl.getAttribute("data-max")) || 0;
+      const field = document.getElementById(inputId);
+      if (field && maxLen > 0) {
+        field.addEventListener("input", () => {
+          updateCounterElement(counterEl, field.value.length, maxLen);
+        });
+      }
+    });
+
+    feedEl.addEventListener("input", (e) => {
+      const commentInput = e.target.closest('input[name="text"]');
+      if (!commentInput) return;
+      const form = commentInput.closest("[data-comment-form]");
+      const key = form?.getAttribute("data-comment-form");
+      if (!key) return;
+      const counterEl = document.querySelector(`[data-comment-counter="${key}"]`);
+      const maxLen = Number(commentInput.getAttribute("maxlength")) || 500;
+      updateCounterElement(counterEl, commentInput.value.length, maxLen);
+    });
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("Выберите файл изображения (PNG, JPG, WebP или GIF)."));
+          return;
+        }
+        if (file.size > MAX_RAW_FILE_BYTES) {
+          reject(new Error("Исходный файл слишком большой (максимум 10 МБ)."));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Не удалось прочитать файл."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Файл повреждён или не является изображением."));
+          img.onload = () => {
+            const maxSide = 800;
+            let width = img.width || maxSide;
+            let height = img.height || maxSide;
+
+            if (width > maxSide || height > maxSide) {
+              if (width >= height) {
+                height = Math.max(1, Math.round((height * maxSide) / width));
+                width = maxSide;
+              } else {
+                width = Math.max(1, Math.round((width * maxSide) / height));
+                height = maxSide;
+              }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              reject(new Error("Браузер не поддерживает сжатие изображений."));
+              return;
+            }
+
+            ctx.fillStyle = "#120d21";
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const qualities = [0.78, 0.65, 0.52, 0.4];
+            let bestDataUrl = "";
+            for (const q of qualities) {
+              const candidate = canvas.toDataURL("image/jpeg", q);
+              bestDataUrl = candidate;
+              if (candidate.length <= MAX_COMPRESSED_DATA_URL_LEN) {
+                break;
+              }
+            }
+
+            if (bestDataUrl.length > MAX_COMPRESSED_DATA_URL_LEN) {
+              reject(new Error("Даже после сжатия картинка слишком тяжёлая для поста. Попробуйте другое фото."));
+              return;
+            }
+
+            const approxBytes = Math.round((bestDataUrl.length * 3) / 4);
+            resolve({
+              dataUrl: bestDataUrl,
+              sizeKb: Math.max(1, Math.round(approxBytes / 1024))
+            });
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearUploadedPhoto() {
+      uploadedPhotoDataUrl = "";
+      uploadedPhotoSizeKb = 0;
+      postPhotoFileInput.value = "";
+      postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
+      postPhotoClearBtn.classList.remove("visible");
+      updatePostPhotoPreview();
+    }
+
+    postPhotoPickBtn.addEventListener("click", () => {
+      postPhotoFileInput.click();
+    });
+
+    postPhotoClearBtn.addEventListener("click", () => {
+      clearUploadedPhoto();
+    });
+
+    postPhotoFileInput.addEventListener("change", async () => {
+      const file = postPhotoFileInput.files?.[0];
+      if (!file) return;
+      const msgEl = document.getElementById("postMsg");
+      msgEl.textContent = "";
+      msgEl.className = "msg";
+
+      postPhotoPickBtn.disabled = true;
+      postPhotoFileLabel.textContent = "Сжимаем фото...";
+
+      try {
+        const result = await compressImageFile(file);
+        uploadedPhotoDataUrl = result.dataUrl;
+        uploadedPhotoSizeKb = result.sizeKb;
+        postPhotoInput.value = "";
+        postPhotoFileLabel.textContent = `Файл: ${file.name} (~${result.sizeKb} КБ)`;
+        postPhotoClearBtn.classList.add("visible");
+        updatePostPhotoPreview();
+      } catch (err) {
+        clearUploadedPhoto();
+        msgEl.textContent = err.message;
+        msgEl.className = "msg error";
+      } finally {
+        postPhotoPickBtn.disabled = false;
+      }
+    });
+
+    function validateSafeHttpsUrl(url = "", label = "Ссылка") {
+      if (!url) return { ok: true, cleanUrl: "" };
+      if (/[@\\\s<>"]/.test(url)) {
+        return { ok: false, reason: `${label} содержит недопустимые символы.` };
+      }
+      let parsed;
+      try {
+        parsed = new URL(url.trim());
+      } catch {
+        return { ok: false, reason: `Некорректный формат ссылки для поля «${label}».` };
+      }
+      if (parsed.protocol !== "https:") {
+        return { ok: false, reason: `Разрешены только ссылки https:// (${label}).` };
+      }
+      if (parsed.username || parsed.password) {
+        return { ok: false, reason: "Ссылки с логином или паролем запрещены." };
+      }
+      const host = parsed.hostname.toLowerCase();
+      if (!host.includes(".") || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+        return { ok: false, reason: "Укажите нормальный домен сайта." };
+      }
+      if (BLOCKED_SHORTENERS.has(host)) {
+        return { ok: false, reason: "Сокращённые ссылки запрещены ради безопасности." };
+      }
+      return { ok: true, cleanUrl: parsed.toString() };
+    }
+
+    function validateStoredPhotoValue(photoValue = "") {
+      const raw = String(photoValue || "").trim();
+      if (!raw) return { ok: true, src: "" };
+      if (raw.startsWith("data:image/jpeg;base64,") || raw.startsWith("data:image/webp;base64,") || raw.startsWith("data:image/png;base64,")) {
+        if (raw.length > MAX_COMPRESSED_DATA_URL_LEN) {
+          return { ok: false, reason: "Слишком большой размер встроенного изображения." };
+        }
+        return { ok: true, src: raw };
+      }
+      const urlCheck = validateSafeHttpsUrl(raw, "Фото");
+      if (!urlCheck.ok) return urlCheck;
+      return { ok: true, src: urlCheck.cleanUrl };
+    }
+
+    let photoPreviewTimer = null;
+    function updatePostPhotoPreview() {
+      clearTimeout(photoPreviewTimer);
+
+      if (uploadedPhotoDataUrl) {
+        postPhotoPreviewBox.classList.add("visible");
+        postPhotoPreviewImg.onload = null;
+        postPhotoPreviewImg.onerror = null;
+        postPhotoPreviewImg.src = uploadedPhotoDataUrl;
+        postPhotoPreviewCaption.textContent = `Фото с устройства готово (~${uploadedPhotoSizeKb} КБ)`;
+        postPhotoPreviewCaption.classList.remove("dup-warn");
+        return;
+      }
+
+      const raw = postPhotoInput.value.trim();
+      if (!raw) {
+        postPhotoPreviewBox.classList.remove("visible");
+        postPhotoPreviewImg.removeAttribute("src");
+        postPhotoPreviewCaption.classList.remove("dup-warn");
+        return;
+      }
+
+      const check = validateSafeHttpsUrl(raw, "Фото");
+      postPhotoPreviewBox.classList.add("visible");
+      if (!check.ok) {
+        postPhotoPreviewImg.removeAttribute("src");
+        postPhotoPreviewCaption.textContent = check.reason;
+        postPhotoPreviewCaption.classList.add("dup-warn");
+        return;
+      }
+
+      postPhotoPreviewCaption.textContent = "Проверяем изображение...";
+      postPhotoPreviewCaption.classList.remove("dup-warn");
+
+      photoPreviewTimer = setTimeout(() => {
+        postPhotoPreviewImg.onload = () => {
+          postPhotoPreviewCaption.textContent = "Фото по ссылке готово к публикации";
+          postPhotoPreviewCaption.classList.remove("dup-warn");
+        };
+        postPhotoPreviewImg.onerror = () => {
+          postPhotoPreviewCaption.textContent = "Не удалось загрузить картинку по этой ссылке (проверьте прямую ссылку на изображение)";
+          postPhotoPreviewCaption.classList.add("dup-warn");
+        };
+        postPhotoPreviewImg.src = check.cleanUrl;
+      }, 220);
+    }
+
+    postPhotoInput.addEventListener("input", () => {
+      if (postPhotoInput.value.trim() && uploadedPhotoDataUrl) {
+        uploadedPhotoDataUrl = "";
+        uploadedPhotoSizeKb = 0;
+        postPhotoFileInput.value = "";
+        postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
+        postPhotoClearBtn.classList.remove("visible");
+      }
+      updatePostPhotoPreview();
+    });
 
     function matchesSearch(item) {
       const q = searchQuery.trim().toLowerCase();
@@ -2083,30 +2483,7 @@
     }
 
     function validatePostLink(url = "") {
-      if (!url) return { ok: true, cleanUrl: "" };
-      if (/[@\\\s<>"]/.test(url)) {
-        return { ok: false, reason: "Ссылка содержит недопустимые символы." };
-      }
-      let parsed;
-      try {
-        parsed = new URL(url.trim());
-      } catch {
-        return { ok: false, reason: "Некорректный формат ссылки." };
-      }
-      if (parsed.protocol !== "https:") {
-        return { ok: false, reason: "В постах разрешены только ссылки https://." };
-      }
-      if (parsed.username || parsed.password) {
-        return { ok: false, reason: "Ссылки с логином или паролем запрещены." };
-      }
-      const host = parsed.hostname.toLowerCase();
-      if (!host.includes(".") || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-        return { ok: false, reason: "Укажите нормальный домен сайта." };
-      }
-      if (BLOCKED_SHORTENERS.has(host)) {
-        return { ok: false, reason: "Сокращённые ссылки запрещены ради безопасности." };
-      }
-      return { ok: true, cleanUrl: parsed.toString() };
+      return validateSafeHttpsUrl(url, "Ссылка");
     }
 
     function getYouTubeThumbUrl(videoId) {
@@ -2186,12 +2563,15 @@
         postForm.classList.remove("open");
         videoForm.classList.toggle("open");
         if (videoForm.classList.contains("open")) {
+          syncStaticCounters();
           document.getElementById("videoTitle").focus();
         }
       } else {
         videoForm.classList.remove("open");
         postForm.classList.toggle("open");
         if (postForm.classList.contains("open")) {
+          syncStaticCounters();
+          updatePostPhotoPreview();
           document.getElementById("postText").focus();
         }
       }
@@ -2344,11 +2724,14 @@
           <div class="comments-list" data-comments-list="${key}">
             ${cached ? "" : `<div class="comment-empty">Загрузка комментариев...</div>`}
           </div>
-          <form class="comment-form" data-comment-form="${key}" data-col="${colName}" data-item-id="${itemId}">
-            <input type="text" name="author" placeholder="Ваш ник (необязательно)" maxlength="40" />
-            <input type="text" name="text" placeholder="${placeholderText}" maxlength="500" required />
-            <button type="submit" class="comment-send-btn">Отправить</button>
-          </form>
+          <div class="comment-form-wrap">
+            <form class="comment-form" data-comment-form="${key}" data-col="${colName}" data-item-id="${itemId}">
+              <input type="text" name="author" placeholder="Ваш ник (необязательно)" maxlength="40" />
+              <input type="text" name="text" placeholder="${placeholderText}" maxlength="500" required />
+              <button type="submit" class="comment-send-btn">Отправить</button>
+            </form>
+            <span class="char-counter" data-comment-counter="${key}">0 / 500</span>
+          </div>
           <div class="comment-status" data-comment-status="${key}"></div>
         </div>
       `;
@@ -2454,6 +2837,8 @@
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
           const isOwn = canDeleteOwnItem(item);
+          const photoCheck = validateStoredPhotoValue(item.photoUrl);
+          const safePhoto = photoCheck.ok && photoCheck.src ? escapeHtml(photoCheck.src) : "";
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
           const authorName = item.author || "Аноним";
@@ -2464,12 +2849,21 @@
             `data-del-collection="youtube_posts" data-del-id="${escapeHtml(item.id)}"`
           );
 
+          const photoHtml = safePhoto
+            ? `<div class="post-photo-wrap">
+                 <a class="post-photo-link" href="${safePhoto}" target="_blank" rel="noopener noreferrer" title="Открыть фото в полном размере">
+                   <img class="post-photo-img" src="${safePhoto}" alt="Фото к посту" loading="lazy" />
+                 </a>
+               </div>`
+            : "";
+
           return `
             <article class="entry-shell ${evasion.isSuspicious ? "evasion-suspicious" : ""}" data-id="${item.id}">
               <div class="post-top">
-                <div>
+                <div class="post-body-col">
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
                   <div class="item-text">${escapeHtml(item.text)}</div>
+                  ${photoHtml}
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
                   <div class="item-meta">Автор: ${renderAuthorWithAdminBadge(authorName, item)} • ${formatDate(item.createdAt)}</div>
                   ${evasion.html}
@@ -2696,6 +3090,7 @@
         lastEntryAt = Date.now();
         lastEntryFingerprint = fp;
         videoForm.reset();
+        syncStaticCounters();
         updateVideoPreview();
         videoForm.classList.remove("open");
         msgEl.textContent = "Видео добавлено!";
@@ -2725,6 +3120,7 @@
       const author = document.getElementById("postAuthor").value.trim().slice(0, 40) || "Аноним";
       const title = document.getElementById("postTitle").value.trim().slice(0, 140);
       const text = document.getElementById("postText").value.trim().slice(0, 1200);
+      const rawPhotoUrl = document.getElementById("postPhoto").value.trim().slice(0, 400);
       const rawLink = document.getElementById("postLink").value.trim().slice(0, 300);
 
       const postCheck = validatePostText(text);
@@ -2740,6 +3136,25 @@
         return;
       }
 
+      let finalPhotoValue = "";
+      if (uploadedPhotoDataUrl) {
+        const filePhotoCheck = validateStoredPhotoValue(uploadedPhotoDataUrl);
+        if (!filePhotoCheck.ok) {
+          msgEl.textContent = filePhotoCheck.reason;
+          msgEl.className = "msg error";
+          return;
+        }
+        finalPhotoValue = filePhotoCheck.src;
+      } else if (rawPhotoUrl) {
+        const photoCheck = validateSafeHttpsUrl(rawPhotoUrl, "Фото");
+        if (!photoCheck.ok) {
+          msgEl.textContent = photoCheck.reason;
+          msgEl.className = "msg error";
+          return;
+        }
+        finalPhotoValue = photoCheck.cleanUrl;
+      }
+
       const linkCheck = validatePostLink(rawLink);
       if (!linkCheck.ok) {
         msgEl.textContent = linkCheck.reason;
@@ -2747,7 +3162,10 @@
         return;
       }
 
-      const fp = `post:${text.toLowerCase()}:${linkCheck.cleanUrl}`;
+      const photoFp = finalPhotoValue.startsWith("data:")
+        ? `file:${finalPhotoValue.length}:${finalPhotoValue.slice(-24)}`
+        : finalPhotoValue;
+      const fp = `post:${text.toLowerCase()}:${photoFp}:${linkCheck.cleanUrl}`;
       if (fp === lastEntryFingerprint) {
         msgEl.textContent = "Такой пост уже был опубликован только что.";
         msgEl.className = "msg error";
@@ -2762,6 +3180,7 @@
           isAdminAuthor: isLoggedIn,
           title,
           text,
+          photoUrl: finalPhotoValue,
           link: linkCheck.cleanUrl,
           likes: 0,
           createdAt: serverTimestamp()
@@ -2769,6 +3188,8 @@
         lastEntryAt = Date.now();
         lastEntryFingerprint = fp;
         postForm.reset();
+        clearUploadedPhoto();
+        syncStaticCounters();
         postForm.classList.remove("open");
         msgEl.textContent = "Пост опубликован!";
         msgEl.className = "msg ok";
@@ -2910,6 +3331,7 @@
       const colName = form.getAttribute("data-col");
       const itemId = form.getAttribute("data-item-id");
       const statusEl = document.querySelector(`[data-comment-status="${key}"]`);
+      const counterEl = document.querySelector(`[data-comment-counter="${key}"]`);
       const sendBtn = form.querySelector(".comment-send-btn");
 
       const authorInput = form.querySelector('input[name="author"]');
@@ -2986,7 +3408,10 @@
         });
         lastCommentAt = Date.now();
         lastCommentFingerprint = fp;
-        if (textInput) textInput.value = "";
+        if (textInput) {
+          textInput.value = "";
+          updateCounterElement(counterEl, 0, Number(textInput.getAttribute("maxlength")) || 500);
+        }
       } catch (err) {
         if (statusEl) {
           statusEl.textContent = "Не удалось отправить комментарий: " + err.message;
