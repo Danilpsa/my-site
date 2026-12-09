@@ -556,6 +556,70 @@
       border-color: rgba(34, 197, 94, 0.28);
     }
 
+    /* Мягкая подсветка подозрительных записей/комментариев только в режиме админа */
+    body.admin-mode .evasion-suspicious {
+      border-left: 3px solid #f59e0b !important;
+      border-color: rgba(245, 158, 11, 0.48);
+      background: rgba(42, 27, 16, 0.42);
+    }
+
+    .evasion-alert-bar {
+      display: none;
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.admin-mode .evasion-alert-bar.visible {
+      display: flex;
+    }
+
+    .evasion-alert-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fcd34d;
+    }
+
+    .evasion-quick-btns {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .evasion-quick-btn {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .evasion-quick-btn.mute {
+      background: rgba(120, 53, 15, 0.36);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+    }
+
+    .evasion-quick-btn.mute:hover {
+      background: rgba(180, 83, 9, 0.48);
+    }
+
+    .evasion-quick-btn.del {
+      background: rgba(127, 29, 29, 0.34);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .evasion-quick-btn.del:hover {
+      background: rgba(185, 28, 28, 0.48);
+    }
+
     .watched-badge {
       display: inline-block;
       background: rgba(34, 197, 94, 0.16);
@@ -792,6 +856,11 @@
       align-items: flex-start;
       gap: 10px;
       animation: fadeSlideIn 0.2s ease both;
+    }
+
+    .comment-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .comment-author {
@@ -1241,8 +1310,59 @@
     const closePunishBtn = document.getElementById("closePunishBtn");
     const confirmPunishBtn = document.getElementById("confirmPunishBtn");
 
-    let activeSection = "videos";
-    let sortMode = "likes";
+    const CLIENT_ID_KEY = "yt_hub_client_id_v1";
+    const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
+    const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
+    const VIEW_STATE_KEY = "yt_hub_view_state_v1";
+
+    const VALID_SECTIONS = new Set(["videos", "posts"]);
+    const VALID_SORTS = new Set(["likes", "new"]);
+
+    function loadInitialViewState() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(VIEW_STATE_KEY) || "{}") || {};
+      } catch {
+        saved = {};
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const urlTab = params.get("tab");
+      const urlSort = params.get("sort");
+
+      const section = VALID_SECTIONS.has(urlTab)
+        ? urlTab
+        : VALID_SECTIONS.has(saved.tab)
+          ? saved.tab
+          : "videos";
+
+      const sort = VALID_SORTS.has(urlSort)
+        ? urlSort
+        : VALID_SORTS.has(saved.sort)
+          ? saved.sort
+          : "likes";
+
+      return { section, sort };
+    }
+
+    function saveViewState(nextSection, nextSort) {
+      try {
+        localStorage.setItem(VIEW_STATE_KEY, JSON.stringify({ tab: nextSection, sort: nextSort }));
+      } catch {}
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", nextSection);
+        url.searchParams.set("sort", nextSort);
+        window.history.replaceState({}, "", url.toString());
+      } catch {}
+    }
+
+    const initialView = loadInitialViewState();
+    let activeSection = initialView.section;
+    let sortMode = initialView.sort;
+    saveViewState(activeSection, sortMode);
+
     let onlyUnwatched = false;
     let allVideos = [];
     let allPosts = [];
@@ -1267,10 +1387,6 @@
     let lastEntryFingerprint = "";
     let lastCommentFingerprint = "";
 
-    const CLIENT_ID_KEY = "yt_hub_client_id_v1";
-    const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
-    const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
-
     const BAN_OPTIONS = [
       { value: "1d", label: "На 1 день", ms: 24 * 60 * 60 * 1000 },
       { value: "7d", label: "На 1 неделю", ms: 7 * 24 * 60 * 60 * 1000 },
@@ -1293,6 +1409,87 @@
       "rb.gy", "www.rb.gy",
       "is.gd", "www.is.gd"
     ]);
+
+    // =========================================================
+    // ANTI-EVASION (мягкая подсветка для админа без автобана)
+    // =========================================================
+    const CYRILLIC_TO_LATIN = {
+      а: "a", в: "b", с: "c", е: "e", ё: "e", н: "h", і: "i", ї: "i",
+      к: "k", м: "m", о: "o", р: "p", т: "t", х: "x", у: "y", з: "3"
+    };
+
+    const LEET_TO_CHAR = {
+      "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"
+    };
+
+    function detectEvasion(rawText = "") {
+      const reasons = [];
+      const lower = String(rawText || "").toLowerCase();
+      if (!lower.trim()) return { suspicious: false, reasons: [] };
+
+      const homoglyphFixed = [...lower]
+        .map((ch) => CYRILLIC_TO_LATIN[ch] ?? LEET_TO_CHAR[ch] ?? ch)
+        .join("");
+
+      const collapsed = homoglyphFixed.replace(/[\s._\-/\\|+*~`^'"()[\]{}<>:;!?]+/g, "");
+
+      const riskTokens = [
+        "http", "https", "www", "tme", "telegram", "discord", "discordgg",
+        "bitly", "clckru", "tinyurl", "vkcom", "youtube", "youtu"
+      ];
+      if (riskTokens.some((token) => collapsed.includes(token))) {
+        reasons.push("скрытая ссылка/домен");
+      }
+
+      if (/(?:^|[\s._\-/])(com|net|org|ru|ua|gg|tv|me|io|xyz)(?:$|[\s._\-/])/i.test(lower)) {
+        reasons.push("разделённая зона домена");
+      }
+
+      if (/(?:[a-zа-яё0-9][\s._\-*]+){3,}[a-zа-яё0-9]/i.test(lower)) {
+        reasons.push("разбивка символами");
+      }
+
+      const mixedWords = lower
+        .split(/\s+/)
+        .filter((w) => /[a-z]/.test(w) && /[а-яё]/.test(w));
+      if (mixedWords.length > 0) {
+        reasons.push("смешение раскладок");
+      }
+
+      return {
+        suspicious: reasons.length > 0,
+        reasons
+      };
+    }
+
+    function buildEvasionBarHtml(rawText, authorName, deleteAttrs) {
+      const check = detectEvasion(rawText);
+      if (!check.suspicious) {
+        return { isSuspicious: false, html: "" };
+      }
+
+      return {
+        isSuspicious: true,
+        html: `
+          <div class="evasion-alert-bar visible">
+            <span class="evasion-alert-label">⚠ Подозрительно (${escapeHtml(check.reasons.join(", "))})</span>
+            <span class="evasion-quick-btns">
+              <button
+                type="button"
+                class="evasion-quick-btn mute"
+                data-open-punish="mute"
+                data-punish-author="${escapeHtml(authorName)}"
+              >Замутить</button>
+              <button
+                type="button"
+                class="evasion-quick-btn del"
+                ${deleteAttrs}
+              >Удалить</button>
+            </span>
+          </div>
+        `
+      };
+    }
 
     function getClientId() {
       let id = localStorage.getItem(CLIENT_ID_KEY);
@@ -1366,32 +1563,36 @@
         return;
       }
 
-      postMonitorListEl.innerHTML = collected.slice(0, 30).map((c) => `
-        <div class="monitor-row">
-          <div>
-            <span class="monitor-post-tag">Пост: ${escapeHtml(c.postLabel)}</span>
+      postMonitorListEl.innerHTML = collected.slice(0, 30).map((c) => {
+        const check = detectEvasion(c.text);
+        return `
+          <div class="monitor-row ${check.suspicious ? "evasion-suspicious" : ""}">
             <div>
-              <span class="comment-author">${escapeHtml(c.author)}</span>
-              <span class="comment-time">${formatDate(c.createdAt)}</span>
+              <span class="monitor-post-tag">Пост: ${escapeHtml(c.postLabel)}</span>
+              <div>
+                <span class="comment-author">${escapeHtml(c.author)}</span>
+                <span class="comment-time">${formatDate(c.createdAt)}</span>
+                ${check.suspicious ? `<span class="evasion-alert-label"> • ⚠ ${escapeHtml(check.reasons.join(", "))}</span>` : ""}
+              </div>
+              <div class="monitor-text">${escapeHtml(c.text)}</div>
             </div>
-            <div class="monitor-text">${escapeHtml(c.text)}</div>
+            <div class="monitor-actions">
+              <button
+                class="comment-mute-btn"
+                type="button"
+                data-monitor-mute="${escapeHtml(c.author)}"
+              >Замутить</button>
+              <button
+                class="comment-del-btn"
+                type="button"
+                title="Удалить комментарий"
+                data-monitor-del-post="${escapeHtml(c.postId)}"
+                data-monitor-del-id="${escapeHtml(c.id)}"
+              >×</button>
+            </div>
           </div>
-          <div class="monitor-actions">
-            <button
-              class="comment-mute-btn"
-              type="button"
-              data-monitor-mute="${escapeHtml(c.author)}"
-            >Замутить</button>
-            <button
-              class="comment-del-btn"
-              type="button"
-              title="Удалить комментарий"
-              data-monitor-del-post="${escapeHtml(c.postId)}"
-              data-monitor-del-id="${escapeHtml(c.id)}"
-            >×</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     postMonitorListEl.addEventListener("click", async (e) => {
@@ -1668,11 +1869,17 @@
 
     videoLinkInput.addEventListener("input", updateVideoPreview);
 
+    function syncSortButtons() {
+      sortLikesBtn.classList.toggle("active", sortMode === "likes");
+      sortNewBtn.classList.toggle("active", sortMode === "new");
+    }
+
     function syncSectionUI() {
       const isVideos = activeSection === "videos";
       tabVideosBtn.classList.toggle("active", isVideos);
       tabPostsBtn.classList.toggle("active", !isVideos);
       openComposerBtn.textContent = isVideos ? "+ Отправить видео" : "+ Написать пост";
+      syncSortButtons();
 
       if (!isVideos) {
         onlyUnwatched = false;
@@ -1684,13 +1891,17 @@
       renderFeed();
     }
 
+    syncSectionUI();
+
     tabVideosBtn.addEventListener("click", () => {
       activeSection = "videos";
+      saveViewState(activeSection, sortMode);
       syncSectionUI();
     });
 
     tabPostsBtn.addEventListener("click", () => {
       activeSection = "posts";
+      saveViewState(activeSection, sortMode);
       syncSectionUI();
     });
 
@@ -1806,12 +2017,19 @@
 
       listEl.innerHTML = comments.map((c) => {
         const authorName = c.author || "Аноним";
+        const evasion = buildEvasionBarHtml(
+          c.text || "",
+          authorName,
+          `data-del-comment-col="${escapeHtml(colName)}" data-del-comment-item="${escapeHtml(itemId)}" data-del-comment-id="${escapeHtml(c.id)}"`
+        );
+
         return `
-          <div class="comment-item">
-            <div>
+          <div class="comment-item ${evasion.isSuspicious ? "evasion-suspicious" : ""}">
+            <div class="comment-body">
               <span class="comment-author">${escapeHtml(authorName)}</span>
               <span class="comment-time">${formatDate(c.createdAt)}</span>
               <div class="comment-text">${escapeHtml(c.text)}</div>
+              ${evasion.html}
             </div>
             <div class="comment-mod-actions">
               <button
@@ -1891,6 +2109,12 @@
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
           const authorName = item.author || "Аноним";
+          const combinedText = `${item.title || ""} ${item.desc || ""} ${item.link || ""}`;
+          const evasion = buildEvasionBarHtml(
+            combinedText,
+            authorName,
+            `data-del-collection="youtube_ideas" data-del-id="${escapeHtml(item.id)}"`
+          );
 
           const thumbHtml = thumbUrl
             ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
@@ -1903,7 +2127,7 @@
             : "";
 
           return `
-            <article class="entry-shell ${isWatched ? "watched-card" : ""}" data-id="${item.id}">
+            <article class="entry-shell ${isWatched ? "watched-card" : ""} ${evasion.isSuspicious ? "evasion-suspicious" : ""}" data-id="${item.id}">
               <div class="video-top">
                 ${thumbHtml}
                 <div>
@@ -1911,6 +2135,7 @@
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
                   <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
+                  ${evasion.html}
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
@@ -1948,15 +2173,22 @@
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
           const authorName = item.author || "Аноним";
+          const combinedText = `${item.title || ""} ${item.text || ""} ${item.link || ""}`;
+          const evasion = buildEvasionBarHtml(
+            combinedText,
+            authorName,
+            `data-del-collection="youtube_posts" data-del-id="${escapeHtml(item.id)}"`
+          );
 
           return `
-            <article class="entry-shell" data-id="${item.id}">
+            <article class="entry-shell ${evasion.isSuspicious ? "evasion-suspicious" : ""}" data-id="${item.id}">
               <div class="post-top">
                 <div>
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
                   <div class="item-text">${escapeHtml(item.text)}</div>
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
                   <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
+                  ${evasion.html}
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
@@ -2443,15 +2675,15 @@
 
     sortLikesBtn.addEventListener("click", () => {
       sortMode = "likes";
-      sortLikesBtn.classList.add("active");
-      sortNewBtn.classList.remove("active");
+      saveViewState(activeSection, sortMode);
+      syncSortButtons();
       renderFeed();
     });
 
     sortNewBtn.addEventListener("click", () => {
       sortMode = "new";
-      sortNewBtn.classList.add("active");
-      sortLikesBtn.classList.remove("active");
+      saveViewState(activeSection, sortMode);
+      syncSortButtons();
       renderFeed();
     });
 
