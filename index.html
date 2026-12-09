@@ -946,7 +946,7 @@
           <input type="text" id="postTitle" placeholder="Заголовок поста (необязательно)" maxlength="140" />
         </div>
         <div class="full">
-          <textarea id="postText" placeholder="Текст поста *" maxlength="1200" required></textarea>
+          <textarea id="postText" placeholder="Текст поста * (можно короткий фрагмент кода, без целых HTML/CSS-простыней)" maxlength="1200" required></textarea>
         </div>
         <div class="full">
           <input type="url" id="postLink" placeholder="Безопасная ссылка https:// (необязательно, без сокращателей)" />
@@ -1087,6 +1087,7 @@
     const COMMENT_COOLDOWN_SEC = 10;
     const LIKE_COOLDOWN_MS = 350;
     const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
+    const MAX_POST_CODE_LENGTH = 350;
 
     let lastEntryAt = 0;
     let lastCommentAt = 0;
@@ -1250,6 +1251,51 @@
 
     function hasRepeatedCharSpam(text = "") {
       return /(.)\1{14,}/.test(text);
+    }
+
+    function validateCommentText(text = "") {
+      const trimmed = String(text || "").trim();
+      if (!trimmed) {
+        return { ok: false, reason: "Напишите текст комментария." };
+      }
+
+      const hasHtmlTag = /<\s*\/?\s*[a-zA-Z!][^>]*>/.test(trimmed);
+      const hasMarkupOrCode = /(<!doctype|<html|<head|<body|<style|<script|font-family\s*:|box-sizing\s*:|background-color\s*:|border-radius\s*:|margin\s*:|padding\s*:|display\s*:\s*flex|\{\s*[a-zA-Z-]+\s*:|\b(function|const|let|var|document\.|window\.)\b|=>)/i.test(trimmed);
+
+      if (hasHtmlTag || hasMarkupOrCode) {
+        return { ok: false, reason: "В комментариях запрещён код и HTML/CSS-разметка." };
+      }
+
+      return { ok: true };
+    }
+
+    function validatePostText(text = "") {
+      const trimmed = String(text || "").trim();
+      if (!trimmed) {
+        return { ok: false, reason: "Напишите текст поста." };
+      }
+
+      const hasPageSkeleton = /(<!doctype|<html|<head|<body|<style|<script)/i.test(trimmed);
+      if (hasPageSkeleton) {
+        return { ok: false, reason: "Целые HTML/CSS-простыни и каркасы страниц в постах запрещены." };
+      }
+
+      const codeLikeMatches = trimmed.match(/(<[^>]+>|\{\s*[a-zA-Z-]+\s*:|\b(function|const|let|var|document\.|window\.)\b|=>)/gi) || [];
+      if (codeLikeMatches.length >= 2 && trimmed.length > MAX_POST_CODE_LENGTH) {
+        return {
+          ok: false,
+          reason: `Слишком большой фрагмент кода в посте — допускается максимум короткий код до ${MAX_POST_CODE_LENGTH} символов.`
+        };
+      }
+
+      if (trimmed.length > MAX_POST_CODE_LENGTH && /\{[\s\S]{120,}\}/.test(trimmed)) {
+        return {
+          ok: false,
+          reason: `Большие блоки кода/стилей в постах запрещены (лимит для кода — до ${MAX_POST_CODE_LENGTH} символов).`
+        };
+      }
+
+      return { ok: true };
     }
 
     function checkCooldown(lastTimestamp, cooldownSec) {
@@ -1612,7 +1658,7 @@
                   <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео или оставьте комментарий...")}
+              ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео (без кода и ссылок)...")}
             </article>
           `;
         }).join("");
@@ -1654,7 +1700,7 @@
                   <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту...")}
+              ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту (без кода и ссылок)...")}
             </article>
           `;
         }).join("");
@@ -1880,8 +1926,9 @@
       const text = document.getElementById("postText").value.trim().slice(0, 1200);
       const rawLink = document.getElementById("postLink").value.trim().slice(0, 300);
 
-      if (!text) {
-        msgEl.textContent = "Напишите текст поста.";
+      const postCheck = validatePostText(text);
+      if (!postCheck.ok) {
+        msgEl.textContent = postCheck.reason;
         msgEl.className = "msg error";
         return;
       }
@@ -2071,9 +2118,10 @@
         return;
       }
 
-      if (!text) {
+      const commentCheck = validateCommentText(text);
+      if (!commentCheck.ok) {
         if (statusEl) {
-          statusEl.textContent = "Напишите текст комментария.";
+          statusEl.textContent = commentCheck.reason;
           statusEl.className = "comment-status error";
         }
         return;
