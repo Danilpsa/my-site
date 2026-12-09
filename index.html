@@ -337,6 +337,11 @@
       color: #c4b5fd;
     }
 
+    .preview-caption.dup-warn {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
     .submit-btn {
       margin-top: 14px;
       width: 100%;
@@ -368,6 +373,8 @@
     .sort-tabs {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .tab-btn {
@@ -387,6 +394,14 @@
       border-color: #a855f7;
     }
 
+    .admin-only-filter {
+      display: none;
+    }
+
+    body.admin-mode .admin-only-filter.for-videos {
+      display: inline-block;
+    }
+
     .count-label {
       color: #9c92bd;
       font-size: 0.9rem;
@@ -403,6 +418,24 @@
       border: 1px solid rgba(139, 92, 246, 0.24);
       border-radius: 15px;
       padding: 16px;
+    }
+
+    .entry-shell.watched-card {
+      opacity: 0.72;
+      border-color: rgba(34, 197, 94, 0.28);
+    }
+
+    .watched-badge {
+      display: inline-block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
     }
 
     .video-top {
@@ -525,6 +558,18 @@
       cursor: pointer;
       width: 100%;
       text-align: center;
+    }
+
+    .watch-btn {
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      background: rgba(20, 83, 45, 0.28);
+      color: #86efac;
+    }
+
+    .watch-btn.active {
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #fff;
     }
 
     .del-btn {
@@ -837,7 +882,6 @@
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
 
-    <!-- Панель активных банов и мутов (видна только администратору) -->
     <section class="mod-panel" id="modPanel">
       <div class="mod-panel-header">
         <div class="mod-panel-title">🛡️ Активные баны и муты</div>
@@ -913,6 +957,7 @@
       <div class="sort-tabs">
         <button class="tab-btn active" id="sortLikesBtn" type="button">🔥 Топ по лайкам</button>
         <button class="tab-btn" id="sortNewBtn" type="button">🕒 Новые</button>
+        <button class="tab-btn admin-only-filter for-videos" id="filterUnwatchedBtn" type="button">👁️ Только несмотренные</button>
       </div>
       <div class="count-label" id="countLabel">Загрузка...</div>
     </div>
@@ -920,7 +965,6 @@
     <div class="feed" id="feed"></div>
   </div>
 
-  <!-- Модалка входа администратора -->
   <div class="modal-backdrop" id="authModal">
     <form class="modal" id="authForm">
       <h2>Вход администратора</h2>
@@ -934,7 +978,6 @@
     </form>
   </div>
 
-  <!-- Модалка выбора срока бана / мута -->
   <div class="modal-backdrop" id="punishModal">
     <form class="modal" id="punishForm">
       <h2 id="punishTitle">Выдать наказание</h2>
@@ -1005,6 +1048,7 @@
     const countLabel = document.getElementById("countLabel");
     const sortLikesBtn = document.getElementById("sortLikesBtn");
     const sortNewBtn = document.getElementById("sortNewBtn");
+    const filterUnwatchedBtn = document.getElementById("filterUnwatchedBtn");
     const adminToggleBtn = document.getElementById("adminToggleBtn");
 
     const authModal = document.getElementById("authModal");
@@ -1023,6 +1067,7 @@
 
     let activeSection = "videos";
     let sortMode = "likes";
+    let onlyUnwatched = false;
     let allVideos = [];
     let allPosts = [];
     let activeBans = new Map();
@@ -1037,6 +1082,7 @@
     const ENTRY_COOLDOWN_SEC = 20;
     const COMMENT_COOLDOWN_SEC = 10;
     const LIKE_COOLDOWN_MS = 350;
+    const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
 
     let lastEntryAt = 0;
     let lastCommentAt = 0;
@@ -1240,6 +1286,20 @@
       };
     }
 
+    function findRecentVideoDuplicate(videoId) {
+      if (!videoId) return null;
+      const now = Date.now();
+      for (const v of allVideos) {
+        const parsed = parseYouTubeUrl(v.link || "");
+        if (!parsed || parsed.videoId !== videoId) continue;
+        const createdMs = v.createdAt?.toMillis ? v.createdAt.toMillis() : now;
+        if (now - createdMs < DUPLICATE_VIDEO_WINDOW_MS) {
+          return v;
+        }
+      }
+      return null;
+    }
+
     function validatePostLink(url = "") {
       if (!url) return { ok: true, cleanUrl: "" };
       if (/[@\\\s<>"]/.test(url)) {
@@ -1276,11 +1336,20 @@
       if (!yt) {
         videoPreviewBox.classList.remove("visible");
         videoPreviewImg.removeAttribute("src");
+        videoPreviewCaption.classList.remove("dup-warn");
         return;
       }
       videoPreviewBox.classList.add("visible");
       videoPreviewImg.src = getYouTubeThumbUrl(yt.videoId);
-      videoPreviewCaption.textContent = `Подтверждено видео YouTube (${yt.videoId}) — превью загружено`;
+
+      const dup = findRecentVideoDuplicate(yt.videoId);
+      if (dup) {
+        videoPreviewCaption.textContent = "Это видео уже есть в предложке (повторно можно отправить через 24 часа).";
+        videoPreviewCaption.classList.add("dup-warn");
+      } else {
+        videoPreviewCaption.textContent = `Подтверждено видео YouTube (${yt.videoId}) — превью загружено`;
+        videoPreviewCaption.classList.remove("dup-warn");
+      }
     }
 
     videoLinkInput.addEventListener("input", updateVideoPreview);
@@ -1290,6 +1359,11 @@
       tabVideosBtn.classList.toggle("active", isVideos);
       tabPostsBtn.classList.toggle("active", !isVideos);
       openComposerBtn.textContent = isVideos ? "+ Отправить видео" : "+ Написать пост";
+
+      if (!isVideos) {
+        onlyUnwatched = false;
+        filterUnwatchedBtn.classList.remove("active");
+      }
 
       videoForm.classList.remove("open");
       postForm.classList.remove("open");
@@ -1304,6 +1378,12 @@
     tabPostsBtn.addEventListener("click", () => {
       activeSection = "posts";
       syncSectionUI();
+    });
+
+    filterUnwatchedBtn.addEventListener("click", () => {
+      onlyUnwatched = !onlyUnwatched;
+      filterUnwatchedBtn.classList.toggle("active", onlyUnwatched);
+      renderFeed();
     });
 
     openComposerBtn.addEventListener("click", () => {
@@ -1334,9 +1414,14 @@
       document.body.classList.toggle("admin-mode", isLoggedIn);
       adminToggleBtn.classList.toggle("active", isLoggedIn);
       adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
+      if (!isLoggedIn && onlyUnwatched) {
+        onlyUnwatched = false;
+        filterUnwatchedBtn.classList.remove("active");
+      }
       if (isLoggedIn) {
         renderPunishmentsPanel();
       }
+      renderFeed();
     });
 
     function formatDate(ts) {
@@ -1463,16 +1548,25 @@
     function renderFeed() {
       if (activeSection === "videos") {
         const likedIds = getLiked(LIKED_VIDEOS_KEY);
-        const sorted = sortItems(allVideos);
-        countLabel.textContent = `Видео в списке: ${sorted.length}`;
+        const totalCount = allVideos.length;
+        const watchedCount = allVideos.filter((v) => Boolean(v.watched)).length;
+        const filtered = onlyUnwatched ? allVideos.filter((v) => !v.watched) : allVideos;
+        const sorted = sortItems(filtered);
+
+        countLabel.textContent = isLoggedIn
+          ? `Видео: ${sorted.length} (Просмотрено: ${watchedCount} / ${totalCount})`
+          : `Видео в списке: ${sorted.length}`;
 
         if (!sorted.length) {
-          feedEl.innerHTML = `<div class="empty">Видео пока нет. Нажмите «+ Отправить видео», чтобы добавить первое!</div>`;
+          feedEl.innerHTML = onlyUnwatched
+            ? `<div class="empty">Все видео уже отмечены как просмотренные!</div>`
+            : `<div class="empty">Видео пока нет. Нажмите «+ Отправить видео», чтобы добавить первое!</div>`;
           return;
         }
 
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
+          const isWatched = Boolean(item.watched);
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
@@ -1484,12 +1578,16 @@
                </a>`
             : `<div class="thumb-wrap"><div class="no-thumb">Некорректная ссылка YouTube</div></div>`;
 
+          const watchedBadgeHtml = isWatched
+            ? `<span class="watched-badge">✓ Просмотрено</span>`
+            : "";
+
           return `
-            <article class="entry-shell" data-id="${item.id}">
+            <article class="entry-shell ${isWatched ? "watched-card" : ""}" data-id="${item.id}">
               <div class="video-top">
                 ${thumbHtml}
                 <div>
-                  <div class="item-title">${escapeHtml(item.title)}</div>
+                  <div class="item-title">${escapeHtml(item.title)}${watchedBadgeHtml}</div>
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
                   <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
@@ -1497,6 +1595,9 @@
                 <div class="item-actions">
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
+                  </button>
+                  <button class="mod-btn watch-btn ${isWatched ? "active" : ""}" data-toggle-watched="${item.id}" type="button">
+                    ${isWatched ? "✓ Просмотрено" : "Просмотрено"}
                   </button>
                   <button class="mod-btn ban-btn" data-open-punish="ban" data-punish-author="${escapeHtml(authorName)}" type="button">Забанить</button>
                   <button class="mod-btn del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
@@ -1557,6 +1658,7 @@
 
     onSnapshot(videosRef, (snapshot) => {
       allVideos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      updateVideoPreview();
       if (activeSection === "videos") renderFeed();
     }, (err) => {
       if (activeSection === "videos") {
@@ -1708,6 +1810,13 @@
         return;
       }
 
+      const dupVideo = findRecentVideoDuplicate(yt.videoId);
+      if (dupVideo) {
+        msgEl.textContent = "Это видео уже есть в предложке (повторно можно отправить через 24 часа).";
+        msgEl.className = "msg error";
+        return;
+      }
+
       const fp = `video:${yt.videoId}:${title.toLowerCase()}`;
       if (fp === lastEntryFingerprint) {
         msgEl.textContent = "Это видео уже было отправлено вами только что.";
@@ -1723,6 +1832,7 @@
           link: yt.cleanUrl,
           desc,
           likes: 0,
+          watched: false,
           createdAt: serverTimestamp()
         });
         lastEntryAt = Date.now();
@@ -1810,6 +1920,24 @@
     });
 
     feedEl.addEventListener("click", async (e) => {
+      const watchBtn = e.target.closest("[data-toggle-watched]");
+      if (watchBtn && isLoggedIn) {
+        const id = watchBtn.getAttribute("data-toggle-watched");
+        const target = allVideos.find((v) => v.id === id);
+        const nextWatched = !Boolean(target?.watched);
+        watchBtn.disabled = true;
+        try {
+          await updateDoc(doc(db, "youtube_ideas", id), {
+            watched: nextWatched
+          });
+        } catch (err) {
+          alert("Ошибка обновления статуса: " + err.message);
+        } finally {
+          watchBtn.disabled = false;
+        }
+        return;
+      }
+
       const punishBtn = e.target.closest("[data-open-punish]");
       if (punishBtn && isLoggedIn) {
         const type = punishBtn.getAttribute("data-open-punish");
