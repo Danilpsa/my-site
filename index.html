@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Предложка видео — Что посмотреть</title>
+  <title>Хаб канала — Видео и Посты</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,14 +13,14 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #1f1438 0%, #0b0912 65%);
-      color: #f4f1ff;
+      background: radial-gradient(circle at top, #211440 0%, #0b0813 68%);
+      color: #f5f2ff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      padding: 28px 16px 64px;
+      padding: 28px 16px 72px;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -29,30 +29,31 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 1.85rem;
-      color: #d8c8ff;
+      font-size: 1.9rem;
+      color: #e4d6ff;
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      color: #a49bc2;
+      color: #a89ec9;
       font-size: 0.95rem;
       margin-top: 4px;
     }
 
     .admin-btn {
       background: rgba(168, 85, 247, 0.14);
-      color: #e9d5ff;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      padding: 8px 14px;
-      border-radius: 10px;
+      color: #ebd6ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      padding: 9px 15px;
+      border-radius: 11px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 500;
       transition: 0.2s;
     }
 
@@ -60,16 +61,108 @@
     .admin-btn.active {
       background: #9333ea;
       color: #fff;
-      border-color: #a855f7;
+      border-color: #c084fc;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: rgba(20, 15, 35, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      padding: 8px;
+      border-radius: 15px;
+    }
+
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .section-tab {
+      background: transparent;
+      color: #b7aed4;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .section-tab:hover {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.16);
+    }
+
+    .section-tab.active {
+      background: linear-gradient(135deg, #7e22ce, #a855f7);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.35);
+    }
+
+    .action-cta {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .action-cta:hover {
+      opacity: 0.94;
+    }
+
+    .action-cta:active {
+      transform: scale(0.99);
     }
 
     .card {
-      background: rgba(23, 18, 38, 0.9);
+      background: rgba(23, 17, 40, 0.92);
       border: 1px solid rgba(139, 92, 246, 0.28);
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 22px;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .composer-card {
+      display: none;
+    }
+
+    .composer-card.open {
+      display: block;
+    }
+
+    .composer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .composer-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+
+    .close-composer {
+      background: #261c3d;
+      color: #cfc6ea;
+      border: 1px solid #3c2c63;
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
     }
 
     .form-grid {
@@ -84,9 +177,9 @@
 
     input, textarea {
       width: 100%;
-      background: #100c1c;
+      background: #100b1d;
       border: 1px solid #352759;
-      color: #f4f1ff;
+      color: #f5f2ff;
       border-radius: 10px;
       padding: 11px 13px;
       font-size: 0.95rem;
@@ -100,12 +193,41 @@
     }
 
     textarea {
-      min-height: 78px;
+      min-height: 84px;
       resize: vertical;
     }
 
-    .submit-btn {
+    .preview-box {
       margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #110c1f;
+      border: 1px dashed rgba(168, 85, 247, 0.45);
+      display: none;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .preview-box.visible {
+      display: flex;
+    }
+
+    .preview-box img {
+      width: 168px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1a1230;
+      flex-shrink: 0;
+    }
+
+    .preview-caption {
+      font-size: 0.86rem;
+      color: #c4b5fd;
+    }
+
+    .submit-btn {
+      margin-top: 14px;
       width: 100%;
       padding: 12px 18px;
       border: none;
@@ -116,14 +238,6 @@
       font-size: 1rem;
       cursor: pointer;
       transition: transform 0.12s, opacity 0.2s;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.94;
-    }
-
-    .submit-btn:active {
-      transform: scale(0.99);
     }
 
     .submit-btn:disabled {
@@ -163,45 +277,87 @@
     }
 
     .count-label {
-      color: #988eb8;
+      color: #9c92bd;
       font-size: 0.9rem;
     }
 
     .feed {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .post {
-      background: rgba(21, 16, 36, 0.92);
-      border: 1px solid rgba(139, 92, 246, 0.22);
-      border-radius: 14px;
-      padding: 16px 18px;
+    .video-card {
+      background: rgba(21, 16, 36, 0.94);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      border-radius: 15px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 224px 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .thumb-wrap {
+      display: block;
+      width: 224px;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #120d21;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .no-thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9e93c4;
+      font-size: 0.85rem;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .post-card {
+      background: rgba(21, 16, 36, 0.94);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      border-radius: 15px;
+      padding: 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
     }
 
-    .post-title {
-      font-size: 1.1rem;
+    .item-title {
+      font-size: 1.12rem;
       font-weight: 700;
       color: #ede9fe;
       margin-bottom: 6px;
       word-break: break-word;
     }
 
-    .post-desc {
-      color: #bdb4d8;
-      font-size: 0.94rem;
-      line-height: 1.5;
+    .item-text {
+      color: #c2b9dc;
+      font-size: 0.95rem;
+      line-height: 1.52;
       margin-bottom: 10px;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    .post-link {
+    .item-link {
       display: inline-block;
       color: #c084fc;
       font-size: 0.88rem;
@@ -210,16 +366,16 @@
       word-break: break-all;
     }
 
-    .post-link:hover {
+    .item-link:hover {
       text-decoration: underline;
     }
 
-    .post-meta {
+    .item-meta {
       font-size: 0.82rem;
-      color: #857ba6;
+      color: #887ea9;
     }
 
-    .post-actions {
+    .item-actions {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -228,8 +384,8 @@
     }
 
     .like-btn {
-      min-width: 66px;
-      padding: 9px 12px;
+      min-width: 70px;
+      padding: 9px 13px;
       border-radius: 11px;
       border: 1px solid #4c2d82;
       background: #1d1533;
@@ -252,7 +408,7 @@
 
     .del-btn {
       display: none;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid rgba(239, 68, 68, 0.45);
       background: rgba(127, 29, 29, 0.25);
@@ -336,21 +492,27 @@
 
     .empty {
       text-align: center;
-      padding: 36px 16px;
-      color: #988eb8;
-      background: rgba(21, 16, 36, 0.6);
+      padding: 38px 16px;
+      color: #9c92bd;
+      background: rgba(21, 16, 36, 0.65);
       border-radius: 14px;
       border: 1px dashed rgba(139, 92, 246, 0.25);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 700px) {
+      .video-card {
+        grid-template-columns: 1fr;
+      }
+      .thumb-wrap {
+        width: 100%;
+      }
+      .post-card {
+        flex-direction: column;
+      }
       .form-grid {
         grid-template-columns: 1fr;
       }
-      .post {
-        flex-direction: column;
-      }
-      .post-actions {
+      .item-actions {
         flex-direction: row;
         width: 100%;
         justify-content: space-between;
@@ -362,29 +524,73 @@
   <div class="container">
     <header>
       <div>
-        <h1>Предложка видео для YouTube</h1>
-        <p class="subtitle">Предлагайте идеи, видео или темы — голосуйте лайками за лучшее</p>
+        <h1>Хаб канала</h1>
+        <p class="subtitle">Список видео с предложкой и отдельная лента постов с живыми лайками</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
 
-    <form class="card" id="ideaForm">
+    <nav class="main-nav">
+      <div class="section-tabs">
+        <button class="section-tab active" id="tabVideosBtn" type="button">🎬 Видео</button>
+        <button class="section-tab" id="tabPostsBtn" type="button">📝 Посты</button>
+      </div>
+      <button class="action-cta" id="openComposerBtn" type="button">+ Отправить видео</button>
+    </nav>
+
+    <!-- Форма добавления видео -->
+    <form class="card composer-card" id="videoForm">
+      <div class="composer-header">
+        <div class="composer-title">Отправить видео по ссылке на YouTube</div>
+        <button type="button" class="close-composer" data-close-composer>Скрыть</button>
+      </div>
       <div class="form-grid">
         <div>
-          <input type="text" id="authorInput" placeholder="Ваш ник (необязательно)" maxlength="40" />
+          <input type="text" id="videoAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
         </div>
         <div>
-          <input type="text" id="titleInput" placeholder="Название видео или идеи *" maxlength="120" required />
+          <input type="text" id="videoTitle" placeholder="Название / тема видео *" maxlength="140" required />
         </div>
         <div class="full">
-          <input type="url" id="linkInput" placeholder="Ссылка на YouTube (необязательно, https://...)" />
+          <input type="url" id="videoLink" placeholder="Ссылка на YouTube *" required />
         </div>
         <div class="full">
-          <textarea id="descInput" placeholder="Почему стоит снять/посмотреть это? *" maxlength="500" required></textarea>
+          <textarea id="videoDesc" placeholder="Комментарий или таймкод (необязательно)" maxlength="600"></textarea>
         </div>
       </div>
-      <button class="submit-btn" id="submitBtn" type="submit">Отправить предложение</button>
-      <div class="msg" id="formMsg"></div>
+
+      <div class="preview-box" id="videoPreviewBox">
+        <img id="videoPreviewImg" alt="Превью видео" />
+        <div class="preview-caption" id="videoPreviewCaption">Превью подтянуто по ссылке YouTube</div>
+      </div>
+
+      <button class="submit-btn" id="videoSubmitBtn" type="submit">Опубликовать видео</button>
+      <div class="msg" id="videoMsg"></div>
+    </form>
+
+    <!-- Форма создания поста -->
+    <form class="card composer-card" id="postForm">
+      <div class="composer-header">
+        <div class="composer-title">Написать новый пост</div>
+        <button type="button" class="close-composer" data-close-composer>Скрыть</button>
+      </div>
+      <div class="form-grid">
+        <div>
+          <input type="text" id="postAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
+        </div>
+        <div>
+          <input type="text" id="postTitle" placeholder="Заголовок поста (необязательно)" maxlength="140" />
+        </div>
+        <div class="full">
+          <textarea id="postText" placeholder="Текст поста *" maxlength="1200" required></textarea>
+        </div>
+        <div class="full">
+          <input type="url" id="postLink" placeholder="Ссылка (необязательно, https://...)" />
+        </div>
+      </div>
+
+      <button class="submit-btn" id="postSubmitBtn" type="submit">Опубликовать пост</button>
+      <div class="msg" id="postMsg"></div>
     </form>
 
     <div class="toolbar">
@@ -398,6 +604,7 @@
     <div class="feed" id="feed"></div>
   </div>
 
+  <!-- Модалка входа администратора -->
   <div class="modal-backdrop" id="authModal">
     <form class="modal" id="authForm">
       <h2>Вход администратора</h2>
@@ -444,11 +651,20 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
-    const ideasRef = collection(db, "youtube_ideas");
 
-    const ideaForm = document.getElementById("ideaForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const formMsg = document.getElementById("formMsg");
+    const videosRef = collection(db, "youtube_ideas");
+    const postsRef = collection(db, "youtube_posts");
+
+    const tabVideosBtn = document.getElementById("tabVideosBtn");
+    const tabPostsBtn = document.getElementById("tabPostsBtn");
+    const openComposerBtn = document.getElementById("openComposerBtn");
+    const videoForm = document.getElementById("videoForm");
+    const postForm = document.getElementById("postForm");
+    const videoLinkInput = document.getElementById("videoLink");
+    const videoPreviewBox = document.getElementById("videoPreviewBox");
+    const videoPreviewImg = document.getElementById("videoPreviewImg");
+    const videoPreviewCaption = document.getElementById("videoPreviewCaption");
+
     const feedEl = document.getElementById("feed");
     const countLabel = document.getElementById("countLabel");
     const sortLikesBtn = document.getElementById("sortLikesBtn");
@@ -460,20 +676,24 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const authMsg = document.getElementById("authMsg");
 
-    let allIdeas = [];
-    let sortMode = "likes";
+    let activeSection = "videos"; // "videos" | "posts"
+    let sortMode = "likes";      // "likes" | "new"
+    let allVideos = [];
+    let allPosts = [];
     let isLoggedIn = false;
 
-    const LIKED_KEY = "yt_predlozhka_liked_v1";
-    const getLikedIds = () => {
+    const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
+    const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
+
+    const getLiked = (key) => {
       try {
-        return JSON.parse(localStorage.getItem(LIKED_KEY) || "[]");
+        return JSON.parse(localStorage.getItem(key) || "[]");
       } catch {
         return [];
       }
     };
-    const saveLikedIds = (arr) => {
-      localStorage.setItem(LIKED_KEY, JSON.stringify(arr));
+    const saveLiked = (key, arr) => {
+      localStorage.setItem(key, JSON.stringify(arr));
     };
 
     function escapeHtml(str = "") {
@@ -493,6 +713,79 @@
       }
     }
 
+    function extractYouTubeId(url = "") {
+      if (!url) return null;
+      const match = url.trim().match(
+        /(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+      );
+      return match ? match[1] : null;
+    }
+
+    function getYouTubeThumbUrl(videoId, highRes = false) {
+      if (!videoId) return "";
+      return highRes
+        ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+        : `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+    }
+
+    function updateVideoPreview() {
+      const id = extractYouTubeId(videoLinkInput.value);
+      if (!id) {
+        videoPreviewBox.classList.remove("visible");
+        videoPreviewImg.removeAttribute("src");
+        return;
+      }
+      videoPreviewBox.classList.add("visible");
+      videoPreviewImg.src = getYouTubeThumbUrl(id, false);
+      videoPreviewCaption.textContent = `Найдено видео YouTube (ID: ${id}) — превью подставится автоматически`;
+    }
+
+    videoLinkInput.addEventListener("input", updateVideoPreview);
+
+    function syncSectionUI() {
+      const isVideos = activeSection === "videos";
+      tabVideosBtn.classList.toggle("active", isVideos);
+      tabPostsBtn.classList.toggle("active", !isVideos);
+      openComposerBtn.textContent = isVideos ? "+ Отправить видео" : "+ Написать пост";
+
+      videoForm.classList.remove("open");
+      postForm.classList.remove("open");
+      renderFeed();
+    }
+
+    tabVideosBtn.addEventListener("click", () => {
+      activeSection = "videos";
+      syncSectionUI();
+    });
+
+    tabPostsBtn.addEventListener("click", () => {
+      activeSection = "posts";
+      syncSectionUI();
+    });
+
+    openComposerBtn.addEventListener("click", () => {
+      if (activeSection === "videos") {
+        postForm.classList.remove("open");
+        videoForm.classList.toggle("open");
+        if (videoForm.classList.contains("open")) {
+          document.getElementById("videoTitle").focus();
+        }
+      } else {
+        videoForm.classList.remove("open");
+        postForm.classList.toggle("open");
+        if (postForm.classList.contains("open")) {
+          document.getElementById("postText").focus();
+        }
+      }
+    });
+
+    document.querySelectorAll("[data-close-composer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        videoForm.classList.remove("open");
+        postForm.classList.remove("open");
+      });
+    });
+
     onAuthStateChanged(auth, (user) => {
       isLoggedIn = Boolean(user);
       document.body.classList.toggle("admin-mode", isLoggedIn);
@@ -500,9 +793,18 @@
       adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
     });
 
-    function renderFeed() {
-      const likedIds = getLikedIds();
-      const sorted = [...allIdeas].sort((a, b) => {
+    function formatDate(ts) {
+      if (!ts?.toDate) return "только что";
+      return ts.toDate().toLocaleString("ru-RU", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function sortItems(items) {
+      return [...items].sort((a, b) => {
         if (sortMode === "likes") {
           const diff = (b.likes || 0) - (a.likes || 0);
           if (diff !== 0) return diff;
@@ -511,72 +813,130 @@
         const timeB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
         return timeB - timeA;
       });
-
-      countLabel.textContent = `Предложений: ${sorted.length}`;
-
-      if (!sorted.length) {
-        feedEl.innerHTML = `<div class="empty">Пока предложений нет. Будьте первым — напишите идею выше!</div>`;
-        return;
-      }
-
-      feedEl.innerHTML = sorted.map((item) => {
-        const liked = likedIds.includes(item.id);
-        const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
-        const dateText = item.createdAt?.toDate
-          ? item.createdAt.toDate().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
-          : "только что";
-
-        return `
-          <article class="post" data-id="${item.id}">
-            <div>
-              <div class="post-title">${escapeHtml(item.title)}</div>
-              <div class="post-desc">${escapeHtml(item.desc)}</div>
-              ${safeLink ? `<a class="post-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Открыть ссылку</a><br>` : ""}
-              <div class="post-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${dateText}</div>
-            </div>
-            <div class="post-actions">
-              <button class="like-btn ${liked ? "liked" : ""}" data-like-id="${item.id}" type="button">
-                ♥ ${item.likes || 0}
-              </button>
-              <button class="del-btn" data-del-id="${item.id}" type="button">Удалить</button>
-            </div>
-          </article>
-        `;
-      }).join("");
     }
 
-    onSnapshot(ideasRef, (snapshot) => {
-      allIdeas = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      renderFeed();
+    function renderFeed() {
+      if (activeSection === "videos") {
+        const likedIds = getLiked(LIKED_VIDEOS_KEY);
+        const sorted = sortItems(allVideos);
+        countLabel.textContent = `Видео в списке: ${sorted.length}`;
+
+        if (!sorted.length) {
+          feedEl.innerHTML = `<div class="empty">Видео пока нет. Нажмите «+ Отправить видео», чтобы добавить первое!</div>`;
+          return;
+        }
+
+        feedEl.innerHTML = sorted.map((item) => {
+          const liked = likedIds.includes(item.id);
+          const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
+          const ytId = extractYouTubeId(item.link);
+          const thumbUrl = ytId ? getYouTubeThumbUrl(ytId, false) : "";
+
+          const thumbHtml = thumbUrl
+            ? `<a class="thumb-wrap" href="${safeLink || "#"}" target="_blank" rel="noopener noreferrer">
+                 <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
+               </a>`
+            : `<a class="thumb-wrap" href="${safeLink || "#"}" target="_blank" rel="noopener noreferrer">
+                 <div class="no-thumb">Превью недоступно</div>
+               </a>`;
+
+          return `
+            <article class="video-card" data-id="${item.id}">
+              ${thumbHtml}
+              <div>
+                <div class="item-title">${escapeHtml(item.title)}</div>
+                ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
+                ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
+                <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+              </div>
+              <div class="item-actions">
+                <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
+                  ♥ ${item.likes || 0}
+                </button>
+                <button class="del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        const likedIds = getLiked(LIKED_POSTS_KEY);
+        const sorted = sortItems(allPosts);
+        countLabel.textContent = `Постов: ${sorted.length}`;
+
+        if (!sorted.length) {
+          feedEl.innerHTML = `<div class="empty">Постов пока нет. Нажмите «+ Написать пост», чтобы начать обсуждение!</div>`;
+          return;
+        }
+
+        feedEl.innerHTML = sorted.map((item) => {
+          const liked = likedIds.includes(item.id);
+          const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
+
+          return `
+            <article class="post-card" data-id="${item.id}">
+              <div>
+                ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
+                <div class="item-text">${escapeHtml(item.text)}</div>
+                ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
+                <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+              </div>
+              <div class="item-actions">
+                <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
+                  ♥ ${item.likes || 0}
+                </button>
+                <button class="del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    onSnapshot(videosRef, (snapshot) => {
+      allVideos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (activeSection === "videos") renderFeed();
     }, (err) => {
-      feedEl.innerHTML = `<div class="empty">Ошибка загрузки базы: ${escapeHtml(err.message)}</div>`;
+      if (activeSection === "videos") {
+        feedEl.innerHTML = `<div class="empty">Ошибка загрузки видео: ${escapeHtml(err.message)}</div>`;
+      }
     });
 
-    ideaForm.addEventListener("submit", async (e) => {
+    onSnapshot(postsRef, (snapshot) => {
+      allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (activeSection === "posts") renderFeed();
+    }, (err) => {
+      if (activeSection === "posts") {
+        feedEl.innerHTML = `<div class="empty">Ошибка загрузки постов: ${escapeHtml(err.message)}</div>`;
+      }
+    });
+
+    videoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      formMsg.textContent = "";
-      formMsg.className = "msg";
+      const msgEl = document.getElementById("videoMsg");
+      const btn = document.getElementById("videoSubmitBtn");
+      msgEl.textContent = "";
+      msgEl.className = "msg";
 
-      const author = document.getElementById("authorInput").value.trim().slice(0, 40) || "Аноним";
-      const title = document.getElementById("titleInput").value.trim().slice(0, 120);
-      const link = document.getElementById("linkInput").value.trim().slice(0, 300);
-      const desc = document.getElementById("descInput").value.trim().slice(0, 500);
+      const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
+      const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
+      const link = document.getElementById("videoLink").value.trim().slice(0, 300);
+      const desc = document.getElementById("videoDesc").value.trim().slice(0, 600);
 
-      if (!title || !desc) {
-        formMsg.textContent = "Заполните название и описание предложения.";
-        formMsg.className = "msg error";
+      if (!title || !link) {
+        msgEl.textContent = "Укажите название и ссылку на видео.";
+        msgEl.className = "msg error";
         return;
       }
 
-      if (link && !isSafeUrl(link)) {
-        formMsg.textContent = "Ссылка должна начинаться с https:// или http://";
-        formMsg.className = "msg error";
+      if (!isSafeUrl(link)) {
+        msgEl.textContent = "Ссылка должна начинаться с https:// или http://";
+        msgEl.className = "msg error";
         return;
       }
 
-      submitBtn.disabled = true;
+      btn.disabled = true;
       try {
-        await addDoc(ideasRef, {
+        await addDoc(videosRef, {
           author,
           title,
           link,
@@ -584,14 +944,62 @@
           likes: 0,
           createdAt: serverTimestamp()
         });
-        ideaForm.reset();
-        formMsg.textContent = "Предложение добавлено!";
-        formMsg.className = "msg ok";
+        videoForm.reset();
+        updateVideoPreview();
+        videoForm.classList.remove("open");
+        msgEl.textContent = "Видео добавлено!";
+        msgEl.className = "msg ok";
       } catch (err) {
-        formMsg.textContent = "Не удалось отправить: " + err.message;
-        formMsg.className = "msg error";
+        msgEl.textContent = "Ошибка отправки: " + err.message;
+        msgEl.className = "msg error";
       } finally {
-        submitBtn.disabled = false;
+        btn.disabled = false;
+      }
+    });
+
+    postForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("postMsg");
+      const btn = document.getElementById("postSubmitBtn");
+      msgEl.textContent = "";
+      msgEl.className = "msg";
+
+      const author = document.getElementById("postAuthor").value.trim().slice(0, 40) || "Аноним";
+      const title = document.getElementById("postTitle").value.trim().slice(0, 140);
+      const text = document.getElementById("postText").value.trim().slice(0, 1200);
+      const link = document.getElementById("postLink").value.trim().slice(0, 300);
+
+      if (!text) {
+        msgEl.textContent = "Напишите текст поста.";
+        msgEl.className = "msg error";
+        return;
+      }
+
+      if (link && !isSafeUrl(link)) {
+        msgEl.textContent = "Ссылка должна начинаться с https:// или http://";
+        msgEl.className = "msg error";
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        await addDoc(postsRef, {
+          author,
+          title,
+          text,
+          link,
+          likes: 0,
+          createdAt: serverTimestamp()
+        });
+        postForm.reset();
+        postForm.classList.remove("open");
+        msgEl.textContent = "Пост опубликован!";
+        msgEl.className = "msg ok";
+      } catch (err) {
+        msgEl.textContent = "Ошибка публикации: " + err.message;
+        msgEl.className = "msg error";
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -599,17 +1007,19 @@
       const likeBtn = e.target.closest("[data-like-id]");
       if (likeBtn) {
         const id = likeBtn.getAttribute("data-like-id");
-        const likedIds = getLikedIds();
+        const colName = likeBtn.getAttribute("data-like-collection");
+        const storageKey = colName === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
+        const likedIds = getLiked(storageKey);
         const alreadyLiked = likedIds.includes(id);
         const delta = alreadyLiked ? -1 : 1;
 
         const nextLiked = alreadyLiked
           ? likedIds.filter((x) => x !== id)
           : [...likedIds, id];
-        saveLikedIds(nextLiked);
+        saveLiked(storageKey, nextLiked);
 
         try {
-          await updateDoc(doc(db, "youtube_ideas", id), {
+          await updateDoc(doc(db, colName, id), {
             likes: increment(delta)
           });
         } catch (err) {
@@ -621,8 +1031,9 @@
       const delBtn = e.target.closest("[data-del-id]");
       if (delBtn && isLoggedIn) {
         const id = delBtn.getAttribute("data-del-id");
+        const colName = delBtn.getAttribute("data-del-collection");
         try {
-          await deleteDoc(doc(db, "youtube_ideas", id));
+          await deleteDoc(doc(db, colName, id));
         } catch (err) {
           alert("Ошибка удаления: " + err.message);
         }
