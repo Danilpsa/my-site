@@ -560,6 +560,10 @@
       text-align: center;
     }
 
+    .mod-btn.visible-btn {
+      display: inline-block;
+    }
+
     .watch-btn {
       border: 1px solid rgba(74, 222, 128, 0.45);
       background: rgba(20, 83, 45, 0.28);
@@ -1128,6 +1132,10 @@
 
     const clientId = getClientId();
 
+    function canDeleteOwnItem(item) {
+      return Boolean(item?.authorClientId && item.authorClientId === clientId);
+    }
+
     function normalizeAuthorKey(author = "") {
       return String(author || "Аноним").trim().toLowerCase().slice(0, 40) || "аноним";
     }
@@ -1567,6 +1575,7 @@
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
           const isWatched = Boolean(item.watched);
+          const isOwn = canDeleteOwnItem(item);
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
@@ -1600,7 +1609,7 @@
                     ${isWatched ? "✓ Просмотрено" : "Просмотрено"}
                   </button>
                   <button class="mod-btn ban-btn" data-open-punish="ban" data-punish-author="${escapeHtml(authorName)}" type="button">Забанить</button>
-                  <button class="mod-btn del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео или оставьте комментарий...")}
@@ -1624,6 +1633,7 @@
 
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
+          const isOwn = canDeleteOwnItem(item);
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
           const authorName = item.author || "Аноним";
@@ -1641,7 +1651,7 @@
                   <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
                     ♥ ${item.likes || 0}
                   </button>
-                  <button class="mod-btn del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту...")}
@@ -1828,6 +1838,7 @@
       try {
         await addDoc(videosRef, {
           author,
+          authorClientId: clientId,
           title,
           link: yt.cleanUrl,
           desc,
@@ -1899,6 +1910,7 @@
       try {
         await addDoc(postsRef, {
           author,
+          authorClientId: clientId,
           title,
           text,
           link: linkCheck.cleanUrl,
@@ -1991,9 +2003,12 @@
       }
 
       const delBtn = e.target.closest("[data-del-id]");
-      if (delBtn && isLoggedIn) {
+      if (delBtn) {
         const id = delBtn.getAttribute("data-del-id");
         const colName = delBtn.getAttribute("data-del-collection");
+        const list = colName === "youtube_posts" ? allPosts : allVideos;
+        const target = list.find((item) => item.id === id);
+        if (!isLoggedIn && !canDeleteOwnItem(target)) return;
         try {
           await deleteDoc(doc(db, colName, id));
         } catch (err) {
