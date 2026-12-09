@@ -630,13 +630,14 @@
       margin: 6px 0 10px;
     }
 
-    .post-photo-link {
+    .post-photo-frame {
       display: inline-block;
       border-radius: 11px;
       overflow: hidden;
       border: 1px solid rgba(168, 85, 247, 0.28);
       background: #120d21;
       max-width: 100%;
+      user-select: none;
     }
 
     .post-photo-img {
@@ -646,6 +647,7 @@
       width: auto;
       height: auto;
       object-fit: contain;
+      pointer-events: none;
     }
 
     .submit-btn {
@@ -2851,9 +2853,9 @@
 
           const photoHtml = safePhoto
             ? `<div class="post-photo-wrap">
-                 <a class="post-photo-link" href="${safePhoto}" target="_blank" rel="noopener noreferrer" title="Открыть фото в полном размере">
-                   <img class="post-photo-img" src="${safePhoto}" alt="Фото к посту" loading="lazy" />
-                 </a>
+                 <div class="post-photo-frame">
+                   <img class="post-photo-img" src="${safePhoto}" alt="Фото к посту" loading="lazy" draggable="false" />
+                 </div>
                </div>`
             : "";
 
