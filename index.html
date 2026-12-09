@@ -67,6 +67,51 @@
       animation: fadeSlideIn 0.35s ease both;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-header-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(234, 179, 8, 0.22));
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
+    }
+
+    body.admin-mode .admin-header-badge {
+      display: inline-flex;
+    }
+
+    .admin-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fef08a;
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(234, 179, 8, 0.24));
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+
+    .admin-author-highlight {
+      color: #f3e8ff;
+      text-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
+    }
+
     h1 {
       font-size: 1.9rem;
       color: #e4d6ff;
@@ -203,28 +248,36 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
     }
 
-    .mod-panel {
+    .mod-panel,
+    .post-comments-monitor,
+    .audit-panel {
       display: none;
-      background: rgba(26, 18, 46, 0.95);
-      border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 16px;
       padding: 18px 20px;
       margin-bottom: 18px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
+    .mod-panel {
+      background: rgba(26, 18, 46, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+
     .post-comments-monitor {
-      display: none;
       background: rgba(23, 16, 42, 0.95);
       border: 1px solid rgba(168, 85, 247, 0.42);
-      border-radius: 16px;
-      padding: 18px 20px;
       margin-bottom: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .audit-panel {
+      background: rgba(18, 15, 34, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      margin-bottom: 22px;
     }
 
     body.admin-mode .mod-panel,
-    body.admin-mode .post-comments-monitor {
+    body.admin-mode .post-comments-monitor,
+    body.admin-mode .audit-panel {
       display: block;
       animation: panelReveal 0.25s ease both;
     }
@@ -250,13 +303,20 @@
       color: #e9d5ff;
     }
 
+    .audit-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #bae6fd;
+    }
+
     .mod-panel-sub {
       font-size: 0.84rem;
       color: #b5accf;
     }
 
     .punish-list,
-    .monitor-list {
+    .monitor-list,
+    .audit-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -266,7 +326,8 @@
     }
 
     .punish-row,
-    .monitor-row {
+    .monitor-row,
+    .audit-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -277,6 +338,32 @@
       padding: 10px 14px;
       flex-wrap: wrap;
       animation: fadeSlideIn 0.22s ease both;
+    }
+
+    .audit-action-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      margin-right: 6px;
+    }
+
+    .audit-detail {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      margin-top: 4px;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .audit-meta {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 3px;
     }
 
     .punish-info {
@@ -556,7 +643,6 @@
       border-color: rgba(34, 197, 94, 0.28);
     }
 
-    /* Мягкая подсветка подозрительных записей/комментариев только в режиме админа */
     body.admin-mode .evasion-suspicious {
       border-left: 3px solid #f59e0b !important;
       border-color: rgba(245, 158, 11, 0.48);
@@ -1102,7 +1188,10 @@
         <h1>Хаб канала</h1>
         <p class="subtitle">Предложка видео для стрима, посты, лайки и комментарии</p>
       </div>
-      <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
+      <div class="header-right">
+        <span class="admin-header-badge" id="adminHeaderBadge">👑 Админ</span>
+        <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
+      </div>
     </header>
 
     <section class="rules-box" aria-label="Правила">
@@ -1132,6 +1221,16 @@
       </div>
       <div class="monitor-list" id="postMonitorList">
         <div class="punish-empty">Комментариев к постам пока нет.</div>
+      </div>
+    </section>
+
+    <section class="audit-panel" id="auditPanel">
+      <div class="mod-panel-header">
+        <div class="audit-title">📜 Журнал действий модератора</div>
+        <div class="mod-panel-sub" id="auditCount">Записей: 0</div>
+      </div>
+      <div class="audit-list" id="auditList">
+        <div class="punish-empty">Действий модератора пока не зафиксировано.</div>
       </div>
     </section>
 
@@ -1273,6 +1372,10 @@
     const videosRef = collection(db, "youtube_ideas");
     const postsRef = collection(db, "youtube_posts");
     const bansRef = collection(db, "moderation_bans");
+    const logsRef = collection(db, "moderation_logs");
+
+    // Можно добавить сюда свои постоянные ники в нижнем регистре, чтобы выделяться значком админа
+    const ADMIN_NICKS = new Set(["admin", "админ", "luntickq", "lyntickq", "danilpsa"]);
 
     const tabVideosBtn = document.getElementById("tabVideosBtn");
     const tabPostsBtn = document.getElementById("tabPostsBtn");
@@ -1288,6 +1391,8 @@
     const modPanelCountEl = document.getElementById("modPanelCount");
     const postMonitorListEl = document.getElementById("postMonitorList");
     const postMonitorCountEl = document.getElementById("postMonitorCount");
+    const auditListEl = document.getElementById("auditList");
+    const auditCountEl = document.getElementById("auditCount");
 
     const feedEl = document.getElementById("feed");
     const countLabel = document.getElementById("countLabel");
@@ -1368,7 +1473,9 @@
     let allPosts = [];
     let activeBans = new Map();
     let rawPunishments = [];
+    let modLogs = [];
     let isLoggedIn = false;
+    let currentAdminEmail = "";
     let pendingPunish = null;
 
     const openComments = new Set();
@@ -1410,9 +1517,6 @@
       "is.gd", "www.is.gd"
     ]);
 
-    // =========================================================
-    // ANTI-EVASION (мягкая подсветка для админа без автобана)
-    // =========================================================
     const CYRILLIC_TO_LATIN = {
       а: "a", в: "b", с: "c", е: "e", ё: "e", н: "h", і: "i", ї: "i",
       к: "k", м: "m", о: "o", р: "p", т: "t", х: "x", у: "y", з: "3"
@@ -1421,6 +1525,66 @@
     const LEET_TO_CHAR = {
       "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"
     };
+
+    function isAdminEntry(item) {
+      if (item?.isAdminAuthor) return true;
+      const cleanNick = String(item?.author || "").trim().toLowerCase();
+      return ADMIN_NICKS.has(cleanNick);
+    }
+
+    function renderAuthorWithAdminBadge(authorName, itemOrFlag) {
+      const safeAuthor = escapeHtml(authorName || "Аноним");
+      const showBadge = typeof itemOrFlag === "boolean" ? itemOrFlag : isAdminEntry(itemOrFlag);
+      if (!showBadge) {
+        return `<b>${safeAuthor}</b>`;
+      }
+      return `<b class="admin-author-highlight">${safeAuthor}</b><span class="admin-badge-inline" title="Администратор канала">👑 Админ</span>`;
+    }
+
+    async function recordModAction(actionType, details, target = "") {
+      if (!isLoggedIn) return;
+      try {
+        await addDoc(logsRef, {
+          action: String(actionType || "Действие").slice(0, 80),
+          details: String(details || "").slice(0, 300),
+          target: String(target || "").slice(0, 120),
+          adminEmail: currentAdminEmail || "admin",
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        console.error("Audit log error:", err);
+      }
+    }
+
+    function renderAuditPanel() {
+      if (!isLoggedIn) return;
+      const sorted = [...modLogs].sort((a, b) => {
+        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tB - tA;
+      });
+
+      auditCountEl.textContent = `Записей: ${sorted.length}`;
+
+      if (!sorted.length) {
+        auditListEl.innerHTML = `<div class="punish-empty">Действий модератора пока не зафиксировано.</div>`;
+        return;
+      }
+
+      auditListEl.innerHTML = sorted.slice(0, 40).map((entry) => `
+        <div class="audit-row">
+          <div>
+            <div>
+              <span class="audit-action-badge">${escapeHtml(entry.action || "Действие")}</span>
+              <span class="punish-user">${escapeHtml(entry.adminEmail || "Админ")}</span>
+              <span class="punish-meta">• ${formatDate(entry.createdAt)}</span>
+            </div>
+            <div class="audit-detail">${escapeHtml(entry.details || "")}</div>
+            ${entry.target ? `<div class="audit-meta">Цель: ${escapeHtml(entry.target)}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
 
     function detectEvasion(rawText = "") {
       const reasons = [];
@@ -1544,6 +1708,7 @@
             postId: post.id,
             postLabel: postLabel || "Пост без заголовка",
             author: c.author || "Аноним",
+            isAdminAuthor: Boolean(c.isAdminAuthor),
             text: c.text || "",
             createdAt: c.createdAt
           });
@@ -1570,7 +1735,7 @@
             <div>
               <span class="monitor-post-tag">Пост: ${escapeHtml(c.postLabel)}</span>
               <div>
-                <span class="comment-author">${escapeHtml(c.author)}</span>
+                <span class="comment-author">${renderAuthorWithAdminBadge(c.author, c)}</span>
                 <span class="comment-time">${formatDate(c.createdAt)}</span>
                 ${check.suspicious ? `<span class="evasion-alert-label"> • ⚠ ${escapeHtml(check.reasons.join(", "))}</span>` : ""}
               </div>
@@ -1609,9 +1774,16 @@
       if (delBtn) {
         const postId = delBtn.getAttribute("data-monitor-del-post");
         const commentId = delBtn.getAttribute("data-monitor-del-id");
+        const list = commentsCache.get(`youtube_posts:${postId}`) || [];
+        const target = list.find((item) => item.id === commentId);
         delBtn.disabled = true;
         try {
           await deleteDoc(doc(db, "youtube_posts", postId, "comments", commentId));
+          await recordModAction(
+            "Удалён комментарий к посту",
+            `Автор: ${target?.author || "Аноним"} — «${(target?.text || "").slice(0, 90)}»`,
+            postId
+          );
         } catch (err) {
           alert("Ошибка удаления комментария: " + err.message);
           delBtn.disabled = false;
@@ -1657,9 +1829,15 @@
       const btn = e.target.closest("[data-unpunish-id]");
       if (!btn || !isLoggedIn) return;
       const docId = btn.getAttribute("data-unpunish-id");
+      const target = rawPunishments.find((p) => p.id === docId);
       btn.disabled = true;
       try {
         await deleteDoc(doc(db, "moderation_bans", docId));
+        await recordModAction(
+          "Снято ограничение",
+          `Снят ${target?.type === "ban" ? "бан на видео" : "мут в комментариях"} с «${target?.targetAuthor || "Аноним"}»`,
+          target?.targetAuthor || docId
+        );
       } catch (err) {
         alert("Ошибка снятия ограничения: " + err.message);
         btn.disabled = false;
@@ -1936,6 +2114,7 @@
 
     onAuthStateChanged(auth, (user) => {
       isLoggedIn = Boolean(user);
+      currentAdminEmail = user?.email || "";
       document.body.classList.toggle("admin-mode", isLoggedIn);
       adminToggleBtn.classList.toggle("active", isLoggedIn);
       adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
@@ -1947,6 +2126,7 @@
         allPosts.forEach((p) => ensureCommentsSubscription("youtube_posts", p.id));
         renderPunishmentsPanel();
         renderPostCommentsMonitor();
+        renderAuditPanel();
       }
       renderFeed();
     });
@@ -2026,7 +2206,7 @@
         return `
           <div class="comment-item ${evasion.isSuspicious ? "evasion-suspicious" : ""}">
             <div class="comment-body">
-              <span class="comment-author">${escapeHtml(authorName)}</span>
+              <span class="comment-author">${renderAuthorWithAdminBadge(authorName, c)}</span>
               <span class="comment-time">${formatDate(c.createdAt)}</span>
               <div class="comment-text">${escapeHtml(c.text)}</div>
               ${evasion.html}
@@ -2134,7 +2314,7 @@
                   <div class="item-title">${escapeHtml(item.title)}${watchedBadgeHtml}</div>
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
-                  <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
+                  <div class="item-meta">Автор: ${renderAuthorWithAdminBadge(authorName, item)} • ${formatDate(item.createdAt)}</div>
                   ${evasion.html}
                 </div>
                 <div class="item-actions">
@@ -2187,7 +2367,7 @@
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
                   <div class="item-text">${escapeHtml(item.text)}</div>
                   ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
-                  <div class="item-meta">Автор: <b>${escapeHtml(authorName)}</b> • ${formatDate(item.createdAt)}</div>
+                  <div class="item-meta">Автор: ${renderAuthorWithAdminBadge(authorName, item)} • ${formatDate(item.createdAt)}</div>
                   ${evasion.html}
                 </div>
                 <div class="item-actions">
@@ -2252,6 +2432,15 @@
       console.error("Bans listener error:", err);
     });
 
+    onSnapshot(logsRef, (snapshot) => {
+      modLogs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (isLoggedIn) {
+        renderAuditPanel();
+      }
+    }, (err) => {
+      console.error("Mod logs listener error:", err);
+    });
+
     function openPunishModal(type, author) {
       if (!isLoggedIn) return;
       pendingPunish = { type, author: author || "Аноним" };
@@ -2310,6 +2499,12 @@
           untilMs,
           updatedAt: serverTimestamp()
         });
+
+        await recordModAction(
+          isBan ? "Выдан бан на видео" : "Выдан мут в комментариях",
+          `Пользователь: «${author}» — срок: ${chosen.label}`,
+          author
+        );
 
         punishModal.classList.remove("open");
         pendingPunish = null;
@@ -2386,6 +2581,7 @@
         await addDoc(videosRef, {
           author,
           authorClientId: clientId,
+          isAdminAuthor: isLoggedIn,
           title,
           link: yt.cleanUrl,
           desc,
@@ -2459,6 +2655,7 @@
         await addDoc(postsRef, {
           author,
           authorClientId: clientId,
+          isAdminAuthor: isLoggedIn,
           title,
           text,
           link: linkCheck.cleanUrl,
@@ -2490,6 +2687,11 @@
           await updateDoc(doc(db, "youtube_ideas", id), {
             watched: nextWatched
           });
+          await recordModAction(
+            nextWatched ? "Отмечено просмотренным" : "Снята отметка просмотра",
+            `Видео: «${target?.title || id}»`,
+            id
+          );
         } catch (err) {
           alert("Ошибка обновления статуса: " + err.message);
         } finally {
@@ -2559,6 +2761,16 @@
         if (!isLoggedIn && !canDeleteOwnItem(target)) return;
         try {
           await deleteDoc(doc(db, colName, id));
+          if (isLoggedIn) {
+            const label = colName === "youtube_posts"
+              ? `Пост: «${(target?.title || target?.text || id).slice(0, 80)}»`
+              : `Видео: «${target?.title || id}»`;
+            await recordModAction(
+              colName === "youtube_posts" ? "Удалён пост" : "Удалено видео",
+              `${label} (автор: ${target?.author || "Аноним"})`,
+              id
+            );
+          }
         } catch (err) {
           alert("Ошибка удаления: " + err.message);
         }
@@ -2570,8 +2782,15 @@
         const colName = delCommentBtn.getAttribute("data-del-comment-col");
         const itemId = delCommentBtn.getAttribute("data-del-comment-item");
         const commentId = delCommentBtn.getAttribute("data-del-comment-id");
+        const list = commentsCache.get(`${colName}:${itemId}`) || [];
+        const target = list.find((c) => c.id === commentId);
         try {
           await deleteDoc(doc(db, colName, itemId, "comments", commentId));
+          await recordModAction(
+            "Удалён комментарий",
+            `Автор: ${target?.author || "Аноним"} — «${(target?.text || "").slice(0, 90)}»`,
+            `${colName}/${itemId}`
+          );
         } catch (err) {
           alert("Ошибка удаления комментария: " + err.message);
         }
@@ -2657,6 +2876,7 @@
       try {
         await addDoc(collection(db, colName, itemId, "comments"), {
           author,
+          isAdminAuthor: isLoggedIn,
           text,
           createdAt: serverTimestamp()
         });
