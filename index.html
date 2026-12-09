@@ -30,7 +30,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     h1 {
@@ -62,6 +62,37 @@
       background: #9333ea;
       color: #fff;
       border-color: #c084fc;
+    }
+
+    .rules-box {
+      background: rgba(20, 14, 36, 0.88);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-radius: 15px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .rules-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 8px;
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      font-size: 0.86rem;
+      color: #c4b9e2;
+      line-height: 1.42;
+    }
+
+    .rules-list li::before {
+      content: "• ";
+      color: #c084fc;
+      font-weight: 700;
     }
 
     .main-nav {
@@ -849,6 +880,9 @@
     }
 
     @media (max-width: 700px) {
+      .rules-list {
+        grid-template-columns: 1fr;
+      }
       .video-top {
         grid-template-columns: 1fr;
       }
@@ -881,10 +915,20 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Предложка видео, посты, лайки, комментарии и модерация</p>
+        <p class="subtitle">Предложка видео для стрима, посты, лайки и комментарии</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
+
+    <section class="rules-box" aria-label="Правила">
+      <div class="rules-title">📌 Минимальные правила</div>
+      <ul class="rules-list">
+        <li>В предложку видео — только ссылки на YouTube (дубликаты раз в 24 часа).</li>
+        <li>В комментариях запрещены ссылки, флуд и любой код/разметка.</li>
+        <li>В постах нельзя кидать целые HTML/CSS-простыни — максимум короткий фрагмент кода.</li>
+        <li>Своё видео или пост можно удалить, за спам и флуд выдаётся мут или бан.</li>
+      </ul>
+    </section>
 
     <section class="mod-panel" id="modPanel">
       <div class="mod-panel-header">
