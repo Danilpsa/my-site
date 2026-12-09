@@ -134,6 +134,117 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
     }
 
+    .mod-panel {
+      display: none;
+      background: rgba(26, 18, 46, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    body.admin-mode .mod-panel {
+      display: block;
+    }
+
+    .mod-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mod-panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .mod-panel-sub {
+      font-size: 0.84rem;
+      color: #b5accf;
+    }
+
+    .punish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .punish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(13, 9, 24, 0.85);
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      border-radius: 11px;
+      padding: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .punish-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .punish-badge {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .punish-badge.ban {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+
+    .punish-badge.mute {
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+    }
+
+    .punish-user {
+      font-weight: 700;
+      color: #f3e8ff;
+    }
+
+    .punish-meta {
+      color: #9e93c4;
+      font-size: 0.84rem;
+    }
+
+    .unpunish-btn {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .unpunish-btn:hover {
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    .punish-empty {
+      font-size: 0.88rem;
+      color: #968cb8;
+      padding: 4px 2px;
+    }
+
     .composer-card {
       display: none;
     }
@@ -726,6 +837,17 @@
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
 
+    <!-- Панель активных банов и мутов (видна только администратору) -->
+    <section class="mod-panel" id="modPanel">
+      <div class="mod-panel-header">
+        <div class="mod-panel-title">🛡️ Активные баны и муты</div>
+        <div class="mod-panel-sub" id="modPanelCount">Активных ограничений: 0</div>
+      </div>
+      <div class="punish-list" id="punishList">
+        <div class="punish-empty">Активных банов и мутов нет.</div>
+      </div>
+    </section>
+
     <nav class="main-nav">
       <div class="section-tabs">
         <button class="section-tab active" id="tabVideosBtn" type="button">🎬 Видео</button>
@@ -876,6 +998,9 @@
     const videoPreviewImg = document.getElementById("videoPreviewImg");
     const videoPreviewCaption = document.getElementById("videoPreviewCaption");
 
+    const punishListEl = document.getElementById("punishList");
+    const modPanelCountEl = document.getElementById("modPanelCount");
+
     const feedEl = document.getElementById("feed");
     const countLabel = document.getElementById("countLabel");
     const sortLikesBtn = document.getElementById("sortLikesBtn");
@@ -900,9 +1025,10 @@
     let sortMode = "likes";
     let allVideos = [];
     let allPosts = [];
-    let activeBans = new Map(); // ключ: `video:${nick}` или `mute:${nick}` -> { untilMs, label }
+    let activeBans = new Map();
+    let rawPunishments = [];
     let isLoggedIn = false;
-    let pendingPunish = null; // { type: 'ban' | 'mute', author: string }
+    let pendingPunish = null;
 
     const openComments = new Set();
     const commentsCache = new Map();
@@ -968,6 +1094,7 @@
     function formatRemaining(untilMs) {
       const diffMs = untilMs - Date.now();
       if (diffMs <= 0) return "";
+      if (diffMs > 50 * 365 * 24 * 60 * 60 * 1000) return "навсегда";
       const mins = Math.ceil(diffMs / 60000);
       if (mins < 60) return `${mins} мин.`;
       const hours = Math.ceil(diffMs / 3600000);
@@ -975,6 +1102,53 @@
       const days = Math.ceil(diffMs / 86400000);
       return `${days} дн.`;
     }
+
+    function renderPunishmentsPanel() {
+      const now = Date.now();
+      const validList = rawPunishments.filter((p) => typeof p.untilMs === "number" && p.untilMs > now);
+      modPanelCountEl.textContent = `Активных ограничений: ${validList.length}`;
+
+      if (!validList.length) {
+        punishListEl.innerHTML = `<div class="punish-empty">Активных банов и мутов нет.</div>`;
+        return;
+      }
+
+      punishListEl.innerHTML = validList.map((p) => {
+        const isBan = p.type === "ban";
+        const badgeClass = isBan ? "ban" : "mute";
+        const badgeText = isBan ? "Бан на видео" : "Мут в комментариях";
+        const rem = formatRemaining(p.untilMs);
+        const termText = p.label ? `${p.label} • осталось ${rem}` : `Осталось ${rem}`;
+
+        return `
+          <div class="punish-row">
+            <div class="punish-info">
+              <span class="punish-badge ${badgeClass}">${badgeText}</span>
+              <span class="punish-user">${escapeHtml(p.targetAuthor || "Аноним")}</span>
+              <span class="punish-meta">${escapeHtml(termText)}</span>
+            </div>
+            <button
+              type="button"
+              class="unpunish-btn"
+              data-unpunish-id="${escapeHtml(p.id)}"
+            >Снять</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    punishListEl.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-unpunish-id]");
+      if (!btn || !isLoggedIn) return;
+      const docId = btn.getAttribute("data-unpunish-id");
+      btn.disabled = true;
+      try {
+        await deleteDoc(doc(db, "moderation_bans", docId));
+      } catch (err) {
+        alert("Ошибка снятия ограничения: " + err.message);
+        btn.disabled = false;
+      }
+    });
 
     function getActivePunishment(type, author = "") {
       const prefix = type === "ban" ? "video" : "mute";
@@ -1160,6 +1334,9 @@
       document.body.classList.toggle("admin-mode", isLoggedIn);
       adminToggleBtn.classList.toggle("active", isLoggedIn);
       adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
+      if (isLoggedIn) {
+        renderPunishmentsPanel();
+      }
     });
 
     function formatDate(ts) {
@@ -1398,6 +1575,7 @@
 
     onSnapshot(bansRef, (snapshot) => {
       const nextMap = new Map();
+      const list = [];
       snapshot.docs.forEach((d) => {
         const data = d.data();
         if (data.key && typeof data.untilMs === "number") {
@@ -1406,8 +1584,11 @@
             label: data.label || ""
           });
         }
+        list.push({ id: d.id, ...data });
       });
       activeBans = nextMap;
+      rawPunishments = list;
+      renderPunishmentsPanel();
     }, (err) => {
       console.error("Bans listener error:", err);
     });
