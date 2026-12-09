@@ -287,15 +287,25 @@
       gap: 14px;
     }
 
-    .video-card {
+    .entry-shell {
       background: rgba(21, 16, 36, 0.94);
       border: 1px solid rgba(139, 92, 246, 0.24);
       border-radius: 15px;
       padding: 16px;
+    }
+
+    .video-top {
       display: grid;
       grid-template-columns: 224px 1fr auto;
       gap: 16px;
       align-items: center;
+    }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
     }
 
     .thumb-wrap {
@@ -327,17 +337,6 @@
       font-size: 0.85rem;
       padding: 8px;
       text-align: center;
-    }
-
-    .post-card {
-      background: rgba(21, 16, 36, 0.94);
-      border: 1px solid rgba(139, 92, 246, 0.24);
-      border-radius: 15px;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
     }
 
     .item-title {
@@ -406,6 +405,25 @@
       color: #fff;
     }
 
+    .comment-toggle-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      background: rgba(29, 21, 51, 0.8);
+      color: #d8b4fe;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .comment-toggle-btn:hover,
+    .comment-toggle-btn.open {
+      background: rgba(126, 34, 206, 0.35);
+      border-color: #c084fc;
+      color: #fff;
+    }
+
     .del-btn {
       display: none;
       padding: 6px 11px;
@@ -419,6 +437,117 @@
 
     body.admin-mode .del-btn {
       display: inline-block;
+    }
+
+    .comments-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .comments-panel.open {
+      display: block;
+    }
+
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .comment-item {
+      background: rgba(15, 10, 27, 0.88);
+      border: 1px solid rgba(139, 92, 246, 0.18);
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .comment-author {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #d8b4fe;
+    }
+
+    .comment-time {
+      font-size: 0.76rem;
+      color: #7d739e;
+      margin-left: 6px;
+    }
+
+    .comment-text {
+      font-size: 0.9rem;
+      color: #e2dcf5;
+      margin-top: 3px;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .comment-del-btn {
+      display: none;
+      background: rgba(127, 29, 29, 0.28);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    body.admin-mode .comment-del-btn {
+      display: inline-block;
+    }
+
+    .comment-form {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .comment-form input {
+      padding: 9px 11px;
+      font-size: 0.88rem;
+    }
+
+    .comment-send-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #9333ea;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .comment-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .comment-status {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      min-height: 16px;
+    }
+
+    .comment-status.error { color: #f87171; }
+    .comment-empty {
+      font-size: 0.86rem;
+      color: #8c82ad;
+      padding: 6px 2px;
     }
 
     .modal-backdrop {
@@ -500,13 +629,13 @@
     }
 
     @media (max-width: 700px) {
-      .video-card {
+      .video-top {
         grid-template-columns: 1fr;
       }
       .thumb-wrap {
         width: 100%;
       }
-      .post-card {
+      .post-top {
         flex-direction: column;
       }
       .form-grid {
@@ -514,8 +643,12 @@
       }
       .item-actions {
         flex-direction: row;
+        flex-wrap: wrap;
         width: 100%;
         justify-content: space-between;
+      }
+      .comment-form {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -525,7 +658,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Только ссылки на YouTube для видео и проверка ссылок в постах</p>
+        <p class="subtitle">Видео с предложкой, посты, лайки и комментарии под каждым предложением</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
@@ -678,6 +811,10 @@
     let allVideos = [];
     let allPosts = [];
     let isLoggedIn = false;
+
+    const openComments = new Set();
+    const commentsCache = new Map(); // ключ: `${colName}:${itemId}` -> массив комментариев
+    const commentListeners = new Map(); // ключ: `${colName}:${itemId}` -> unsubscribe
 
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
@@ -865,6 +1002,85 @@
       });
     }
 
+    function ensureCommentsSubscription(colName, itemId) {
+      const key = `${colName}:${itemId}`;
+      if (commentListeners.has(key)) return;
+
+      const commentsCol = collection(db, colName, itemId, "comments");
+      const unsub = onSnapshot(commentsCol, (snapshot) => {
+        const list = snapshot.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => {
+            const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : Date.now();
+            const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : Date.now();
+            return tA - tB;
+          });
+        commentsCache.set(key, list);
+        renderCommentsBox(colName, itemId);
+      }, (err) => {
+        console.error("Comments error:", err);
+      });
+
+      commentListeners.set(key, unsub);
+    }
+
+    function renderCommentsBox(colName, itemId) {
+      const key = `${colName}:${itemId}`;
+      const listEl = document.querySelector(`[data-comments-list="${key}"]`);
+      const countEl = document.querySelector(`[data-comment-count="${key}"]`);
+      const comments = commentsCache.get(key) || [];
+
+      if (countEl) {
+        countEl.textContent = comments.length;
+      }
+
+      if (!listEl) return;
+
+      if (!comments.length) {
+        listEl.innerHTML = `<div class="comment-empty">Комментариев пока нет. Напишите первый!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = comments.map((c) => `
+        <div class="comment-item">
+          <div>
+            <span class="comment-author">${escapeHtml(c.author || "Аноним")}</span>
+            <span class="comment-time">${formatDate(c.createdAt)}</span>
+            <div class="comment-text">${escapeHtml(c.text)}</div>
+          </div>
+          <button
+            class="comment-del-btn"
+            type="button"
+            title="Удалить комментарий"
+            data-del-comment-col="${colName}"
+            data-del-comment-item="${itemId}"
+            data-del-comment-id="${c.id}"
+          >×</button>
+        </div>
+      `).join("");
+    }
+
+    function buildCommentsHtml(colName, itemId) {
+      const key = `${colName}:${itemId}`;
+      const isOpen = openComments.has(key);
+      const cached = commentsCache.get(key);
+      const countText = cached ? cached.length : "💬";
+
+      return `
+        <div class="comments-panel ${isOpen ? "open" : ""}" data-comments-panel="${key}">
+          <div class="comments-list" data-comments-list="${key}">
+            ${cached ? "" : `<div class="comment-empty">Загрузка комментариев...</div>`}
+          </div>
+          <form class="comment-form" data-comment-form="${key}" data-col="${colName}" data-item-id="${itemId}">
+            <input type="text" name="author" placeholder="Ваш ник (необязательно)" maxlength="40" />
+            <input type="text" name="text" placeholder="Написать комментарий..." maxlength="500" required />
+            <button type="submit" class="comment-send-btn">Отправить</button>
+          </form>
+          <div class="comment-status" data-comment-status="${key}"></div>
+        </div>
+      `;
+    }
+
     function renderFeed() {
       if (activeSection === "videos") {
         const likedIds = getLiked(LIKED_VIDEOS_KEY);
@@ -881,6 +1097,9 @@
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
           const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
+          const key = `youtube_ideas:${item.id}`;
+          const isOpen = openComments.has(key);
+          const cachedComments = commentsCache.get(key);
 
           const thumbHtml = thumbUrl
             ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
@@ -889,23 +1108,34 @@
             : `<div class="thumb-wrap"><div class="no-thumb">Некорректная ссылка YouTube</div></div>`;
 
           return `
-            <article class="video-card" data-id="${item.id}">
-              ${thumbHtml}
-              <div>
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
-                ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
-                <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+            <article class="entry-shell" data-id="${item.id}">
+              <div class="video-top">
+                ${thumbHtml}
+                <div>
+                  <div class="item-title">${escapeHtml(item.title)}</div>
+                  ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
+                  ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
+                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+                </div>
+                <div class="item-actions">
+                  <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
+                    ♥ ${item.likes || 0}
+                  </button>
+                  <button class="comment-toggle-btn ${isOpen ? "open" : ""}" data-toggle-comments="youtube_ideas:${item.id}" type="button">
+                    💬 <span data-comment-count="${key}">${cachedComments ? cachedComments.length : ""}</span>
+                  </button>
+                  <button class="del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+                </div>
               </div>
-              <div class="item-actions">
-                <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
-                  ♥ ${item.likes || 0}
-                </button>
-                <button class="del-btn" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
-              </div>
+              ${buildCommentsHtml("youtube_ideas", item.id)}
             </article>
           `;
         }).join("");
+
+        sorted.forEach((item) => {
+          ensureCommentsSubscription("youtube_ideas", item.id);
+          renderCommentsBox("youtube_ideas", item.id);
+        });
       } else {
         const likedIds = getLiked(LIKED_POSTS_KEY);
         const sorted = sortItems(allPosts);
@@ -920,24 +1150,38 @@
           const liked = likedIds.includes(item.id);
           const linkCheck = validatePostLink(item.link);
           const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
+          const key = `youtube_posts:${item.id}`;
+          const isOpen = openComments.has(key);
+          const cachedComments = commentsCache.get(key);
 
           return `
-            <article class="post-card" data-id="${item.id}">
-              <div>
-                ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
-                <div class="item-text">${escapeHtml(item.text)}</div>
-                ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
-                <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+            <article class="entry-shell" data-id="${item.id}">
+              <div class="post-top">
+                <div>
+                  ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
+                  <div class="item-text">${escapeHtml(item.text)}</div>
+                  ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a><br>` : ""}
+                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b> • ${formatDate(item.createdAt)}</div>
+                </div>
+                <div class="item-actions">
+                  <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
+                    ♥ ${item.likes || 0}
+                  </button>
+                  <button class="comment-toggle-btn ${isOpen ? "open" : ""}" data-toggle-comments="youtube_posts:${item.id}" type="button">
+                    💬 <span data-comment-count="${key}">${cachedComments ? cachedComments.length : ""}</span>
+                  </button>
+                  <button class="del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+                </div>
               </div>
-              <div class="item-actions">
-                <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
-                  ♥ ${item.likes || 0}
-                </button>
-                <button class="del-btn" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
-              </div>
+              ${buildCommentsHtml("youtube_posts", item.id)}
             </article>
           `;
         }).join("");
+
+        sorted.forEach((item) => {
+          ensureCommentsSubscription("youtube_posts", item.id);
+          renderCommentsBox("youtube_posts", item.id);
+        });
       }
     }
 
@@ -1055,6 +1299,23 @@
     });
 
     feedEl.addEventListener("click", async (e) => {
+      const toggleBtn = e.target.closest("[data-toggle-comments]");
+      if (toggleBtn) {
+        const key = toggleBtn.getAttribute("data-toggle-comments");
+        const panel = document.querySelector(`[data-comments-panel="${key}"]`);
+        if (openComments.has(key)) {
+          openComments.delete(key);
+          toggleBtn.classList.remove("open");
+          panel?.classList.remove("open");
+        } else {
+          openComments.add(key);
+          toggleBtn.classList.add("open");
+          panel?.classList.add("open");
+          panel?.querySelector('input[name="text"]')?.focus();
+        }
+        return;
+      }
+
       const likeBtn = e.target.closest("[data-like-id]");
       if (likeBtn) {
         const id = likeBtn.getAttribute("data-like-id");
@@ -1088,6 +1349,67 @@
         } catch (err) {
           alert("Ошибка удаления: " + err.message);
         }
+        return;
+      }
+
+      const delCommentBtn = e.target.closest("[data-del-comment-id]");
+      if (delCommentBtn && isLoggedIn) {
+        const colName = delCommentBtn.getAttribute("data-del-comment-col");
+        const itemId = delCommentBtn.getAttribute("data-del-comment-item");
+        const commentId = delCommentBtn.getAttribute("data-del-comment-id");
+        try {
+          await deleteDoc(doc(db, colName, itemId, "comments", commentId));
+        } catch (err) {
+          alert("Ошибка удаления комментария: " + err.message);
+        }
+      }
+    });
+
+    feedEl.addEventListener("submit", async (e) => {
+      const form = e.target.closest("[data-comment-form]");
+      if (!form) return;
+      e.preventDefault();
+
+      const key = form.getAttribute("data-comment-form");
+      const colName = form.getAttribute("data-col");
+      const itemId = form.getAttribute("data-item-id");
+      const statusEl = document.querySelector(`[data-comment-status="${key}"]`);
+      const sendBtn = form.querySelector(".comment-send-btn");
+
+      const authorInput = form.querySelector('input[name="author"]');
+      const textInput = form.querySelector('input[name="text"]');
+
+      const author = (authorInput?.value || "").trim().slice(0, 40) || "Аноним";
+      const text = (textInput?.value || "").trim().slice(0, 500);
+
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.className = "comment-status";
+      }
+
+      if (!text) {
+        if (statusEl) {
+          statusEl.textContent = "Введите текст комментария.";
+          statusEl.className = "comment-status error";
+        }
+        return;
+      }
+
+      if (sendBtn) sendBtn.disabled = true;
+      try {
+        await addDoc(collection(db, colName, itemId, "comments"), {
+          author,
+          text,
+          createdAt: serverTimestamp()
+        });
+        if (textInput) textInput.value = "";
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = "Не удалось отправить комментарий: " + err.message;
+          statusEl.className = "comment-status error";
+        }
+      } finally {
+        if (sendBtn) sendBtn.disabled = false;
       }
     });
 
