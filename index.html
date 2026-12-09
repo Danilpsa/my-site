@@ -672,7 +672,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Видео с предложкой, посты, лайки и комментарии под каждым видео</p>
+        <p class="subtitle">Видео с предложкой, посты, лайки, комментарии и антиспам-защита</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
@@ -830,6 +830,17 @@
     const commentsCache = new Map();
     const commentListeners = new Map();
 
+    // Антиспам настройки (в секундах)
+    const ENTRY_COOLDOWN_SEC = 20;
+    const COMMENT_COOLDOWN_SEC = 10;
+    const LIKE_COOLDOWN_MS = 350;
+
+    let lastEntryAt = 0;
+    let lastCommentAt = 0;
+    let lastLikeAt = 0;
+    let lastEntryFingerprint = "";
+    let lastCommentFingerprint = "";
+
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
 
@@ -860,6 +871,20 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function hasForbiddenCommentLink(text = "") {
+      return /(https?:\/\/|www\.|discord\.gg\/|t\.me\/)/i.test(text);
+    }
+
+    function hasRepeatedCharSpam(text = "") {
+      return /(.)\1{14,}/.test(text);
+    }
+
+    function checkCooldown(lastTimestamp, cooldownSec) {
+      const elapsedSec = Math.floor((Date.now() - lastTimestamp) / 1000);
+      const left = cooldownSec - elapsedSec;
+      return left > 0 ? left : 0;
     }
 
     function parseYouTubeUrl(url = "") {
@@ -1221,6 +1246,13 @@
       msgEl.textContent = "";
       msgEl.className = "msg";
 
+      const waitSec = checkCooldown(lastEntryAt, ENTRY_COOLDOWN_SEC);
+      if (waitSec > 0) {
+        msgEl.textContent = `Антиспам: подождите ${waitSec} сек. перед следующей отправкой.`;
+        msgEl.className = "msg error";
+        return;
+      }
+
       const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
       const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
       const rawLink = document.getElementById("videoLink").value.trim().slice(0, 200);
@@ -1232,9 +1264,22 @@
         return;
       }
 
+      if (hasRepeatedCharSpam(title) || hasRepeatedCharSpam(desc)) {
+        msgEl.textContent = "Обнаружен повтор символов — уберите спам.";
+        msgEl.className = "msg error";
+        return;
+      }
+
       const yt = parseYouTubeUrl(rawLink);
       if (!yt) {
         msgEl.textContent = "Принимаются только настоящие ссылки на YouTube (youtube.com или youtu.be).";
+        msgEl.className = "msg error";
+        return;
+      }
+
+      const fp = `video:${yt.videoId}:${title.toLowerCase()}`;
+      if (fp === lastEntryFingerprint) {
+        msgEl.textContent = "Это видео уже было отправлено вами только что.";
         msgEl.className = "msg error";
         return;
       }
@@ -1249,6 +1294,8 @@
           likes: 0,
           createdAt: serverTimestamp()
         });
+        lastEntryAt = Date.now();
+        lastEntryFingerprint = fp;
         videoForm.reset();
         updateVideoPreview();
         videoForm.classList.remove("open");
@@ -1269,6 +1316,13 @@
       msgEl.textContent = "";
       msgEl.className = "msg";
 
+      const waitSec = checkCooldown(lastEntryAt, ENTRY_COOLDOWN_SEC);
+      if (waitSec > 0) {
+        msgEl.textContent = `Антиспам: подождите ${waitSec} сек. перед публикацией следующего поста.`;
+        msgEl.className = "msg error";
+        return;
+      }
+
       const author = document.getElementById("postAuthor").value.trim().slice(0, 40) || "Аноним";
       const title = document.getElementById("postTitle").value.trim().slice(0, 140);
       const text = document.getElementById("postText").value.trim().slice(0, 1200);
@@ -1280,9 +1334,22 @@
         return;
       }
 
+      if (hasRepeatedCharSpam(title) || hasRepeatedCharSpam(text)) {
+        msgEl.textContent = "Обнаружен повтор символов — уберите спам.";
+        msgEl.className = "msg error";
+        return;
+      }
+
       const linkCheck = validatePostLink(rawLink);
       if (!linkCheck.ok) {
         msgEl.textContent = linkCheck.reason;
+        msgEl.className = "msg error";
+        return;
+      }
+
+      const fp = `post:${text.toLowerCase()}:${linkCheck.cleanUrl}`;
+      if (fp === lastEntryFingerprint) {
+        msgEl.textContent = "Такой пост уже был опубликован только что.";
         msgEl.className = "msg error";
         return;
       }
@@ -1297,6 +1364,8 @@
           likes: 0,
           createdAt: serverTimestamp()
         });
+        lastEntryAt = Date.now();
+        lastEntryFingerprint = fp;
         postForm.reset();
         postForm.classList.remove("open");
         msgEl.textContent = "Пост опубликован!";
@@ -1329,6 +1398,9 @@
 
       const likeBtn = e.target.closest("[data-like-id]");
       if (likeBtn) {
+        if (Date.now() - lastLikeAt < LIKE_COOLDOWN_MS) return;
+        lastLikeAt = Date.now();
+
         const id = likeBtn.getAttribute("data-like-id");
         const colName = likeBtn.getAttribute("data-like-collection");
         const storageKey = colName === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
@@ -1398,9 +1470,43 @@
         statusEl.className = "comment-status";
       }
 
+      const waitSec = checkCooldown(lastCommentAt, COMMENT_COOLDOWN_SEC);
+      if (waitSec > 0) {
+        if (statusEl) {
+          statusEl.textContent = `Подождите ${waitSec} сек. перед следующим комментарием.`;
+          statusEl.className = "comment-status error";
+        }
+        return;
+      }
+
       if (!text) {
         if (statusEl) {
           statusEl.textContent = "Напишите текст комментария.";
+          statusEl.className = "comment-status error";
+        }
+        return;
+      }
+
+      if (hasForbiddenCommentLink(text)) {
+        if (statusEl) {
+          statusEl.textContent = "Ссылки в комментариях запрещены (антиспам).";
+          statusEl.className = "comment-status error";
+        }
+        return;
+      }
+
+      if (hasRepeatedCharSpam(text)) {
+        if (statusEl) {
+          statusEl.textContent = "Слишком много повторяющихся символов подряд.";
+          statusEl.className = "comment-status error";
+        }
+        return;
+      }
+
+      const fp = `${key}:${text.toLowerCase()}`;
+      if (fp === lastCommentFingerprint) {
+        if (statusEl) {
+          statusEl.textContent = "Вы уже отправили такой же комментарий.";
           statusEl.className = "comment-status error";
         }
         return;
@@ -1413,6 +1519,8 @@
           text,
           createdAt: serverTimestamp()
         });
+        lastCommentAt = Date.now();
+        lastCommentFingerprint = fp;
         if (textInput) textInput.value = "";
       } catch (err) {
         if (statusEl) {
