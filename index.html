@@ -11,6 +11,39 @@
       padding: 0;
     }
 
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes panelReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     body {
       min-height: 100vh;
       background: radial-gradient(circle at top, #211440 0%, #0b0813 68%);
@@ -31,6 +64,7 @@
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 18px;
+      animation: fadeSlideIn 0.35s ease both;
     }
 
     h1 {
@@ -45,6 +79,14 @@
       margin-top: 4px;
     }
 
+    button {
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
     .admin-btn {
       background: rgba(168, 85, 247, 0.14);
       color: #ebd6ff;
@@ -54,7 +96,6 @@
       cursor: pointer;
       font-size: 0.88rem;
       font-weight: 500;
-      transition: 0.2s;
     }
 
     .admin-btn:hover,
@@ -62,6 +103,7 @@
       background: #9333ea;
       color: #fff;
       border-color: #c084fc;
+      box-shadow: 0 4px 16px rgba(147, 51, 234, 0.3);
     }
 
     .rules-box {
@@ -70,6 +112,7 @@
       border-radius: 15px;
       padding: 14px 18px;
       margin-bottom: 18px;
+      animation: fadeSlideIn 0.4s ease both;
     }
 
     .rules-title {
@@ -106,6 +149,7 @@
       border: 1px solid rgba(139, 92, 246, 0.25);
       padding: 8px;
       border-radius: 15px;
+      animation: fadeSlideIn 0.45s ease both;
     }
 
     .section-tabs {
@@ -122,7 +166,6 @@
       font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .section-tab:hover {
@@ -145,15 +188,10 @@
       font-size: 0.94rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.2s;
     }
 
     .action-cta:hover {
-      opacity: 0.94;
-    }
-
-    .action-cta:active {
-      transform: scale(0.99);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
     }
 
     .card {
@@ -171,12 +209,24 @@
       border: 1px solid rgba(245, 158, 11, 0.38);
       border-radius: 16px;
       padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .post-comments-monitor {
+      display: none;
+      background: rgba(23, 16, 42, 0.95);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 16px;
+      padding: 18px 20px;
       margin-bottom: 22px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    body.admin-mode .mod-panel {
+    body.admin-mode .mod-panel,
+    body.admin-mode .post-comments-monitor {
       display: block;
+      animation: panelReveal 0.25s ease both;
     }
 
     .mod-panel-header {
@@ -194,20 +244,31 @@
       color: #fde68a;
     }
 
+    .monitor-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+
     .mod-panel-sub {
       font-size: 0.84rem;
       color: #b5accf;
     }
 
-    .punish-list {
+    .punish-list,
+    .monitor-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
 
-    .punish-row {
+    .punish-row,
+    .monitor-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
       background: rgba(13, 9, 24, 0.85);
@@ -215,6 +276,7 @@
       border-radius: 11px;
       padding: 10px 14px;
       flex-wrap: wrap;
+      animation: fadeSlideIn 0.22s ease both;
     }
 
     .punish-info {
@@ -254,6 +316,32 @@
       font-size: 0.84rem;
     }
 
+    .monitor-post-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: #c4b5fd;
+      background: rgba(126, 34, 206, 0.25);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 4px;
+    }
+
+    .monitor-text {
+      font-size: 0.9rem;
+      color: #f5f2ff;
+      margin-top: 3px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .monitor-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .unpunish-btn {
       background: rgba(34, 197, 94, 0.16);
       border: 1px solid rgba(74, 222, 128, 0.45);
@@ -263,7 +351,6 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .unpunish-btn:hover {
@@ -282,6 +369,7 @@
 
     .composer-card.open {
       display: block;
+      animation: panelReveal 0.24s ease both;
     }
 
     .composer-header {
@@ -327,11 +415,12 @@
       font-size: 0.95rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, textarea:focus, select:focus {
       border-color: #a855f7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
     }
 
     textarea {
@@ -352,6 +441,7 @@
 
     .preview-box.visible {
       display: flex;
+      animation: panelReveal 0.2s ease both;
     }
 
     .preview-box img {
@@ -384,7 +474,10 @@
       font-weight: 600;
       font-size: 1rem;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.35);
     }
 
     .submit-btn:disabled {
@@ -416,7 +509,6 @@
       border-radius: 10px;
       cursor: pointer;
       font-size: 0.9rem;
-      transition: 0.2s;
     }
 
     .tab-btn.active {
@@ -449,6 +541,14 @@
       border: 1px solid rgba(139, 92, 246, 0.24);
       border-radius: 15px;
       padding: 16px;
+      animation: fadeSlideIn 0.28s ease both;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .entry-shell:hover {
+      border-color: rgba(168, 85, 247, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
     }
 
     .entry-shell.watched-card {
@@ -500,6 +600,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.28s ease;
+    }
+
+    .thumb-wrap:hover img {
+      transform: scale(1.04);
     }
 
     .no-thumb {
@@ -566,7 +671,6 @@
       color: #e9d5ff;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.18s;
     }
 
     .like-btn:hover {
@@ -578,6 +682,7 @@
       background: #9333ea;
       border-color: #c084fc;
       color: #fff;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
     }
 
     .mod-btn {
@@ -646,7 +751,6 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.18s;
     }
 
     .leave-comment-btn:hover,
@@ -665,6 +769,7 @@
 
     .comments-panel.open {
       display: block;
+      animation: panelReveal 0.22s ease both;
     }
 
     .comments-list {
@@ -686,6 +791,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      animation: fadeSlideIn 0.2s ease both;
     }
 
     .comment-author {
@@ -785,6 +891,7 @@
       position: fixed;
       inset: 0;
       background: rgba(5, 3, 10, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -804,6 +911,7 @@
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: modalPop 0.2s ease both;
     }
 
     .modal h2 {
@@ -877,6 +985,14 @@
       background: rgba(21, 16, 36, 0.65);
       border-radius: 14px;
       border: 1px dashed rgba(139, 92, 246, 0.25);
+      animation: fadeSlideIn 0.25s ease both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     @media (max-width: 700px) {
@@ -937,6 +1053,16 @@
       </div>
       <div class="punish-list" id="punishList">
         <div class="punish-empty">Активных банов и мутов нет.</div>
+      </div>
+    </section>
+
+    <section class="post-comments-monitor" id="postCommentsMonitor">
+      <div class="mod-panel-header">
+        <div class="monitor-title">💬 Свежие комментарии к постам</div>
+        <div class="mod-panel-sub" id="postMonitorCount">Комментариев: 0</div>
+      </div>
+      <div class="monitor-list" id="postMonitorList">
+        <div class="punish-empty">Комментариев к постам пока нет.</div>
       </div>
     </section>
 
@@ -1091,6 +1217,8 @@
 
     const punishListEl = document.getElementById("punishList");
     const modPanelCountEl = document.getElementById("modPanelCount");
+    const postMonitorListEl = document.getElementById("postMonitorList");
+    const postMonitorCountEl = document.getElementById("postMonitorCount");
 
     const feedEl = document.getElementById("feed");
     const countLabel = document.getElementById("countLabel");
@@ -1201,6 +1329,94 @@
       const days = Math.ceil(diffMs / 86400000);
       return `${days} дн.`;
     }
+
+    function renderPostCommentsMonitor() {
+      if (!isLoggedIn) return;
+
+      const collected = [];
+      for (const post of allPosts) {
+        const key = `youtube_posts:${post.id}`;
+        const list = commentsCache.get(key) || [];
+        const postLabel = post.title
+          ? post.title
+          : (post.text || "").slice(0, 42) + ((post.text || "").length > 42 ? "…" : "");
+
+        for (const c of list) {
+          collected.push({
+            id: c.id,
+            postId: post.id,
+            postLabel: postLabel || "Пост без заголовка",
+            author: c.author || "Аноним",
+            text: c.text || "",
+            createdAt: c.createdAt
+          });
+        }
+      }
+
+      collected.sort((a, b) => {
+        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tB - tA;
+      });
+
+      postMonitorCountEl.textContent = `Комментариев: ${collected.length}`;
+
+      if (!collected.length) {
+        postMonitorListEl.innerHTML = `<div class="punish-empty">Комментариев к постам пока нет.</div>`;
+        return;
+      }
+
+      postMonitorListEl.innerHTML = collected.slice(0, 30).map((c) => `
+        <div class="monitor-row">
+          <div>
+            <span class="monitor-post-tag">Пост: ${escapeHtml(c.postLabel)}</span>
+            <div>
+              <span class="comment-author">${escapeHtml(c.author)}</span>
+              <span class="comment-time">${formatDate(c.createdAt)}</span>
+            </div>
+            <div class="monitor-text">${escapeHtml(c.text)}</div>
+          </div>
+          <div class="monitor-actions">
+            <button
+              class="comment-mute-btn"
+              type="button"
+              data-monitor-mute="${escapeHtml(c.author)}"
+            >Замутить</button>
+            <button
+              class="comment-del-btn"
+              type="button"
+              title="Удалить комментарий"
+              data-monitor-del-post="${escapeHtml(c.postId)}"
+              data-monitor-del-id="${escapeHtml(c.id)}"
+            >×</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    postMonitorListEl.addEventListener("click", async (e) => {
+      if (!isLoggedIn) return;
+
+      const muteBtn = e.target.closest("[data-monitor-mute]");
+      if (muteBtn) {
+        const author = muteBtn.getAttribute("data-monitor-mute") || "Аноним";
+        openPunishModal("mute", author);
+        return;
+      }
+
+      const delBtn = e.target.closest("[data-monitor-del-id]");
+      if (delBtn) {
+        const postId = delBtn.getAttribute("data-monitor-del-post");
+        const commentId = delBtn.getAttribute("data-monitor-del-id");
+        delBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, "youtube_posts", postId, "comments", commentId));
+        } catch (err) {
+          alert("Ошибка удаления комментария: " + err.message);
+          delBtn.disabled = false;
+        }
+      }
+    });
 
     function renderPunishmentsPanel() {
       const now = Date.now();
@@ -1517,7 +1733,9 @@
         filterUnwatchedBtn.classList.remove("active");
       }
       if (isLoggedIn) {
+        allPosts.forEach((p) => ensureCommentsSubscription("youtube_posts", p.id));
         renderPunishmentsPanel();
+        renderPostCommentsMonitor();
       }
       renderFeed();
     });
@@ -1559,6 +1777,9 @@
           });
         commentsCache.set(key, list);
         renderCommentsBox(colName, itemId);
+        if (colName === "youtube_posts" && isLoggedIn) {
+          renderPostCommentsMonitor();
+        }
       }, (err) => {
         console.error("Comments error:", err);
       });
@@ -1768,6 +1989,10 @@
 
     onSnapshot(postsRef, (snapshot) => {
       allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (isLoggedIn) {
+        allPosts.forEach((p) => ensureCommentsSubscription("youtube_posts", p.id));
+        renderPostCommentsMonitor();
+      }
       if (activeSection === "posts") renderFeed();
     }, (err) => {
       if (activeSection === "posts") {
