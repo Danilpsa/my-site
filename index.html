@@ -525,7 +525,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Список видео с предложкой и отдельная лента постов с живыми лайками</p>
+        <p class="subtitle">Только ссылки на YouTube для видео и проверка ссылок в постах</p>
       </div>
       <button class="admin-btn" id="adminToggleBtn" type="button">Вход для админа</button>
     </header>
@@ -538,10 +538,9 @@
       <button class="action-cta" id="openComposerBtn" type="button">+ Отправить видео</button>
     </nav>
 
-    <!-- Форма добавления видео -->
     <form class="card composer-card" id="videoForm">
       <div class="composer-header">
-        <div class="composer-title">Отправить видео по ссылке на YouTube</div>
+        <div class="composer-title">Отправить видео (только YouTube)</div>
         <button type="button" class="close-composer" data-close-composer>Скрыть</button>
       </div>
       <div class="form-grid">
@@ -552,7 +551,7 @@
           <input type="text" id="videoTitle" placeholder="Название / тема видео *" maxlength="140" required />
         </div>
         <div class="full">
-          <input type="url" id="videoLink" placeholder="Ссылка на YouTube *" required />
+          <input type="url" id="videoLink" placeholder="Ссылка только на YouTube (https://youtube.com/... или https://youtu.be/...) *" required />
         </div>
         <div class="full">
           <textarea id="videoDesc" placeholder="Комментарий или таймкод (необязательно)" maxlength="600"></textarea>
@@ -568,7 +567,6 @@
       <div class="msg" id="videoMsg"></div>
     </form>
 
-    <!-- Форма создания поста -->
     <form class="card composer-card" id="postForm">
       <div class="composer-header">
         <div class="composer-title">Написать новый пост</div>
@@ -585,7 +583,7 @@
           <textarea id="postText" placeholder="Текст поста *" maxlength="1200" required></textarea>
         </div>
         <div class="full">
-          <input type="url" id="postLink" placeholder="Ссылка (необязательно, https://...)" />
+          <input type="url" id="postLink" placeholder="Безопасная ссылка https:// (необязательно, без сокращателей)" />
         </div>
       </div>
 
@@ -604,7 +602,6 @@
     <div class="feed" id="feed"></div>
   </div>
 
-  <!-- Модалка входа администратора -->
   <div class="modal-backdrop" id="authModal">
     <form class="modal" id="authForm">
       <h2>Вход администратора</h2>
@@ -676,14 +673,24 @@
     const closeModalBtn = document.getElementById("closeModalBtn");
     const authMsg = document.getElementById("authMsg");
 
-    let activeSection = "videos"; // "videos" | "posts"
-    let sortMode = "likes";      // "likes" | "new"
+    let activeSection = "videos";
+    let sortMode = "likes";
     let allVideos = [];
     let allPosts = [];
     let isLoggedIn = false;
 
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
+
+    const BLOCKED_SHORTENERS = new Set([
+      "bit.ly", "www.bit.ly",
+      "tinyurl.com", "www.tinyurl.com",
+      "t.co", "www.t.co",
+      "clck.ru", "www.clck.ru",
+      "cutt.ly", "www.cutt.ly",
+      "rb.gy", "www.rb.gy",
+      "is.gd", "www.is.gd"
+    ]);
 
     const getLiked = (key) => {
       try {
@@ -704,40 +711,83 @@
         .replace(/"/g, "&quot;");
     }
 
-    function isSafeUrl(url = "") {
+    function parseYouTubeUrl(url = "") {
+      if (!url || /[@\\\s<>"]/.test(url)) return null;
+      let parsed;
       try {
-        const parsed = new URL(url);
-        return parsed.protocol === "https:" || parsed.protocol === "http:";
+        parsed = new URL(url.trim());
       } catch {
-        return false;
+        return null;
       }
+      if (parsed.protocol !== "https:") return null;
+      if (parsed.username || parsed.password) return null;
+
+      const host = parsed.hostname.toLowerCase();
+      let videoId = "";
+
+      if (host === "youtu.be") {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        videoId = parts[0] || "";
+      } else if (host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com") {
+        if (parsed.pathname === "/watch") {
+          videoId = parsed.searchParams.get("v") || "";
+        } else {
+          const match = parsed.pathname.match(/^\/(shorts|embed|live)\/([A-Za-z0-9_-]{11})$/);
+          if (match) videoId = match[2];
+        }
+      } else {
+        return null;
+      }
+
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
+
+      return {
+        videoId,
+        cleanUrl: parsed.toString()
+      };
     }
 
-    function extractYouTubeId(url = "") {
-      if (!url) return null;
-      const match = url.trim().match(
-        /(?:youtube\.com\/(?:watch\?.*v=|embed\/|v\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
-      );
-      return match ? match[1] : null;
+    function validatePostLink(url = "") {
+      if (!url) return { ok: true, cleanUrl: "" };
+      if (/[@\\\s<>"]/.test(url)) {
+        return { ok: false, reason: "Ссылка содержит недопустимые символы." };
+      }
+      let parsed;
+      try {
+        parsed = new URL(url.trim());
+      } catch {
+        return { ok: false, reason: "Некорректный формат ссылки." };
+      }
+      if (parsed.protocol !== "https:") {
+        return { ok: false, reason: "В постах разрешены только ссылки https://." };
+      }
+      if (parsed.username || parsed.password) {
+        return { ok: false, reason: "Ссылки с логином или паролем запрещены." };
+      }
+      const host = parsed.hostname.toLowerCase();
+      if (!host.includes(".") || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+        return { ok: false, reason: "Укажите нормальный домен сайта." };
+      }
+      if (BLOCKED_SHORTENERS.has(host)) {
+        return { ok: false, reason: "Сокращённые ссылки запрещены ради безопасности." };
+      }
+      return { ok: true, cleanUrl: parsed.toString() };
     }
 
-    function getYouTubeThumbUrl(videoId, highRes = false) {
-      if (!videoId) return "";
-      return highRes
-        ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
-        : `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+    function getYouTubeThumbUrl(videoId) {
+      return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
     }
 
     function updateVideoPreview() {
-      const id = extractYouTubeId(videoLinkInput.value);
-      if (!id) {
+      const yt = parseYouTubeUrl(videoLinkInput.value);
+      if (!yt) {
         videoPreviewBox.classList.remove("visible");
         videoPreviewImg.removeAttribute("src");
         return;
       }
       videoPreviewBox.classList.add("visible");
-      videoPreviewImg.src = getYouTubeThumbUrl(id, false);
-      videoPreviewCaption.textContent = `Найдено видео YouTube (ID: ${id}) — превью подставится автоматически`;
+      videoPreviewImg.src = getYouTubeThumbUrl(yt.videoId);
+      videoPreviewCaption.textContent = `Подтверждено видео YouTube (${yt.videoId}) — превью загружено`;
     }
 
     videoLinkInput.addEventListener("input", updateVideoPreview);
@@ -828,17 +878,15 @@
 
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
-          const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
-          const ytId = extractYouTubeId(item.link);
-          const thumbUrl = ytId ? getYouTubeThumbUrl(ytId, false) : "";
+          const yt = parseYouTubeUrl(item.link);
+          const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
+          const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
 
           const thumbHtml = thumbUrl
-            ? `<a class="thumb-wrap" href="${safeLink || "#"}" target="_blank" rel="noopener noreferrer">
+            ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
                  <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
                </a>`
-            : `<a class="thumb-wrap" href="${safeLink || "#"}" target="_blank" rel="noopener noreferrer">
-                 <div class="no-thumb">Превью недоступно</div>
-               </a>`;
+            : `<div class="thumb-wrap"><div class="no-thumb">Некорректная ссылка YouTube</div></div>`;
 
           return `
             <article class="video-card" data-id="${item.id}">
@@ -870,7 +918,8 @@
 
         feedEl.innerHTML = sorted.map((item) => {
           const liked = likedIds.includes(item.id);
-          const safeLink = isSafeUrl(item.link) ? escapeHtml(item.link) : "";
+          const linkCheck = validatePostLink(item.link);
+          const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
 
           return `
             <article class="post-card" data-id="${item.id}">
@@ -919,17 +968,18 @@
 
       const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
       const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
-      const link = document.getElementById("videoLink").value.trim().slice(0, 300);
+      const rawLink = document.getElementById("videoLink").value.trim().slice(0, 200);
       const desc = document.getElementById("videoDesc").value.trim().slice(0, 600);
 
-      if (!title || !link) {
-        msgEl.textContent = "Укажите название и ссылку на видео.";
+      if (!title || !rawLink) {
+        msgEl.textContent = "Укажите название и ссылку на видео YouTube.";
         msgEl.className = "msg error";
         return;
       }
 
-      if (!isSafeUrl(link)) {
-        msgEl.textContent = "Ссылка должна начинаться с https:// или http://";
+      const yt = parseYouTubeUrl(rawLink);
+      if (!yt) {
+        msgEl.textContent = "Принимаются только настоящие ссылки на YouTube (youtube.com или youtu.be).";
         msgEl.className = "msg error";
         return;
       }
@@ -939,7 +989,7 @@
         await addDoc(videosRef, {
           author,
           title,
-          link,
+          link: yt.cleanUrl,
           desc,
           likes: 0,
           createdAt: serverTimestamp()
@@ -950,7 +1000,7 @@
         msgEl.textContent = "Видео добавлено!";
         msgEl.className = "msg ok";
       } catch (err) {
-        msgEl.textContent = "Ошибка отправки: " + err.message;
+        msgEl.textContent = "Ссылка отклонена правилами безопасности или произошла ошибка: " + err.message;
         msgEl.className = "msg error";
       } finally {
         btn.disabled = false;
@@ -967,7 +1017,7 @@
       const author = document.getElementById("postAuthor").value.trim().slice(0, 40) || "Аноним";
       const title = document.getElementById("postTitle").value.trim().slice(0, 140);
       const text = document.getElementById("postText").value.trim().slice(0, 1200);
-      const link = document.getElementById("postLink").value.trim().slice(0, 300);
+      const rawLink = document.getElementById("postLink").value.trim().slice(0, 300);
 
       if (!text) {
         msgEl.textContent = "Напишите текст поста.";
@@ -975,8 +1025,9 @@
         return;
       }
 
-      if (link && !isSafeUrl(link)) {
-        msgEl.textContent = "Ссылка должна начинаться с https:// или http://";
+      const linkCheck = validatePostLink(rawLink);
+      if (!linkCheck.ok) {
+        msgEl.textContent = linkCheck.reason;
         msgEl.className = "msg error";
         return;
       }
@@ -987,7 +1038,7 @@
           author,
           title,
           text,
-          link,
+          link: linkCheck.cleanUrl,
           likes: 0,
           createdAt: serverTimestamp()
         });
