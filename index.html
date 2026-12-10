@@ -1968,6 +1968,21 @@
       measurementId: "G-SV3LQTP3TD"
     };
 
+    const DISCORD_NOTIFY_URL = "https://hub-discord-notify.danilzdanov38.workers.dev/";
+
+    async function notifyDiscordComment({ targetType, targetTitle, author, text }) {
+      if (!DISCORD_NOTIFY_URL) return;
+      try {
+        await fetch(DISCORD_NOTIFY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ targetType, targetTitle, author, text })
+        });
+      } catch (err) {
+        console.warn("Discord comment notification skipped:", err);
+      }
+    }
+
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
@@ -4149,6 +4164,19 @@
           textInput.value = "";
           updateCounterElement(counterEl, 0, Number(textInput.getAttribute("maxlength")) || 500);
         }
+
+        const isPost = colName === "youtube_posts";
+        const parentItem = (isPost ? allPosts : allVideos).find((entry) => entry.id === itemId);
+        const parentTitle = parentItem?.title
+          ? parentItem.title
+          : (parentItem?.text || parentItem?.desc || "").slice(0, 90);
+
+        void notifyDiscordComment({
+          targetType: isPost ? "post" : "video",
+          targetTitle: parentTitle || (isPost ? "Пост без заголовка" : "Видео без названия"),
+          author,
+          text
+        });
       } catch (err) {
         if (statusEl) {
           statusEl.textContent = "Не удалось отправить комментарий: " + err.message;
