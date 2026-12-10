@@ -985,7 +985,6 @@
       transition: max-height 0.25s ease;
     }
 
-    /* Сворачивание длинных постов */
     .post-collapsible-body {
       position: relative;
     }
@@ -2383,6 +2382,28 @@
       "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"
     };
 
+    function getNextWatchedNumber(excludeId = "") {
+      let maxOrder = 0;
+      let watchedCount = 0;
+      for (const v of allVideos) {
+        if (v.id === excludeId) continue;
+        if (v.watched) watchedCount += 1;
+        const n = Number(v.watchedOrder);
+        if (Number.isInteger(n) && n > maxOrder) {
+          maxOrder = n;
+        }
+      }
+      return Math.max(maxOrder, watchedCount) + 1;
+    }
+
+    function formatWatchedLabel(item) {
+      if (!item?.watched) return "Просмотрено";
+      const orderNum = Number(item.watchedOrder);
+      return Number.isInteger(orderNum) && orderNum > 0
+        ? `✓ Просмотрено #${orderNum}`
+        : "✓ Просмотрено";
+    }
+
     function isCollapsiblePost(text = "", hasPhoto = false) {
       if (hasPhoto) return true;
       const clean = String(text || "");
@@ -3715,6 +3736,7 @@
         feedEl.innerHTML = sorted.map((item, idx) => {
           const liked = likedIds.includes(item.id);
           const isWatched = Boolean(item.watched);
+          const watchedLabel = formatWatchedLabel(item);
           const isOwn = canDeleteOwnItem(item);
           const yt = parseYouTubeUrl(item.link);
           const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
@@ -3734,7 +3756,7 @@
             : `<div class="thumb-wrap"><div class="no-thumb">Некорректная ссылка YouTube</div></div>`;
 
           const watchedBadgeHtml = isWatched
-            ? `<span class="watched-badge">✓ Просмотрено</span>`
+            ? `<span class="watched-badge">${escapeHtml(watchedLabel)}</span>`
             : "";
 
           return `
@@ -3753,7 +3775,7 @@
                     ♥ ${item.likes || 0}
                   </button>
                   <button class="mod-btn watch-btn ${isWatched ? "active" : ""}" data-toggle-watched="${item.id}" type="button">
-                    ${isWatched ? "✓ Просмотрено" : "Просмотрено"}
+                    ${escapeHtml(watchedLabel)}
                   </button>
                   <button class="mod-btn ban-btn" data-open-punish="ban" data-punish-author="${escapeHtml(authorName)}" type="button">Забанить</button>
                   <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
@@ -4053,6 +4075,7 @@
           desc,
           likes: 0,
           watched: false,
+          watchedOrder: null,
           createdAt: serverTimestamp()
         });
         lastEntryAt = Date.now();
@@ -4213,14 +4236,21 @@
         const id = watchBtn.getAttribute("data-toggle-watched");
         const target = allVideos.find((v) => v.id === id);
         const nextWatched = !Boolean(target?.watched);
+        const nextWatchedOrder = nextWatched
+          ? (Number.isInteger(Number(target?.watchedOrder)) && Number(target?.watchedOrder) > 0
+              ? Number(target.watchedOrder)
+              : getNextWatchedNumber(id))
+          : null;
+
         watchBtn.disabled = true;
         try {
           await updateDoc(doc(db, "youtube_ideas", id), {
-            watched: nextWatched
+            watched: nextWatched,
+            watchedOrder: nextWatchedOrder
           });
           await recordModAction(
-            nextWatched ? "Отмечено просмотренным" : "Снята отметка просмотра",
-            `Видео: «${target?.title || id}»`,
+            nextWatched ? `Отмечено просмотренным #${nextWatchedOrder}` : "Снята отметка просмотра",
+            `Видео: «${target?.title || id}»${nextWatched ? ` (№${nextWatchedOrder})` : ""}`,
             id
           );
         } catch (err) {
