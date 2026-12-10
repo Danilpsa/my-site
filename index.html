@@ -908,18 +908,53 @@
       flex-shrink: 0;
     }
 
-    .preview-box.post-photo-preview img {
-      width: 140px;
-      height: 96px;
-      aspect-ratio: auto;
-    }
-
     .preview-caption {
       font-size: 0.86rem;
       color: #c4b5fd;
     }
 
     .preview-caption.dup-warn {
+      color: #fca5a5;
+      font-weight: 600;
+    }
+
+    .post-live-preview {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: rgba(16, 11, 29, 0.95);
+      border: 1px dashed rgba(192, 132, 252, 0.5);
+    }
+
+    .post-live-preview.visible {
+      display: block;
+      animation: panelReveal 0.22s ease both;
+    }
+
+    .live-preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #d8b4fe;
+      background: rgba(126, 34, 206, 0.26);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+
+    .live-preview-status {
+      font-size: 0.82rem;
+      color: #c4b5fd;
+      margin-top: 8px;
+    }
+
+    .live-preview-status.dup-warn {
       color: #fca5a5;
       font-weight: 600;
     }
@@ -1875,9 +1910,27 @@
         </div>
       </div>
 
-      <div class="preview-box post-photo-preview" id="postPhotoPreviewBox">
-        <img id="postPhotoPreviewImg" alt="Превью фото поста" />
-        <div class="preview-caption" id="postPhotoPreviewCaption">Фото будет прикреплено к посту</div>
+      <div class="post-live-preview" id="postLivePreviewBox" aria-live="polite">
+        <div class="live-preview-badge">👁️ Предпросмотр поста в ленте</div>
+        <div class="post-top">
+          <div class="post-body-col">
+            <div class="item-title" id="postLivePreviewTitle" style="display: none;"></div>
+            <div class="item-text" id="postLivePreviewText"></div>
+            <div class="post-photo-wrap" id="postLivePreviewPhotoWrap" style="display: none;">
+              <div class="post-photo-frame">
+                <img class="post-photo-img" id="postLivePreviewImg" alt="Превью фото поста" draggable="false" />
+              </div>
+            </div>
+            <div id="postLivePreviewLinkWrap" style="display: none;">
+              <span class="item-link">🔗 Открыть ссылку</span><br>
+            </div>
+            <div class="item-meta" id="postLivePreviewMeta"></div>
+          </div>
+          <div class="item-actions">
+            <button class="like-btn" type="button" disabled style="opacity: 0.72; cursor: default;">♥ 0</button>
+          </div>
+        </div>
+        <div class="live-preview-status" id="postLivePreviewStatus"></div>
       </div>
 
       <button class="submit-btn" id="postSubmitBtn" type="submit">Опубликовать пост</button>
@@ -1970,16 +2023,16 @@
 
     const DISCORD_NOTIFY_URL = "https://hub-discord-notify.danilzdanov38.workers.dev/";
 
-    async function notifyDiscordComment({ targetType, targetTitle, author, text }) {
+    async function sendDiscordNotification(payload) {
       if (!DISCORD_NOTIFY_URL) return;
       try {
         await fetch(DISCORD_NOTIFY_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ targetType, targetTitle, author, text })
+          body: JSON.stringify(payload)
         });
       } catch (err) {
-        console.warn("Discord comment notification skipped:", err);
+        console.warn("Discord notification skipped:", err);
       }
     }
 
@@ -2024,14 +2077,24 @@
     const videoPreviewImg = document.getElementById("videoPreviewImg");
     const videoPreviewCaption = document.getElementById("videoPreviewCaption");
 
+    const postAuthorInput = document.getElementById("postAuthor");
+    const postTitleInput = document.getElementById("postTitle");
+    const postTextInput = document.getElementById("postText");
+    const postLinkInput = document.getElementById("postLink");
     const postPhotoFileInput = document.getElementById("postPhotoFile");
     const postPhotoPickBtn = document.getElementById("postPhotoPickBtn");
     const postPhotoClearBtn = document.getElementById("postPhotoClearBtn");
     const postPhotoFileLabel = document.getElementById("postPhotoFileLabel");
     const postPhotoInput = document.getElementById("postPhoto");
-    const postPhotoPreviewBox = document.getElementById("postPhotoPreviewBox");
-    const postPhotoPreviewImg = document.getElementById("postPhotoPreviewImg");
-    const postPhotoPreviewCaption = document.getElementById("postPhotoPreviewCaption");
+
+    const postLivePreviewBox = document.getElementById("postLivePreviewBox");
+    const postLivePreviewTitle = document.getElementById("postLivePreviewTitle");
+    const postLivePreviewText = document.getElementById("postLivePreviewText");
+    const postLivePreviewPhotoWrap = document.getElementById("postLivePreviewPhotoWrap");
+    const postLivePreviewImg = document.getElementById("postLivePreviewImg");
+    const postLivePreviewLinkWrap = document.getElementById("postLivePreviewLinkWrap");
+    const postLivePreviewMeta = document.getElementById("postLivePreviewMeta");
+    const postLivePreviewStatus = document.getElementById("postLivePreviewStatus");
 
     const searchInput = document.getElementById("searchInput");
     const searchClearBtn = document.getElementById("searchClearBtn");
@@ -2596,7 +2659,7 @@
       postPhotoFileInput.value = "";
       postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
       postPhotoClearBtn.classList.remove("visible");
-      updatePostPhotoPreview();
+      updatePostLivePreview();
     }
 
     postPhotoPickBtn.addEventListener("click", () => {
@@ -2624,7 +2687,7 @@
         postPhotoInput.value = "";
         postPhotoFileLabel.textContent = `Файл: ${file.name} (~${result.sizeKb} КБ)`;
         postPhotoClearBtn.classList.add("visible");
-        updatePostPhotoPreview();
+        updatePostLivePreview();
       } catch (err) {
         clearUploadedPhoto();
         msgEl.textContent = err.message;
@@ -2649,51 +2712,117 @@
     }
 
     let photoPreviewTimer = null;
-    function updatePostPhotoPreview() {
+    function updatePostLivePreview() {
       clearTimeout(photoPreviewTimer);
 
+      const author = postAuthorInput.value.trim().slice(0, 40) || "Аноним";
+      const title = postTitleInput.value.trim().slice(0, 140);
+      const text = postTextInput.value.trim().slice(0, 1200);
+      const rawPhotoUrl = postPhotoInput.value.trim();
+      const rawLink = postLinkInput.value.trim();
+
+      const hasAnyContent = Boolean(
+        title || text || uploadedPhotoDataUrl || rawPhotoUrl || rawLink || postAuthorInput.value.trim()
+      );
+
+      if (!hasAnyContent) {
+        postLivePreviewBox.classList.remove("visible");
+        postLivePreviewPhotoWrap.style.display = "none";
+        postLivePreviewImg.removeAttribute("src");
+        postLivePreviewStatus.textContent = "";
+        postLivePreviewStatus.classList.remove("dup-warn");
+        return;
+      }
+
+      postLivePreviewBox.classList.add("visible");
+
+      if (title) {
+        postLivePreviewTitle.textContent = title;
+        postLivePreviewTitle.style.display = "block";
+      } else {
+        postLivePreviewTitle.textContent = "";
+        postLivePreviewTitle.style.display = "none";
+      }
+
+      if (text) {
+        postLivePreviewText.textContent = text;
+        postLivePreviewText.style.opacity = "1";
+      } else {
+        postLivePreviewText.textContent = "Текст вашего поста появится здесь...";
+        postLivePreviewText.style.opacity = "0.52";
+      }
+
+      const showAdminBadge = isLoggedIn || ADMIN_NICKS.has(author.toLowerCase());
+      postLivePreviewMeta.innerHTML = `Автор: ${renderAuthorWithAdminBadge(author, showAdminBadge)} • Предпросмотр`;
+
+      const statusWarnings = [];
+      const textCheck = text ? validatePostText(text) : { ok: true };
+      if (!textCheck.ok) {
+        statusWarnings.push(textCheck.reason);
+      }
+
+      const linkCheck = validatePostLink(rawLink);
+      if (rawLink) {
+        if (linkCheck.ok) {
+          postLivePreviewLinkWrap.style.display = "block";
+        } else {
+          postLivePreviewLinkWrap.style.display = "none";
+          statusWarnings.push(linkCheck.reason);
+        }
+      } else {
+        postLivePreviewLinkWrap.style.display = "none";
+      }
+
       if (uploadedPhotoDataUrl) {
-        postPhotoPreviewBox.classList.add("visible");
-        postPhotoPreviewImg.onload = null;
-        postPhotoPreviewImg.onerror = null;
-        postPhotoPreviewImg.src = uploadedPhotoDataUrl;
-        postPhotoPreviewCaption.textContent = `Фото с устройства готово (~${uploadedPhotoSizeKb} КБ)`;
-        postPhotoPreviewCaption.classList.remove("dup-warn");
+        postLivePreviewPhotoWrap.style.display = "block";
+        postLivePreviewImg.onload = null;
+        postLivePreviewImg.onerror = null;
+        postLivePreviewImg.src = uploadedPhotoDataUrl;
+        postLivePreviewStatus.textContent = statusWarnings.join(" • ") || `Фото с устройства готово (~${uploadedPhotoSizeKb} КБ)`;
+        postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
         return;
       }
 
-      const raw = postPhotoInput.value.trim();
-      if (!raw) {
-        postPhotoPreviewBox.classList.remove("visible");
-        postPhotoPreviewImg.removeAttribute("src");
-        postPhotoPreviewCaption.classList.remove("dup-warn");
+      if (!rawPhotoUrl) {
+        postLivePreviewPhotoWrap.style.display = "none";
+        postLivePreviewImg.removeAttribute("src");
+        postLivePreviewStatus.textContent = statusWarnings.join(" • ");
+        postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
         return;
       }
 
-      const check = validateSafeHttpsUrl(raw, "Фото");
-      postPhotoPreviewBox.classList.add("visible");
-      if (!check.ok) {
-        postPhotoPreviewImg.removeAttribute("src");
-        postPhotoPreviewCaption.textContent = check.reason;
-        postPhotoPreviewCaption.classList.add("dup-warn");
+      const photoCheck = validateSafeHttpsUrl(rawPhotoUrl, "Фото");
+      if (!photoCheck.ok) {
+        postLivePreviewPhotoWrap.style.display = "none";
+        postLivePreviewImg.removeAttribute("src");
+        statusWarnings.push(photoCheck.reason);
+        postLivePreviewStatus.textContent = statusWarnings.join(" • ");
+        postLivePreviewStatus.classList.add("dup-warn");
         return;
       }
 
-      postPhotoPreviewCaption.textContent = "Проверяем изображение...";
-      postPhotoPreviewCaption.classList.remove("dup-warn");
+      postLivePreviewStatus.textContent = "Проверяем изображение...";
+      postLivePreviewStatus.classList.remove("dup-warn");
 
       photoPreviewTimer = setTimeout(() => {
-        postPhotoPreviewImg.onload = () => {
-          postPhotoPreviewCaption.textContent = "Фото по ссылке готово к публикации";
-          postPhotoPreviewCaption.classList.remove("dup-warn");
+        postLivePreviewImg.onload = () => {
+          postLivePreviewPhotoWrap.style.display = "block";
+          postLivePreviewStatus.textContent = statusWarnings.join(" • ") || "Фото по ссылке готово к публикации";
+          postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
         };
-        postPhotoPreviewImg.onerror = () => {
-          postPhotoPreviewCaption.textContent = "Не удалось загрузить картинку по этой ссылке (проверьте прямую ссылку на изображение)";
-          postPhotoPreviewCaption.classList.add("dup-warn");
+        postLivePreviewImg.onerror = () => {
+          postLivePreviewPhotoWrap.style.display = "none";
+          const errList = [...statusWarnings, "Не удалось загрузить картинку по этой ссылке (проверьте прямую ссылку на изображение)"];
+          postLivePreviewStatus.textContent = errList.join(" • ");
+          postLivePreviewStatus.classList.add("dup-warn");
         };
-        postPhotoPreviewImg.src = check.cleanUrl;
+        postLivePreviewImg.src = photoCheck.cleanUrl;
       }, 220);
     }
+
+    [postAuthorInput, postTitleInput, postTextInput, postLinkInput].forEach((el) => {
+      el.addEventListener("input", updatePostLivePreview);
+    });
 
     postPhotoInput.addEventListener("input", () => {
       if (postPhotoInput.value.trim() && uploadedPhotoDataUrl) {
@@ -2703,7 +2832,7 @@
         postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
         postPhotoClearBtn.classList.remove("visible");
       }
-      updatePostPhotoPreview();
+      updatePostLivePreview();
     });
 
     function matchesSearch(item) {
@@ -3316,7 +3445,7 @@
         postForm.classList.toggle("open");
         if (postForm.classList.contains("open")) {
           syncStaticCounters();
-          updatePostPhotoPreview();
+          updatePostLivePreview();
           document.getElementById("postText").focus();
         }
       }
@@ -3345,6 +3474,7 @@
         renderPostCommentsMonitor();
         renderAuditPanel();
       }
+      updatePostLivePreview();
       if (activeSection !== "settings") {
         renderFeed();
       }
@@ -3843,6 +3973,14 @@
         videoForm.classList.remove("open");
         msgEl.textContent = "Видео добавлено!";
         msgEl.className = "msg ok";
+
+        void sendDiscordNotification({
+          eventType: "video",
+          author,
+          title,
+          link: yt.cleanUrl,
+          desc
+        });
       } catch (err) {
         msgEl.textContent = "Ссылка отклонена правилами безопасности или произошла ошибка: " + err.message;
         msgEl.className = "msg error";
@@ -3865,11 +4003,11 @@
         return;
       }
 
-      const author = document.getElementById("postAuthor").value.trim().slice(0, 40) || "Аноним";
-      const title = document.getElementById("postTitle").value.trim().slice(0, 140);
-      const text = document.getElementById("postText").value.trim().slice(0, 1200);
-      const rawPhotoUrl = document.getElementById("postPhoto").value.trim().slice(0, 400);
-      const rawLink = document.getElementById("postLink").value.trim().slice(0, 300);
+      const author = postAuthorInput.value.trim().slice(0, 40) || "Аноним";
+      const title = postTitleInput.value.trim().slice(0, 140);
+      const text = postTextInput.value.trim().slice(0, 1200);
+      const rawPhotoUrl = postPhotoInput.value.trim().slice(0, 400);
+      const rawLink = postLinkInput.value.trim().slice(0, 300);
 
       const postCheck = validatePostText(text);
       if (!postCheck.ok) {
@@ -3941,6 +4079,15 @@
         postForm.classList.remove("open");
         msgEl.textContent = "Пост опубликован!";
         msgEl.className = "msg ok";
+
+        void sendDiscordNotification({
+          eventType: "post",
+          author,
+          title,
+          text,
+          link: linkCheck.cleanUrl,
+          hasPhoto: Boolean(finalPhotoValue)
+        });
       } catch (err) {
         msgEl.textContent = "Ошибка публикации: " + err.message;
         msgEl.className = "msg error";
@@ -4171,7 +4318,8 @@
           ? parentItem.title
           : (parentItem?.text || parentItem?.desc || "").slice(0, 90);
 
-        void notifyDiscordComment({
+        void sendDiscordNotification({
+          eventType: "comment",
           targetType: isPost ? "post" : "video",
           targetTitle: parentTitle || (isPost ? "Пост без заголовка" : "Видео без названия"),
           author,
