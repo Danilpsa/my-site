@@ -47,11 +47,47 @@
     @keyframes modalPop {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.96);
+        transform: translateY(12px) scale(0.95);
       }
       to {
         opacity: 1;
         transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes backdropFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.24); }
+      70% { transform: scale(0.93); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% {
+        box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
+      }
+      50% {
+        box-shadow: 0 4px 22px rgba(250, 204, 21, 0.36);
+      }
+    }
+
+    @keyframes softFloatIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
 
@@ -116,6 +152,7 @@
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(234, 179, 8, 0.22));
       border: 1px solid rgba(250, 204, 21, 0.55);
       box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
+      animation: badgePulse 3.2s ease-in-out infinite;
     }
 
     body.admin-mode .admin-header-badge {
@@ -185,16 +222,107 @@
       background: rgba(20, 14, 36, 0.88);
       border: 1px solid rgba(168, 85, 247, 0.28);
       border-radius: 15px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       margin-bottom: 18px;
       animation: fadeSlideIn 0.4s ease both;
+      transition: padding 0.28s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .rules-box:hover {
+      border-color: rgba(168, 85, 247, 0.42);
+    }
+
+    .rules-box.collapsed {
+      padding: 10px 16px;
+      background: rgba(20, 14, 36, 0.78);
+    }
+
+    .rules-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .rules-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .rules-title {
       font-size: 0.95rem;
       font-weight: 700;
       color: #e9d5ff;
-      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    .rules-compact-hint {
+      display: none;
+      font-size: 0.82rem;
+      color: #a89ec9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rules-box.collapsed .rules-compact-hint {
+      display: inline-block;
+      animation: softFloatIn 0.22s ease both;
+    }
+
+    .rules-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      color: #dfd0ff;
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .rules-toggle-btn:hover {
+      background: rgba(168, 85, 247, 0.28);
+      border-color: #c084fc;
+      color: #fff;
+    }
+
+    .rules-chevron {
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      font-size: 0.74rem;
+    }
+
+    .rules-box.collapsed .rules-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .rules-body-collapse {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 10px;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.28s ease;
+    }
+
+    .rules-box.collapsed .rules-body-collapse {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      pointer-events: none;
+    }
+
+    .rules-body-inner {
+      overflow: hidden;
     }
 
     .rules-list {
@@ -331,6 +459,12 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
+    }
+
+    .palette-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(192, 132, 252, 0.6);
+      background: #1a1130;
     }
 
     .palette-btn.active {
@@ -910,6 +1044,12 @@
       font-size: 0.9rem;
     }
 
+    .tab-btn:hover:not(.active) {
+      border-color: rgba(168, 85, 247, 0.45);
+      color: #f3e8ff;
+      background: #1f1733;
+    }
+
     .tab-btn.active {
       background: #7e22ce;
       color: #fff;
@@ -944,8 +1084,9 @@
       border: 1px solid rgba(139, 92, 246, 0.24);
       border-radius: 15px;
       padding: 16px;
-      animation: fadeSlideIn 0.28s ease both;
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--stagger-i, 0) * 35ms);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
     }
 
     .entry-shell:hover {
@@ -1154,6 +1295,10 @@
       border-color: var(--chat-accent);
       color: #fff;
       box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
+    }
+
+    .like-btn.pop {
+      animation: heartPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .mod-btn {
@@ -1384,6 +1529,7 @@
 
     .modal-backdrop.open {
       display: flex;
+      animation: backdropFade 0.18s ease both;
     }
 
     .modal {
@@ -1522,14 +1668,27 @@
       </div>
     </header>
 
-    <section class="rules-box" aria-label="Правила">
-      <div class="rules-title">📌 Правила</div>
-      <ul class="rules-list">
-        <li>В предложку видео — только ссылки на YouTube (дубликаты раз в 24 часа).</li>
-        <li>В комментариях запрещены ссылки, флуд и любой код/разметка.</li>
-        <li>В постах нельзя кидать целые HTML/CSS-простыни — максимум короткий фрагмент кода.</li>
-        <li>Своё видео или пост можно удалить, за спам и флуд выдаётся мут или бан.</li>
-      </ul>
+    <section class="rules-box" id="rulesBox" aria-label="Правила">
+      <div class="rules-header" id="rulesHeader" role="button" tabindex="0" aria-expanded="true" aria-controls="rulesBody">
+        <div class="rules-header-left">
+          <div class="rules-title">📌 Правила</div>
+          <span class="rules-compact-hint">Только YouTube • Без ссылок и кода в чате • Свой контент можно удалить</span>
+        </div>
+        <button type="button" class="rules-toggle-btn" id="rulesToggleBtn" aria-label="Свернуть или развернуть правила">
+          <span id="rulesToggleLabel">Свернуть</span>
+          <span class="rules-chevron" aria-hidden="true">▼</span>
+        </button>
+      </div>
+      <div class="rules-body-collapse" id="rulesBody">
+        <div class="rules-body-inner">
+          <ul class="rules-list">
+            <li>В предложку видео — только ссылки на YouTube (дубликаты раз в 24 часа).</li>
+            <li>В комментариях запрещены ссылки, флуд и любой код/разметка.</li>
+            <li>В постах нельзя кидать целые HTML/CSS-простыни — максимум короткий фрагмент кода.</li>
+            <li>Своё видео или пост можно удалить, за спам и флуд выдаётся мут или бан.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="mod-panel" id="modPanel">
@@ -1895,6 +2054,36 @@
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
     const VIEW_STATE_KEY = "yt_hub_view_state_v1";
     const CUSTOM_PREFS_KEY = "yt_hub_custom_prefs_v1";
+    const RULES_COLLAPSED_KEY = "yt_hub_rules_collapsed_v1";
+
+    const rulesBox = document.getElementById("rulesBox");
+    const rulesHeader = document.getElementById("rulesHeader");
+    const rulesToggleLabel = document.getElementById("rulesToggleLabel");
+
+    function applyRulesCollapsedState(collapsed) {
+      rulesBox.classList.toggle("collapsed", collapsed);
+      rulesHeader.setAttribute("aria-expanded", String(!collapsed));
+      rulesToggleLabel.textContent = collapsed ? "Развернуть" : "Свернуть";
+    }
+
+    let isRulesCollapsed = localStorage.getItem(RULES_COLLAPSED_KEY) === "1";
+    applyRulesCollapsedState(isRulesCollapsed);
+
+    function toggleRulesBox() {
+      isRulesCollapsed = !isRulesCollapsed;
+      try {
+        localStorage.setItem(RULES_COLLAPSED_KEY, isRulesCollapsed ? "1" : "0");
+      } catch {}
+      applyRulesCollapsedState(isRulesCollapsed);
+    }
+
+    rulesHeader.addEventListener("click", toggleRulesBox);
+    rulesHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleRulesBox();
+      }
+    });
 
     const PALETTES = {
       purple: { glow: "#211440", base: "#0b0813" },
@@ -3307,7 +3496,7 @@
           return;
         }
 
-        feedEl.innerHTML = sorted.map((item) => {
+        feedEl.innerHTML = sorted.map((item, idx) => {
           const liked = likedIds.includes(item.id);
           const isWatched = Boolean(item.watched);
           const isOwn = canDeleteOwnItem(item);
@@ -3333,7 +3522,7 @@
             : "";
 
           return `
-            <article class="entry-shell ${isWatched ? "watched-card" : ""} ${evasion.isSuspicious ? "evasion-suspicious" : ""}" data-id="${item.id}">
+            <article class="entry-shell ${isWatched ? "watched-card" : ""} ${evasion.isSuspicious ? "evasion-suspicious" : ""}" style="--stagger-i: ${Math.min(idx, 10)}" data-id="${item.id}">
               <div class="video-top">
                 ${thumbHtml}
                 <div>
@@ -3378,7 +3567,7 @@
           return;
         }
 
-        feedEl.innerHTML = sorted.map((item) => {
+        feedEl.innerHTML = sorted.map((item, idx) => {
           const liked = likedIds.includes(item.id);
           const isOwn = canDeleteOwnItem(item);
           const photoCheck = validateStoredPhotoValue(item.photoUrl);
@@ -3402,7 +3591,7 @@
             : "";
 
           return `
-            <article class="entry-shell ${evasion.isSuspicious ? "evasion-suspicious" : ""}" data-id="${item.id}">
+            <article class="entry-shell ${evasion.isSuspicious ? "evasion-suspicious" : ""}" style="--stagger-i: ${Math.min(idx, 10)}" data-id="${item.id}">
               <div class="post-top">
                 <div class="post-body-col">
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
@@ -3810,6 +3999,10 @@
           ? likedIds.filter((x) => x !== id)
           : [...likedIds, id];
         saveLiked(storageKey, nextLiked);
+
+        likeBtn.classList.remove("pop");
+        void likeBtn.offsetWidth;
+        likeBtn.classList.add("pop");
 
         try {
           await updateDoc(doc(db, colName, id), {
