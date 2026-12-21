@@ -23,45 +23,23 @@
     }
 
     @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes panelReveal {
-      from {
-        opacity: 0;
-        transform: translateY(-6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes modalPop {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(12px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes backdropFade {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     @keyframes heartPop {
@@ -72,23 +50,13 @@
     }
 
     @keyframes badgePulse {
-      0%, 100% {
-        box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22);
-      }
-      50% {
-        box-shadow: 0 4px 22px rgba(250, 204, 21, 0.36);
-      }
+      0%, 100% { box-shadow: 0 4px 16px rgba(168, 85, 247, 0.22); }
+      50% { box-shadow: 0 4px 22px rgba(250, 204, 21, 0.36); }
     }
 
     @keyframes softFloatIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     body {
@@ -155,9 +123,7 @@
       animation: badgePulse 3.2s ease-in-out infinite;
     }
 
-    body.admin-mode .admin-header-badge {
-      display: inline-flex;
-    }
+    body.admin-mode .admin-header-badge { display: inline-flex; }
 
     .admin-badge-inline {
       display: inline-flex;
@@ -179,25 +145,11 @@
       text-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
     }
 
-    h1 {
-      font-size: 1.9rem;
-      color: #e4d6ff;
-      letter-spacing: -0.02em;
-    }
+    h1 { font-size: 1.9rem; color: #e4d6ff; letter-spacing: -0.02em; }
+    .subtitle { color: #a89ec9; font-size: 0.95rem; margin-top: 4px; }
 
-    .subtitle {
-      color: #a89ec9;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    button {
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.96);
-    }
+    button { transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease; }
+    button:active:not(:disabled) { transform: scale(0.96); }
 
     .admin-btn {
       background: rgba(168, 85, 247, 0.14);
@@ -210,8 +162,7 @@
       font-weight: 500;
     }
 
-    .admin-btn:hover,
-    .admin-btn.active {
+    .admin-btn:hover, .admin-btn.active {
       background: #9333ea;
       color: #fff;
       border-color: #c084fc;
@@ -225,17 +176,9 @@
       padding: 13px 18px;
       margin-bottom: 18px;
       animation: fadeSlideIn 0.4s ease both;
-      transition: padding 0.28s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .rules-box:hover {
-      border-color: rgba(168, 85, 247, 0.42);
-    }
-
-    .rules-box.collapsed {
-      padding: 10px 16px;
-      background: rgba(20, 14, 36, 0.78);
-    }
+    .rules-box.collapsed { padding: 10px 16px; background: rgba(20, 14, 36, 0.78); }
 
     .rules-header {
       display: flex;
@@ -246,20 +189,8 @@
       user-select: none;
     }
 
-    .rules-header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .rules-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #e9d5ff;
-      white-space: nowrap;
-    }
+    .rules-header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .rules-title { font-size: 0.95rem; font-weight: 700; color: #e9d5ff; white-space: nowrap; }
 
     .rules-compact-hint {
       display: none;
@@ -270,10 +201,7 @@
       text-overflow: ellipsis;
     }
 
-    .rules-box.collapsed .rules-compact-hint {
-      display: inline-block;
-      animation: softFloatIn 0.22s ease both;
-    }
+    .rules-box.collapsed .rules-compact-hint { display: inline-block; animation: softFloatIn 0.22s ease both; }
 
     .rules-toggle-btn {
       display: inline-flex;
@@ -290,40 +218,19 @@
       flex-shrink: 0;
     }
 
-    .rules-toggle-btn:hover {
-      background: rgba(168, 85, 247, 0.28);
-      border-color: #c084fc;
-      color: #fff;
-    }
-
-    .rules-chevron {
-      display: inline-block;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      font-size: 0.74rem;
-    }
-
-    .rules-box.collapsed .rules-chevron {
-      transform: rotate(-90deg);
-    }
+    .rules-chevron { display: inline-block; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); font-size: 0.74rem; }
+    .rules-box.collapsed .rules-chevron { transform: rotate(-90deg); }
 
     .rules-body-collapse {
       display: grid;
       grid-template-rows: 1fr;
       opacity: 1;
       margin-top: 10px;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, margin-top 0.28s ease;
+      transition: grid-template-rows 0.32s ease, opacity 0.24s ease, margin-top 0.28s ease;
     }
 
-    .rules-box.collapsed .rules-body-collapse {
-      grid-template-rows: 0fr;
-      opacity: 0;
-      margin-top: 0;
-      pointer-events: none;
-    }
-
-    .rules-body-inner {
-      overflow: hidden;
-    }
+    .rules-box.collapsed .rules-body-collapse { grid-template-rows: 0fr; opacity: 0; margin-top: 0; pointer-events: none; }
+    .rules-body-inner { overflow: hidden; }
 
     .rules-list {
       list-style: none;
@@ -335,11 +242,7 @@
       line-height: 1.42;
     }
 
-    .rules-list li::before {
-      content: "• ";
-      color: #c084fc;
-      font-weight: 700;
-    }
+    .rules-list li::before { content: "• "; color: #c084fc; font-weight: 700; }
 
     .main-nav {
       display: flex;
@@ -355,11 +258,7 @@
       animation: fadeSlideIn 0.45s ease both;
     }
 
-    .section-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .section-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .section-tab {
       background: transparent;
@@ -372,16 +271,8 @@
       cursor: pointer;
     }
 
-    .section-tab:hover {
-      color: #fff;
-      background: rgba(139, 92, 246, 0.16);
-    }
-
-    .section-tab.active {
-      background: linear-gradient(135deg, #7e22ce, #a855f7);
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(147, 51, 234, 0.35);
-    }
+    .section-tab:hover { color: #fff; background: rgba(139, 92, 246, 0.16); }
+    .section-tab.active { background: linear-gradient(135deg, #7e22ce, #a855f7); color: #fff; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.35); }
 
     .action-cta {
       background: linear-gradient(135deg, #8b5cf6, #a855f7);
@@ -394,10 +285,6 @@
       cursor: pointer;
     }
 
-    .action-cta:hover {
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
-    }
-
     .card {
       background: rgba(23, 17, 40, 0.92);
       border: 1px solid rgba(139, 92, 246, 0.28);
@@ -407,44 +294,14 @@
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
     }
 
-    .settings-card {
-      display: none;
-      animation: panelReveal 0.24s ease both;
-    }
+    .settings-card { display: none; animation: panelReveal 0.24s ease both; }
+    .settings-card.open { display: block; }
+    .settings-section { padding: 14px 0; border-bottom: 1px solid rgba(139, 92, 246, 0.18); }
+    .settings-section:last-of-type { border-bottom: none; }
+    .settings-label { display: block; font-size: 0.95rem; font-weight: 700; color: #e9d5ff; margin-bottom: 8px; }
+    .settings-sub { font-size: 0.82rem; color: #9e93c4; margin-bottom: 10px; }
 
-    .settings-card.open {
-      display: block;
-    }
-
-    .settings-section {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.18);
-    }
-
-    .settings-section:last-of-type {
-      border-bottom: none;
-    }
-
-    .settings-label {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #e9d5ff;
-      margin-bottom: 8px;
-    }
-
-    .settings-sub {
-      font-size: 0.82rem;
-      color: #9e93c4;
-      margin-bottom: 10px;
-    }
-
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
 
     .palette-btn {
       display: flex;
@@ -461,32 +318,10 @@
       text-align: left;
     }
 
-    .palette-btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(192, 132, 252, 0.6);
-      background: #1a1130;
-    }
+    .palette-btn.active { border-color: #c084fc; background: rgba(126, 34, 206, 0.28); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25); }
+    .swatch-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
 
-    .palette-btn.active {
-      border-color: #c084fc;
-      background: rgba(126, 34, 206, 0.28);
-      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25);
-    }
-
-    .swatch-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-    }
-
-    .custom-colors-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .custom-colors-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
     .color-picker-item {
       display: inline-flex;
@@ -500,35 +335,11 @@
       border-radius: 10px;
     }
 
-    .color-picker-item input[type="color"] {
-      width: 30px;
-      height: 24px;
-      padding: 0;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-    }
+    .color-picker-item input[type="color"] { width: 30px; height: 24px; padding: 0; border: none; background: transparent; cursor: pointer; }
 
-    .range-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .range-row input[type="range"] {
-      flex: 1;
-      padding: 0;
-      accent-color: var(--chat-accent);
-      cursor: pointer;
-    }
-
-    .chat-opts-grid {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
+    .range-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .range-row input[type="range"] { flex: 1; padding: 0; accent-color: var(--chat-accent); cursor: pointer; }
+    .chat-opts-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 
     .reset-settings-btn {
       margin-top: 12px;
@@ -542,13 +353,7 @@
       cursor: pointer;
     }
 
-    .reset-settings-btn:hover {
-      background: rgba(185, 28, 28, 0.38);
-    }
-
-    .mod-panel,
-    .post-comments-monitor,
-    .audit-panel {
+    .mod-panel, .post-comments-monitor, .audit-panel {
       display: none;
       border-radius: 16px;
       padding: 18px 20px;
@@ -556,76 +361,23 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .mod-panel {
-      background: rgba(26, 18, 46, 0.95);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-    }
-
-    .post-comments-monitor {
-      background: rgba(23, 16, 42, 0.95);
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      margin-bottom: 22px;
-    }
-
-    .audit-panel {
-      background: rgba(18, 15, 34, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      margin-bottom: 22px;
-    }
+    .mod-panel { background: rgba(26, 18, 46, 0.95); border: 1px solid rgba(245, 158, 11, 0.38); }
+    .post-comments-monitor { background: rgba(23, 16, 42, 0.95); border: 1px solid rgba(168, 85, 247, 0.42); margin-bottom: 22px; }
+    .audit-panel { background: rgba(18, 15, 34, 0.95); border: 1px solid rgba(56, 189, 248, 0.38); margin-bottom: 22px; }
 
     body.admin-mode .mod-panel,
     body.admin-mode .post-comments-monitor,
-    body.admin-mode .audit-panel {
-      display: block;
-      animation: panelReveal 0.25s ease both;
-    }
+    body.admin-mode .audit-panel { display: block; animation: panelReveal 0.25s ease both; }
 
-    .mod-panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
+    .mod-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .mod-panel-title { font-size: 1.05rem; font-weight: 700; color: #fde68a; }
+    .monitor-title { font-size: 1.05rem; font-weight: 700; color: #e9d5ff; }
+    .audit-title { font-size: 1.05rem; font-weight: 700; color: #bae6fd; }
+    .mod-panel-sub { font-size: 0.84rem; color: #b5accf; }
 
-    .mod-panel-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fde68a;
-    }
+    .punish-list, .monitor-list, .audit-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
 
-    .monitor-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #e9d5ff;
-    }
-
-    .audit-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #bae6fd;
-    }
-
-    .mod-panel-sub {
-      font-size: 0.84rem;
-      color: #b5accf;
-    }
-
-    .punish-list,
-    .monitor-list,
-    .audit-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .punish-row,
-    .monitor-row,
-    .audit-row {
+    .punish-row, .monitor-row, .audit-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -635,7 +387,6 @@
       border-radius: 11px;
       padding: 10px 14px;
       flex-wrap: wrap;
-      animation: fadeSlideIn 0.22s ease both;
     }
 
     .audit-action-badge {
@@ -650,56 +401,14 @@
       margin-right: 6px;
     }
 
-    .audit-detail {
-      font-size: 0.88rem;
-      color: #e2e8f0;
-      margin-top: 4px;
-      line-height: 1.38;
-      word-break: break-word;
-    }
-
-    .audit-meta {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-
-    .punish-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-    }
-
-    .punish-badge {
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .punish-badge.ban {
-      background: rgba(220, 38, 38, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fca5a5;
-    }
-
-    .punish-badge.mute {
-      background: rgba(217, 119, 6, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fcd34d;
-    }
-
-    .punish-user {
-      font-weight: 700;
-      color: #f3e8ff;
-    }
-
-    .punish-meta {
-      color: #9e93c4;
-      font-size: 0.84rem;
-    }
+    .audit-detail { font-size: 0.88rem; color: #e2e8f0; margin-top: 4px; line-height: 1.38; word-break: break-word; }
+    .audit-meta { font-size: 0.78rem; color: #94a3b8; margin-top: 3px; }
+    .punish-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.9rem; }
+    .punish-badge { padding: 3px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; }
+    .punish-badge.ban { background: rgba(220, 38, 38, 0.22); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
+    .punish-badge.mute { background: rgba(217, 119, 6, 0.22); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; }
+    .punish-user { font-weight: 700; color: #f3e8ff; }
+    .punish-meta { color: #9e93c4; font-size: 0.84rem; }
 
     .monitor-post-tag {
       display: inline-block;
@@ -712,20 +421,8 @@
       margin-bottom: 4px;
     }
 
-    .monitor-text {
-      font-size: var(--chat-font-size);
-      color: #f5f2ff;
-      margin-top: 3px;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .monitor-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-shrink: 0;
-    }
+    .monitor-text { font-size: var(--chat-font-size); color: #f5f2ff; margin-top: 3px; line-height: 1.4; word-break: break-word; }
+    .monitor-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 
     .unpunish-btn {
       background: rgba(34, 197, 94, 0.16);
@@ -738,63 +435,15 @@
       cursor: pointer;
     }
 
-    .unpunish-btn:hover {
-      background: rgba(34, 197, 94, 0.28);
-    }
-
-    .punish-empty {
-      font-size: 0.88rem;
-      color: #968cb8;
-      padding: 4px 2px;
-    }
-
-    .composer-card {
-      display: none;
-    }
-
-    .composer-card.open {
-      display: block;
-      animation: panelReveal 0.24s ease both;
-    }
-
-    .composer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .composer-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #e9d5ff;
-    }
-
-    .close-composer {
-      background: #261c3d;
-      color: #cfc6ea;
-      border: 1px solid #3c2c63;
-      border-radius: 8px;
-      padding: 5px 10px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    .field-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .punish-empty { font-size: 0.88rem; color: #968cb8; padding: 4px 2px; }
+    .composer-card { display: none; }
+    .composer-card.open { display: block; animation: panelReveal 0.24s ease both; }
+    .composer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .composer-title { font-size: 1.08rem; font-weight: 700; color: #e9d5ff; }
+    .close-composer { background: #261c3d; color: #cfc6ea; border: 1px solid #3c2c63; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 0.85rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .field-wrap { display: flex; flex-direction: column; gap: 4px; }
 
     .photo-picker-row {
       display: flex;
@@ -818,10 +467,7 @@
       cursor: pointer;
     }
 
-    .photo-pick-btn:hover {
-      background: #9333ea;
-      color: #fff;
-    }
+    .photo-pick-btn:hover { background: #9333ea; color: #fff; }
 
     .photo-clear-btn {
       background: rgba(127, 29, 29, 0.28);
@@ -835,30 +481,11 @@
       display: none;
     }
 
-    .photo-clear-btn.visible {
-      display: inline-block;
-    }
-
-    .photo-hint {
-      font-size: 0.8rem;
-      color: #9e93c4;
-    }
-
-    .char-counter {
-      align-self: flex-end;
-      font-size: 0.76rem;
-      color: #8d82b0;
-      transition: color 0.15s ease;
-    }
-
-    .char-counter.near {
-      color: #fbbf24;
-    }
-
-    .char-counter.limit {
-      color: #f87171;
-      font-weight: 600;
-    }
+    .photo-clear-btn.visible { display: inline-block; }
+    .photo-hint { font-size: 0.8rem; color: #9e93c4; }
+    .char-counter { align-self: flex-end; font-size: 0.76rem; color: #8d82b0; }
+    .char-counter.near { color: #fbbf24; }
+    .char-counter.limit { color: #f87171; font-weight: 600; }
 
     input, textarea, select {
       width: 100%;
@@ -870,7 +497,6 @@
       font-size: 0.95rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -878,10 +504,7 @@
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
     }
 
-    textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
+    textarea { min-height: 84px; resize: vertical; }
 
     .preview-box {
       margin-top: 12px;
@@ -894,29 +517,10 @@
       align-items: center;
     }
 
-    .preview-box.visible {
-      display: flex;
-      animation: panelReveal 0.2s ease both;
-    }
-
-    .preview-box img {
-      width: 168px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 8px;
-      background: #1a1230;
-      flex-shrink: 0;
-    }
-
-    .preview-caption {
-      font-size: 0.86rem;
-      color: #c4b5fd;
-    }
-
-    .preview-caption.dup-warn {
-      color: #fca5a5;
-      font-weight: 600;
-    }
+    .preview-box.visible { display: flex; }
+    .preview-box img { width: 168px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #1a1230; flex-shrink: 0; }
+    .preview-caption { font-size: 0.86rem; color: #c4b5fd; }
+    .preview-caption.dup-warn { color: #fca5a5; font-weight: 600; }
 
     .post-live-preview {
       display: none;
@@ -927,10 +531,7 @@
       border: 1px dashed rgba(192, 132, 252, 0.5);
     }
 
-    .post-live-preview.visible {
-      display: block;
-      animation: panelReveal 0.22s ease both;
-    }
+    .post-live-preview.visible { display: block; }
 
     .live-preview-badge {
       display: inline-flex;
@@ -948,20 +549,10 @@
       margin-bottom: 10px;
     }
 
-    .live-preview-status {
-      font-size: 0.82rem;
-      color: #c4b5fd;
-      margin-top: 8px;
-    }
+    .live-preview-status { font-size: 0.82rem; color: #c4b5fd; margin-top: 8px; }
+    .live-preview-status.dup-warn { color: #fca5a5; font-weight: 600; }
 
-    .live-preview-status.dup-warn {
-      color: #fca5a5;
-      font-weight: 600;
-    }
-
-    .post-photo-wrap {
-      margin: 6px 0 10px;
-    }
+    .post-media-stack { margin: 6px 0 10px; display: flex; flex-direction: column; gap: 10px; }
 
     .post-photo-frame {
       display: inline-block;
@@ -970,23 +561,18 @@
       border: 1px solid rgba(168, 85, 247, 0.28);
       background: #120d21;
       max-width: 100%;
-      user-select: none;
       position: relative;
     }
 
-    .post-photo-img {
-      display: block;
-      max-width: 100%;
-      max-height: 360px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      pointer-events: none;
-      transition: max-height 0.25s ease;
-    }
+    .post-photo-img { display: block; max-width: 100%; max-height: 360px; width: auto; height: auto; object-fit: contain; }
 
-    .post-collapsible-body {
-      position: relative;
+    .post-video-player {
+      width: 100%;
+      max-width: 640px;
+      max-height: 380px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: #090612;
     }
 
     .post-collapsible-body.is-collapsed .item-text {
@@ -996,23 +582,8 @@
       mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
     }
 
-    .post-collapsible-body.is-collapsed .post-photo-frame {
-      max-height: 170px;
-    }
-
-    .post-collapsible-body.is-collapsed .post-photo-frame::after {
-      content: "";
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 52px;
-      background: linear-gradient(to bottom, rgba(18, 13, 33, 0), rgba(18, 13, 33, 0.94));
-      pointer-events: none;
-    }
-
-    .post-collapsible-body.is-collapsed .post-photo-img {
-      max-height: 170px;
-      object-fit: cover;
-    }
+    .post-collapsible-body.is-collapsed .post-photo-frame,
+    .post-collapsible-body.is-collapsed .post-video-player { max-height: 170px; }
 
     .post-expand-btn {
       display: inline-flex;
@@ -1029,18 +600,6 @@
       cursor: pointer;
     }
 
-    .post-expand-btn:hover {
-      background: rgba(147, 51, 234, 0.32);
-      border-color: #c084fc;
-      color: #fff;
-    }
-
-    .post-expand-hint {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: #b5accf;
-    }
-
     .submit-btn {
       margin-top: 14px;
       width: 100%;
@@ -1054,34 +613,9 @@
       cursor: pointer;
     }
 
-    .submit-btn:hover:not(:disabled) {
-      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.35);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .feed-controls.hidden {
-      display: none;
-    }
-
-    .search-bar {
-      position: relative;
-      display: flex;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .search-input {
-      padding-right: 38px;
-      background: rgba(16, 11, 29, 0.92);
-      border-color: rgba(139, 92, 246, 0.3);
-      font-size: 0.92rem;
-      padding-top: 10px;
-      padding-bottom: 10px;
-    }
+    .feed-controls.hidden { display: none; }
+    .search-bar { position: relative; display: flex; align-items: center; margin-bottom: 12px; }
+    .search-input { padding-right: 38px; background: rgba(16, 11, 29, 0.92); border-color: rgba(139, 92, 246, 0.3); font-size: 0.92rem; }
 
     .search-clear-btn {
       position: absolute;
@@ -1095,166 +629,34 @@
       background: rgba(38, 28, 61, 0.9);
       color: #d8b4fe;
       font-size: 0.85rem;
-      line-height: 1;
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
     }
 
-    .search-clear-btn.visible {
-      display: inline-flex;
-    }
+    .search-clear-btn.visible { display: inline-flex; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .sort-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tab-btn { background: #161124; color: #b5accf; border: 1px solid #2e224d; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+    .tab-btn.active { background: #7e22ce; color: #fff; border-color: var(--chat-accent); }
+    .admin-only-filter { display: none; }
+    body.admin-mode .admin-only-filter.for-videos { display: inline-block; }
+    .count-label { color: #9c92bd; font-size: 0.9rem; }
 
-    .search-clear-btn:hover {
-      background: #7e22ce;
-      color: #fff;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .sort-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .tab-btn {
-      background: #161124;
-      color: #b5accf;
-      border: 1px solid #2e224d;
-      padding: 8px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .tab-btn:hover:not(.active) {
-      border-color: rgba(168, 85, 247, 0.45);
-      color: #f3e8ff;
-      background: #1f1733;
-    }
-
-    .tab-btn.active {
-      background: #7e22ce;
-      color: #fff;
-      border-color: var(--chat-accent);
-    }
-
-    .admin-only-filter {
-      display: none;
-    }
-
-    body.admin-mode .admin-only-filter.for-videos {
-      display: inline-block;
-    }
-
-    .count-label {
-      color: #9c92bd;
-      font-size: 0.9rem;
-    }
-
-    .feed {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .feed.hidden {
-      display: none;
-    }
+    .feed { display: flex; flex-direction: column; gap: 14px; }
+    .feed.hidden { display: none; }
 
     .entry-shell {
       background: rgba(21, 16, 36, 0.94);
       border: 1px solid rgba(139, 92, 246, 0.24);
       border-radius: 15px;
       padding: 16px;
-      animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--stagger-i, 0) * 35ms);
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+      animation: fadeSlideIn 0.32s ease both;
     }
 
-    .entry-shell:hover {
-      border-color: rgba(168, 85, 247, 0.45);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-    }
-
-    .entry-shell.watched-card {
-      opacity: 0.72;
-      border-color: rgba(34, 197, 94, 0.28);
-    }
-
-    body.admin-mode .evasion-suspicious {
-      border-left: 3px solid #f59e0b !important;
-      border-color: rgba(245, 158, 11, 0.48);
-      background: rgba(42, 27, 16, 0.42);
-    }
-
-    .evasion-alert-bar {
-      display: none;
-      margin-top: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px dashed rgba(251, 191, 36, 0.45);
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    body.admin-mode .evasion-alert-bar.visible {
-      display: flex;
-    }
-
-    .evasion-alert-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #fcd34d;
-    }
-
-    .evasion-quick-btns {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .evasion-quick-btn {
-      padding: 3px 9px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .evasion-quick-btn.mute {
-      background: rgba(120, 53, 15, 0.36);
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      color: #fcd34d;
-    }
-
-    .evasion-quick-btn.mute:hover {
-      background: rgba(180, 83, 9, 0.48);
-    }
-
-    .evasion-quick-btn.del {
-      background: rgba(127, 29, 29, 0.34);
-      border: 1px solid rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
-
-    .evasion-quick-btn.del:hover {
-      background: rgba(185, 28, 28, 0.48);
-    }
+    .entry-shell.watched-card { opacity: 0.72; border-color: rgba(34, 197, 94, 0.28); }
+    body.admin-mode .evasion-suspicious { border-left: 3px solid #f59e0b !important; border-color: rgba(245, 158, 11, 0.48); background: rgba(42, 27, 16, 0.42); }
 
     .watched-badge {
       display: inline-block;
@@ -1266,485 +668,85 @@
       padding: 2px 8px;
       border-radius: 6px;
       margin-left: 8px;
-      vertical-align: middle;
     }
 
-    .video-top {
-      display: grid;
-      grid-template-columns: 224px 1fr auto;
-      gap: 16px;
-      align-items: center;
-    }
+    .video-top { display: grid; grid-template-columns: 224px 1fr auto; gap: 16px; align-items: center; }
+    .post-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .post-body-col { flex: 1; min-width: 0; }
 
-    .post-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-    }
+    .thumb-wrap { display: block; width: 224px; aspect-ratio: 16 / 9; border-radius: 11px; overflow: hidden; background: #120d21; border: 1px solid rgba(168, 85, 247, 0.25); }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .no-thumb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #9e93c4; font-size: 0.85rem; padding: 8px; text-align: center; }
 
-    .post-body-col {
-      flex: 1;
-      min-width: 0;
-    }
+    .item-title { font-size: 1.12rem; font-weight: 700; color: #ede9fe; margin-bottom: 6px; word-break: break-word; }
+    .item-text { color: #c2b9dc; font-size: 0.95rem; line-height: 1.52; margin-bottom: 10px; white-space: pre-wrap; word-break: break-word; }
+    .item-link { display: inline-block; color: #c084fc; font-size: 0.88rem; text-decoration: none; margin-bottom: 8px; word-break: break-all; }
+    .item-meta { font-size: 0.82rem; color: #887ea9; }
 
-    .thumb-wrap {
-      display: block;
-      width: 224px;
-      aspect-ratio: 16 / 9;
-      border-radius: 11px;
-      overflow: hidden;
-      background: #120d21;
-      border: 1px solid rgba(168, 85, 247, 0.25);
-      position: relative;
-      flex-shrink: 0;
-    }
+    .item-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+    .like-btn { min-width: 70px; padding: 9px 13px; border-radius: 11px; border: 1px solid #4c2d82; background: #1d1533; color: #e9d5ff; font-weight: 600; cursor: pointer; }
+    .like-btn.liked { background: #9333ea; border-color: var(--chat-accent); color: #fff; }
+    .like-btn.pop { animation: heartPop 0.34s ease; }
 
-    .thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.28s ease;
-    }
+    .mod-btn { display: none; padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; cursor: pointer; width: 100%; text-align: center; }
+    .mod-btn.visible-btn { display: inline-block; }
+    .watch-btn { border: 1px solid rgba(74, 222, 128, 0.45); background: rgba(20, 83, 45, 0.28); color: #86efac; }
+    .watch-btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
+    .del-btn { border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(127, 29, 29, 0.25); color: #fca5a5; }
+    .ban-btn { border: 1px solid rgba(245, 158, 11, 0.5); background: rgba(120, 53, 15, 0.28); color: #fcd34d; }
+    body.admin-mode .mod-btn { display: inline-block; }
 
-    .thumb-wrap:hover img {
-      transform: scale(1.04);
-    }
+    .entry-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(139, 92, 246, 0.16); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .leave-comment-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--chat-accent) 45%, transparent); background: color-mix(in srgb, var(--chat-accent) 18%, transparent); color: #e9d5ff; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .leave-comment-btn.open { background: var(--chat-accent); color: #fff; }
 
-    .no-thumb {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #9e93c4;
-      font-size: 0.85rem;
-      padding: 8px;
-      text-align: center;
-    }
+    .comments-panel { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--chat-accent) 25%, transparent); }
+    .comments-panel.open { display: block; animation: panelReveal 0.22s ease both; }
+    .comments-list { display: flex; flex-direction: column; gap: var(--chat-gap); margin-bottom: 12px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
 
-    .item-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #ede9fe;
-      margin-bottom: 6px;
-      word-break: break-word;
-    }
+    .comment-item { background: rgba(15, 10, 27, 0.9); border: 1px solid color-mix(in srgb, var(--chat-accent) 28%, transparent); border-left: 3px solid var(--chat-accent); border-radius: 10px; padding: var(--chat-padding); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .comment-author { font-size: 0.82rem; font-weight: 700; color: #e9d5ff; }
+    .comment-time { font-size: 0.76rem; color: #7d739e; margin-left: 6px; }
+    .comment-text { font-size: var(--chat-font-size); color: #ebe6fa; margin-top: 3px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
 
-    .item-text {
-      color: #c2b9dc;
-      font-size: 0.95rem;
-      line-height: 1.52;
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .comment-mod-actions { display: none; gap: 6px; flex-shrink: 0; }
+    body.admin-mode .comment-mod-actions { display: flex; }
+    .comment-mute-btn { background: rgba(120, 53, 15, 0.32); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer; }
+    .comment-del-btn { background: rgba(127, 29, 29, 0.28); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; border-radius: 6px; padding: 2px 7px; font-size: 0.76rem; cursor: pointer; }
 
-    .item-link {
-      display: inline-block;
-      color: #c084fc;
-      font-size: 0.88rem;
-      text-decoration: none;
-      margin-bottom: 8px;
-      word-break: break-all;
-    }
-
-    .item-link:hover {
-      text-decoration: underline;
-    }
-
-    .item-meta {
-      font-size: 0.82rem;
-      color: #887ea9;
-    }
-
-    .item-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .like-btn {
-      min-width: 70px;
-      padding: 9px 13px;
-      border-radius: 11px;
-      border: 1px solid #4c2d82;
-      background: #1d1533;
-      color: #e9d5ff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .like-btn:hover {
-      border-color: var(--chat-accent);
-      background: #2b1d4d;
-    }
-
-    .like-btn.liked {
-      background: #9333ea;
-      border-color: var(--chat-accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.35);
-    }
-
-    .like-btn.pop {
-      animation: heartPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mod-btn {
-      display: none;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      cursor: pointer;
-      width: 100%;
-      text-align: center;
-    }
-
-    .mod-btn.visible-btn {
-      display: inline-block;
-    }
-
-    .watch-btn {
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      background: rgba(20, 83, 45, 0.28);
-      color: #86efac;
-    }
-
-    .watch-btn.active {
-      background: #16a34a;
-      border-color: #4ade80;
-      color: #fff;
-    }
-
-    .del-btn {
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      background: rgba(127, 29, 29, 0.25);
-      color: #fca5a5;
-    }
-
-    .ban-btn {
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      background: rgba(120, 53, 15, 0.28);
-      color: #fcd34d;
-    }
-
-    body.admin-mode .mod-btn {
-      display: inline-block;
-    }
-
-    .entry-footer {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(139, 92, 246, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .leave-comment-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid color-mix(in srgb, var(--chat-accent) 45%, transparent);
-      background: color-mix(in srgb, var(--chat-accent) 18%, transparent);
-      color: #e9d5ff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .leave-comment-btn:hover,
-    .leave-comment-btn.open {
-      background: var(--chat-accent);
-      border-color: #e9d5ff;
-      color: #fff;
-    }
-
-    .comments-panel {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid color-mix(in srgb, var(--chat-accent) 25%, transparent);
-    }
-
-    .comments-panel.open {
-      display: block;
-      animation: panelReveal 0.22s ease both;
-    }
-
-    .comments-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--chat-gap);
-      margin-bottom: 12px;
-      max-height: 280px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .comment-item {
-      background: rgba(15, 10, 27, 0.9);
-      border: 1px solid color-mix(in srgb, var(--chat-accent) 28%, transparent);
-      border-left: 3px solid var(--chat-accent);
-      border-radius: 10px;
-      padding: var(--chat-padding);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      animation: fadeSlideIn 0.2s ease both;
-    }
-
-    .comment-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .comment-author {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #e9d5ff;
-    }
-
-    .comment-time {
-      font-size: 0.76rem;
-      color: #7d739e;
-      margin-left: 6px;
-    }
-
-    .comment-text {
-      font-size: var(--chat-font-size);
-      color: #ebe6fa;
-      margin-top: 3px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .comment-mod-actions {
-      display: none;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    body.admin-mode .comment-mod-actions {
-      display: flex;
-    }
-
-    .comment-mute-btn {
-      background: rgba(120, 53, 15, 0.32);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-      border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .comment-del-btn {
-      background: rgba(127, 29, 29, 0.28);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.76rem;
-      cursor: pointer;
-    }
-
-    .comment-form-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .comment-form {
-      display: grid;
-      grid-template-columns: 185px 1fr auto;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .comment-form input {
-      padding: 10px 12px;
-      font-size: var(--chat-font-size);
-    }
-
-    .comment-send-btn {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #7e22ce, var(--chat-accent));
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .comment-send-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .comment-status {
-      margin-top: 6px;
-      font-size: 0.82rem;
-      min-height: 16px;
-    }
-
+    .comment-form-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .comment-form { display: grid; grid-template-columns: 185px 1fr auto; gap: 8px; align-items: center; }
+    .comment-form input { padding: 10px 12px; font-size: var(--chat-font-size); }
+    .comment-send-btn { padding: 10px 16px; border-radius: 10px; border: none; background: linear-gradient(135deg, #7e22ce, var(--chat-accent)); color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+    .comment-status { margin-top: 6px; font-size: 0.82rem; min-height: 16px; }
     .comment-status.error { color: #f87171; }
-    .comment-empty {
-      font-size: 0.86rem;
-      color: #8c82ad;
-      padding: 6px 2px;
-    }
+    .comment-empty { font-size: 0.86rem; color: #8c82ad; padding: 6px 2px; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 3, 10, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5, 3, 10, 0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; animation: backdropFade 0.18s ease both; }
+    .modal { width: 100%; max-width: 390px; background: #171226; border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 16px; padding: 22px; animation: modalPop 0.2s ease both; }
+    .modal h2 { font-size: 1.2rem; color: #e9d5ff; margin-bottom: 10px; }
+    .modal-desc { font-size: 0.88rem; color: #b5accf; margin-bottom: 12px; line-height: 1.4; }
+    .modal label { display: block; font-size: 0.82rem; color: #c4b5fd; margin-bottom: 6px; }
+    .modal input, .modal select { margin-bottom: 12px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: #9333ea; color: #fff; }
+    .btn-warn { background: #d97706; color: #fff; }
+    .btn-secondary { background: #271e3d; color: #cfc6ea; }
 
-    .modal-backdrop.open {
-      display: flex;
-      animation: backdropFade 0.18s ease both;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 390px;
-      background: #171226;
-      border: 1px solid rgba(168, 85, 247, 0.4);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-      animation: modalPop 0.2s ease both;
-    }
-
-    .modal h2 {
-      font-size: 1.2rem;
-      color: #e9d5ff;
-      margin-bottom: 10px;
-    }
-
-    .modal-desc {
-      font-size: 0.88rem;
-      color: #b5accf;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
-    .modal label {
-      display: block;
-      font-size: 0.82rem;
-      color: #c4b5fd;
-      margin-bottom: 6px;
-    }
-
-    .modal input,
-    .modal select {
-      margin-bottom: 12px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-primary {
-      background: #9333ea;
-      color: #fff;
-    }
-
-    .btn-warn {
-      background: #d97706;
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background: #271e3d;
-      color: #cfc6ea;
-    }
-
-    .msg {
-      margin-top: 10px;
-      font-size: 0.9rem;
-      min-height: 20px;
-    }
-
+    .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
     .msg.error { color: #f87171; }
     .msg.ok { color: #86efac; }
 
-    .empty {
-      text-align: center;
-      padding: 38px 16px;
-      color: #9c92bd;
-      background: rgba(21, 16, 36, 0.65);
-      border-radius: 14px;
-      border: 1px dashed rgba(139, 92, 246, 0.25);
-      animation: fadeSlideIn 0.25s ease both;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
+    .empty { text-align: center; padding: 38px 16px; color: #9c92bd; background: rgba(21, 16, 36, 0.65); border-radius: 14px; border: 1px dashed rgba(139, 92, 246, 0.25); }
 
     @media (max-width: 700px) {
-      .rules-list {
-        grid-template-columns: 1fr;
-      }
-      .video-top {
-        grid-template-columns: 1fr;
-      }
-      .thumb-wrap {
-        width: 100%;
-      }
-      .post-top {
-        flex-direction: column;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .item-actions {
-        flex-direction: row;
-        flex-wrap: wrap;
-        width: 100%;
-        justify-content: space-between;
-      }
-      .mod-btn {
-        width: auto;
-      }
-      .comment-form {
-        grid-template-columns: 1fr;
-      }
+      .rules-list, .video-top, .form-grid, .comment-form { grid-template-columns: 1fr; }
+      .thumb-wrap { width: 100%; }
+      .post-top { flex-direction: column; }
+      .item-actions { flex-direction: row; flex-wrap: wrap; width: 100%; justify-content: space-between; }
+      .mod-btn { width: auto; }
     }
   </style>
 </head>
@@ -1753,7 +755,7 @@
     <header>
       <div>
         <h1>Хаб канала</h1>
-        <p class="subtitle">Предложка видео для стрима, посты, лайки и комментарии</p>
+        <p class="subtitle">Предложка видео для стрима, посты, фото, видео до 5 мин и комментарии</p>
       </div>
       <div class="header-right">
         <span class="admin-header-badge" id="adminHeaderBadge">👑 Админ</span>
@@ -1765,9 +767,9 @@
       <div class="rules-header" id="rulesHeader" role="button" tabindex="0" aria-expanded="true" aria-controls="rulesBody">
         <div class="rules-header-left">
           <div class="rules-title">📌 Правила</div>
-          <span class="rules-compact-hint">Только YouTube • Без ссылок и кода в чате • Свой контент можно удалить</span>
+          <span class="rules-compact-hint">YouTube • Видео до 5 мин • Без 18+/треша/докс/спама • Без кода в чате</span>
         </div>
-        <button type="button" class="rules-toggle-btn" id="rulesToggleBtn" aria-label="Свернуть или развернуть правила">
+        <button type="button" class="rules-toggle-btn" id="rulesToggleBtn">
           <span id="rulesToggleLabel">Свернуть</span>
           <span class="rules-chevron" aria-hidden="true">▼</span>
         </button>
@@ -1776,9 +778,9 @@
         <div class="rules-body-inner">
           <ul class="rules-list">
             <li>В предложку видео — только ссылки на YouTube (дубликаты раз в 24 часа).</li>
-            <li>В комментариях запрещены ссылки, флуд и любой код/разметка.</li>
-            <li>В постах нельзя кидать целые HTML/CSS-простыни — максимум короткий фрагмент кода.</li>
-            <li>Своё видео или пост можно удалить, за спам и флуд выдаётся мут или бан.</li>
+            <li>В постах можно прикреплять фото и видео <strong>до 5 минут (300 сек)</strong>.</li>
+            <li><strong>Нельзя постить:</strong> 18+/NSFW, жестокость и треш, спам, скам/фишинг, пиратство, докс и чужие личные данные.</li>
+            <li>В комментариях запрещены ссылки, флуд и код; в постах — без целых HTML/CSS-простыней.</li>
           </ul>
         </div>
       </div>
@@ -1789,9 +791,7 @@
         <div class="mod-panel-title">🛡️ Активные баны и муты</div>
         <div class="mod-panel-sub" id="modPanelCount">Активных ограничений: 0</div>
       </div>
-      <div class="punish-list" id="punishList">
-        <div class="punish-empty">Активных банов и мутов нет.</div>
-      </div>
+      <div class="punish-list" id="punishList"></div>
     </section>
 
     <section class="post-comments-monitor" id="postCommentsMonitor">
@@ -1799,9 +799,7 @@
         <div class="monitor-title">💬 Свежие комментарии к постам</div>
         <div class="mod-panel-sub" id="postMonitorCount">Комментариев: 0</div>
       </div>
-      <div class="monitor-list" id="postMonitorList">
-        <div class="punish-empty">Комментариев к постам пока нет.</div>
-      </div>
+      <div class="monitor-list" id="postMonitorList"></div>
     </section>
 
     <section class="audit-panel" id="auditPanel">
@@ -1809,9 +807,7 @@
         <div class="audit-title">📜 Журнал действий модератора</div>
         <div class="mod-panel-sub" id="auditCount">Записей: 0</div>
       </div>
-      <div class="audit-list" id="auditList">
-        <div class="punish-empty">Действий модератора пока не зафиксировано.</div>
-      </div>
+      <div class="audit-list" id="auditList"></div>
     </section>
 
     <nav class="main-nav">
@@ -1823,84 +819,56 @@
       <button class="action-cta" id="openComposerBtn" type="button">+ Отправить видео</button>
     </nav>
 
-    <section class="card settings-card" id="settingsPanel" aria-label="Настройки внешнего вида и чата">
+    <section class="card settings-card" id="settingsPanel">
       <div class="composer-header">
         <div class="composer-title">⚙️ Настройки под себя</div>
         <button type="button" class="close-composer" id="closeSettingsBtn">Закрыть</button>
       </div>
-
       <div class="settings-section">
         <div class="settings-label">🎨 Палитра фона</div>
-        <div class="settings-sub">Выберите готовую тему или настройте свои цвета фона</div>
-        <div class="palette-grid" id="paletteGrid">
-          <button type="button" class="palette-btn" data-palette="purple">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #211440, #0b0813);"></span>
-            Неон-фиолет
-          </button>
-          <button type="button" class="palette-btn" data-palette="cosmos">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #0f294a, #060a14);"></span>
-            Глубокий космос
-          </button>
-          <button type="button" class="palette-btn" data-palette="sunset">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #421433, #120710);"></span>
-            Закатный рубин
-          </button>
-          <button type="button" class="palette-btn" data-palette="emerald">
-            <span class="swatch-dot" style="background: linear-gradient(135deg, #0d332a, #06120f);"></span>
-            Изумрудная ночь
-          </button>
+        <div class="palette-grid">
+          <button type="button" class="palette-btn" data-palette="purple"><span class="swatch-dot" style="background: linear-gradient(135deg, #211440, #0b0813);"></span>Неон-фиолет</button>
+          <button type="button" class="palette-btn" data-palette="cosmos"><span class="swatch-dot" style="background: linear-gradient(135deg, #0f294a, #060a14);"></span>Глубокий космос</button>
+          <button type="button" class="palette-btn" data-palette="sunset"><span class="swatch-dot" style="background: linear-gradient(135deg, #421433, #120710);"></span>Закатный рубин</button>
+          <button type="button" class="palette-btn" data-palette="emerald"><span class="swatch-dot" style="background: linear-gradient(135deg, #0d332a, #06120f);"></span>Изумрудная ночь</button>
         </div>
         <div class="custom-colors-row">
-          <label class="color-picker-item">
-            Свечение:
-            <input type="color" id="customGlowColor" value="#211440" />
-          </label>
-          <label class="color-picker-item">
-            Основа фона:
-            <input type="color" id="customBaseColor" value="#0b0813" />
-          </label>
+          <label class="color-picker-item">Свечение: <input type="color" id="customGlowColor" value="#211440" /></label>
+          <label class="color-picker-item">Основа фона: <input type="color" id="customBaseColor" value="#0b0813" /></label>
         </div>
       </div>
-
       <div class="settings-section">
         <div class="settings-label">🖼️ Изображение на фон</div>
-        <div class="settings-sub">Можно загрузить картинку с устройства или вставить прямую https://-ссылку</div>
         <input type="file" id="bgImageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
         <div class="photo-picker-row" style="margin-bottom: 10px;">
-          <button type="button" class="photo-pick-btn" id="bgPickFileBtn">📁 Выбрать картинку с устройства</button>
-          <button type="button" class="photo-clear-btn" id="bgClearBtn">Убрать фон-картинку</button>
-          <span class="photo-hint" id="bgFileStatus">Фон по умолчанию (без картинки)</span>
+          <button type="button" class="photo-pick-btn" id="bgPickFileBtn">📁 Выбрать картинку</button>
+          <button type="button" class="photo-clear-btn" id="bgClearBtn">Убрать фон</button>
+          <span class="photo-hint" id="bgFileStatus">Фон по умолчанию</span>
         </div>
-        <input type="url" id="bgImageUrl" placeholder="Или прямая ссылка на картинку фона https://..." />
+        <input type="url" id="bgImageUrl" placeholder="Или прямая ссылка https://..." />
         <div class="range-row">
-          <span class="photo-hint" style="white-space: nowrap;">Затемнение фона:</span>
-          <input type="range" id="bgDimRange" min="20" max="85" step="1" value="58" />
-          <span class="photo-hint" id="bgDimValue" style="min-width: 40px; text-align: right;">58%</span>
+          <span class="photo-hint">Затемнение:</span>
+          <input type="range" id="bgDimRange" min="20" max="85" value="58" />
+          <span class="photo-hint" id="bgDimValue">58%</span>
         </div>
       </div>
-
       <div class="settings-section">
-        <div class="settings-label">💬 Кастомизация чата и комментариев</div>
-        <div class="settings-sub">Настройте плотность сообщений, размер текста и акцентный цвет комментариев</div>
+        <div class="settings-label">💬 Кастомизация чата</div>
         <div class="custom-colors-row">
-          <label class="color-picker-item">
-            Акцент чата:
-            <input type="color" id="chatAccentColor" value="#a855f7" />
-          </label>
+          <label class="color-picker-item">Акцент чата: <input type="color" id="chatAccentColor" value="#a855f7" /></label>
         </div>
         <div class="chat-opts-grid">
-          <button type="button" class="tab-btn" data-chat-density="compact">Компактный чат</button>
-          <button type="button" class="tab-btn" data-chat-density="normal">Обычный чат</button>
-          <button type="button" class="tab-btn" data-chat-density="spacious">Просторный чат</button>
+          <button type="button" class="tab-btn" data-chat-density="compact">Компактный</button>
+          <button type="button" class="tab-btn" data-chat-density="normal">Обычный</button>
+          <button type="button" class="tab-btn" data-chat-density="spacious">Просторный</button>
         </div>
         <div class="range-row">
-          <span class="photo-hint" style="white-space: nowrap;">Размер текста в чате:</span>
-          <input type="range" id="chatFontRange" min="13" max="18" step="1" value="15" />
-          <span class="photo-hint" id="chatFontValue" style="min-width: 44px; text-align: right;">15px</span>
+          <span class="photo-hint">Размер текста:</span>
+          <input type="range" id="chatFontRange" min="13" max="18" value="15" />
+          <span class="photo-hint" id="chatFontValue">15px</span>
         </div>
       </div>
-
-      <button type="button" class="reset-settings-btn" id="resetSettingsBtn">↺ Сбросить все настройки</button>
+      <button type="button" class="reset-settings-btn" id="resetSettingsBtn">↺ Сбросить настройки</button>
       <div class="msg" id="settingsMsg"></div>
     </section>
 
@@ -1910,27 +878,15 @@
         <button type="button" class="close-composer" data-close-composer>Скрыть</button>
       </div>
       <div class="form-grid">
-        <div class="field-wrap">
-          <input type="text" id="videoAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
-        </div>
-        <div class="field-wrap">
-          <input type="text" id="videoTitle" placeholder="Название / тема видео *" maxlength="140" required />
-          <span class="char-counter" data-counter-for="videoTitle" data-max="140">0 / 140</span>
-        </div>
-        <div class="full field-wrap">
-          <input type="url" id="videoLink" placeholder="Ссылка только на YouTube (https://youtube.com/... или https://youtu.be/...) *" required />
-        </div>
-        <div class="full field-wrap">
-          <textarea id="videoDesc" placeholder="Комментарий или таймкод (необязательно)" maxlength="600"></textarea>
-          <span class="char-counter" data-counter-for="videoDesc" data-max="600">0 / 600</span>
-        </div>
+        <div class="field-wrap"><input type="text" id="videoAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" /></div>
+        <div class="field-wrap"><input type="text" id="videoTitle" placeholder="Название / тема видео *" maxlength="140" required /></div>
+        <div class="full field-wrap"><input type="url" id="videoLink" placeholder="Ссылка на YouTube *" required /></div>
+        <div class="full field-wrap"><textarea id="videoDesc" placeholder="Комментарий или таймкод (необязательно)" maxlength="600"></textarea></div>
       </div>
-
       <div class="preview-box" id="videoPreviewBox">
         <img id="videoPreviewImg" alt="Превью видео" />
-        <div class="preview-caption" id="videoPreviewCaption">Превью подтянуто по ссылке YouTube</div>
+        <div class="preview-caption" id="videoPreviewCaption"></div>
       </div>
-
       <button class="submit-btn" id="videoSubmitBtn" type="submit">Опубликовать видео</button>
       <div class="msg" id="videoMsg"></div>
     </form>
@@ -1941,53 +897,38 @@
         <button type="button" class="close-composer" data-close-composer>Скрыть</button>
       </div>
       <div class="form-grid">
-        <div class="field-wrap">
-          <input type="text" id="postAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" />
-        </div>
-        <div class="field-wrap">
-          <input type="text" id="postTitle" placeholder="Заголовок поста (необязательно)" maxlength="140" />
-          <span class="char-counter" data-counter-for="postTitle" data-max="140">0 / 140</span>
-        </div>
-        <div class="full field-wrap">
-          <textarea id="postText" placeholder="Текст поста * (можно короткий фрагмент кода, без целых HTML/CSS-простыней)" maxlength="1200" required></textarea>
-          <span class="char-counter" data-counter-for="postText" data-max="1200">0 / 1200</span>
-        </div>
+        <div class="field-wrap"><input type="text" id="postAuthor" placeholder="Ваш ник (необязательно)" maxlength="40" /></div>
+        <div class="field-wrap"><input type="text" id="postTitle" placeholder="Заголовок поста (необязательно)" maxlength="140" /></div>
+        <div class="full field-wrap"><textarea id="postText" placeholder="Текст поста * (можно фото и/или видео до 5 минут)" maxlength="1200" required></textarea></div>
+
         <div class="full field-wrap">
           <input type="file" id="postPhotoFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
           <div class="photo-picker-row">
-            <button type="button" class="photo-pick-btn" id="postPhotoPickBtn">🖼️ Выбрать фото с устройства</button>
+            <button type="button" class="photo-pick-btn" id="postPhotoPickBtn">🖼️ Выбрать фото</button>
             <button type="button" class="photo-clear-btn" id="postPhotoClearBtn">Убрать фото</button>
-            <span class="photo-hint" id="postPhotoFileLabel">Автосжатие в браузере (до 800px и ~250 КБ)</span>
+            <span class="photo-hint" id="postPhotoFileLabel">Автосжатие до 800px</span>
           </div>
         </div>
+
         <div class="full field-wrap">
-          <input type="url" id="postPhoto" placeholder="Или прямая ссылка на фото https:// (если не выбран файл)" maxlength="400" />
+          <input type="file" id="postVideoFile" accept="video/mp4,video/webm,video/quicktime" hidden />
+          <div class="photo-picker-row">
+            <button type="button" class="photo-pick-btn" id="postVideoPickBtn">🎥 Выбрать видео (до 5 мин)</button>
+            <button type="button" class="photo-clear-btn" id="postVideoClearBtn">Убрать видео</button>
+            <span class="photo-hint" id="postVideoFileLabel">MP4 / WebM / MOV • до 300 сек (~80 МБ)</span>
+          </div>
         </div>
-        <div class="full field-wrap">
-          <input type="url" id="postLink" placeholder="Безопасная ссылка https:// (необязательно, без сокращателей)" />
-        </div>
+
+        <div class="full field-wrap"><input type="url" id="postPhoto" placeholder="Или прямая ссылка на фото https://" maxlength="400" /></div>
+        <div class="full field-wrap"><input type="url" id="postLink" placeholder="Безопасная ссылка https:// (необязательно)" /></div>
       </div>
 
-      <div class="post-live-preview" id="postLivePreviewBox" aria-live="polite">
-        <div class="live-preview-badge">👁️ Предпросмотр поста в ленте</div>
-        <div class="post-top">
-          <div class="post-body-col">
-            <div class="item-title" id="postLivePreviewTitle" style="display: none;"></div>
-            <div class="item-text" id="postLivePreviewText"></div>
-            <div class="post-photo-wrap" id="postLivePreviewPhotoWrap" style="display: none;">
-              <div class="post-photo-frame">
-                <img class="post-photo-img" id="postLivePreviewImg" alt="Превью фото поста" draggable="false" />
-              </div>
-            </div>
-            <div id="postLivePreviewLinkWrap" style="display: none;">
-              <span class="item-link">🔗 Открыть ссылку</span><br>
-            </div>
-            <div class="item-meta" id="postLivePreviewMeta"></div>
-          </div>
-          <div class="item-actions">
-            <button class="like-btn" type="button" disabled style="opacity: 0.72; cursor: default;">♥ 0</button>
-          </div>
-        </div>
+      <div class="post-live-preview" id="postLivePreviewBox">
+        <div class="live-preview-badge">👁️ Предпросмотр поста</div>
+        <div class="item-title" id="postLivePreviewTitle" style="display: none;"></div>
+        <div class="item-text" id="postLivePreviewText"></div>
+        <div class="post-media-stack" id="postLivePreviewMedia"></div>
+        <div class="item-meta" id="postLivePreviewMeta"></div>
         <div class="live-preview-status" id="postLivePreviewStatus"></div>
       </div>
 
@@ -1997,17 +938,9 @@
 
     <div class="feed-controls" id="feedControls">
       <div class="search-bar">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="Поиск по заголовку, тексту и нику автора..."
-          maxlength="120"
-          autocomplete="off"
-        />
-        <button type="button" class="search-clear-btn" id="searchClearBtn" title="Очистить поиск" aria-label="Очистить поиск">×</button>
+        <input type="search" id="searchInput" class="search-input" placeholder="Поиск..." maxlength="120" />
+        <button type="button" class="search-clear-btn" id="searchClearBtn">×</button>
       </div>
-
       <div class="toolbar">
         <div class="sort-tabs">
           <button class="tab-btn active" id="sortLikesBtn" type="button">🔥 Топ по лайкам</button>
@@ -2038,7 +971,7 @@
     <form class="modal" id="punishForm">
       <h2 id="punishTitle">Выдать наказание</h2>
       <p class="modal-desc" id="punishDesc"></p>
-      <label for="punishDuration">Выберите срок:</label>
+      <label for="punishDuration">Срок:</label>
       <select id="punishDuration"></select>
       <div class="msg" id="punishMsg"></div>
       <div class="modal-actions">
@@ -2051,22 +984,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      doc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      increment,
-      serverTimestamp
+      getFirestore, collection, addDoc, onSnapshot, doc, setDoc, updateDoc, deleteDoc, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -2080,19 +1001,12 @@
     };
 
     const DISCORD_NOTIFY_URL = "https://hub-discord-notify.danilzdanov38.workers.dev/";
-
-    async function sendDiscordNotification(payload) {
-      if (!DISCORD_NOTIFY_URL) return;
-      try {
-        await fetch(DISCORD_NOTIFY_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (err) {
-        console.warn("Discord notification skipped:", err);
-      }
-    }
+    const MAX_VIDEO_SECONDS = 300;
+    const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
+    const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
+    const MAX_POST_CODE_LENGTH = 350;
+    const MAX_COMPRESSED_DATA_URL_LEN = 360000;
+    const MAX_BG_DATA_URL_LEN = 550000;
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -2102,221 +1016,40 @@
     const postsRef = collection(db, "youtube_posts");
     const bansRef = collection(db, "moderation_bans");
     const logsRef = collection(db, "moderation_logs");
-
     const ADMIN_NICKS = new Set(["admin", "админ", "luntickq", "lyntickq", "danilpsa"]);
-
-    const tabVideosBtn = document.getElementById("tabVideosBtn");
-    const tabPostsBtn = document.getElementById("tabPostsBtn");
-    const tabSettingsBtn = document.getElementById("tabSettingsBtn");
-    const openComposerBtn = document.getElementById("openComposerBtn");
-    const settingsPanel = document.getElementById("settingsPanel");
-    const closeSettingsBtn = document.getElementById("closeSettingsBtn");
-    const feedControls = document.getElementById("feedControls");
-
-    const customGlowColor = document.getElementById("customGlowColor");
-    const customBaseColor = document.getElementById("customBaseColor");
-    const bgImageFileInput = document.getElementById("bgImageFile");
-    const bgPickFileBtn = document.getElementById("bgPickFileBtn");
-    const bgClearBtn = document.getElementById("bgClearBtn");
-    const bgFileStatus = document.getElementById("bgFileStatus");
-    const bgImageUrlInput = document.getElementById("bgImageUrl");
-    const bgDimRange = document.getElementById("bgDimRange");
-    const bgDimValue = document.getElementById("bgDimValue");
-    const chatAccentColor = document.getElementById("chatAccentColor");
-    const chatFontRange = document.getElementById("chatFontRange");
-    const chatFontValue = document.getElementById("chatFontValue");
-    const resetSettingsBtn = document.getElementById("resetSettingsBtn");
-    const settingsMsg = document.getElementById("settingsMsg");
-
-    const videoForm = document.getElementById("videoForm");
-    const postForm = document.getElementById("postForm");
-    const videoLinkInput = document.getElementById("videoLink");
-    const videoPreviewBox = document.getElementById("videoPreviewBox");
-    const videoPreviewImg = document.getElementById("videoPreviewImg");
-    const videoPreviewCaption = document.getElementById("videoPreviewCaption");
-
-    const postAuthorInput = document.getElementById("postAuthor");
-    const postTitleInput = document.getElementById("postTitle");
-    const postTextInput = document.getElementById("postText");
-    const postLinkInput = document.getElementById("postLink");
-    const postPhotoFileInput = document.getElementById("postPhotoFile");
-    const postPhotoPickBtn = document.getElementById("postPhotoPickBtn");
-    const postPhotoClearBtn = document.getElementById("postPhotoClearBtn");
-    const postPhotoFileLabel = document.getElementById("postPhotoFileLabel");
-    const postPhotoInput = document.getElementById("postPhoto");
-
-    const postLivePreviewBox = document.getElementById("postLivePreviewBox");
-    const postLivePreviewTitle = document.getElementById("postLivePreviewTitle");
-    const postLivePreviewText = document.getElementById("postLivePreviewText");
-    const postLivePreviewPhotoWrap = document.getElementById("postLivePreviewPhotoWrap");
-    const postLivePreviewImg = document.getElementById("postLivePreviewImg");
-    const postLivePreviewLinkWrap = document.getElementById("postLivePreviewLinkWrap");
-    const postLivePreviewMeta = document.getElementById("postLivePreviewMeta");
-    const postLivePreviewStatus = document.getElementById("postLivePreviewStatus");
-
-    const searchInput = document.getElementById("searchInput");
-    const searchClearBtn = document.getElementById("searchClearBtn");
-
-    const punishListEl = document.getElementById("punishList");
-    const modPanelCountEl = document.getElementById("modPanelCount");
-    const postMonitorListEl = document.getElementById("postMonitorList");
-    const postMonitorCountEl = document.getElementById("postMonitorCount");
-    const auditListEl = document.getElementById("auditList");
-    const auditCountEl = document.getElementById("auditCount");
-
-    const feedEl = document.getElementById("feed");
-    const countLabel = document.getElementById("countLabel");
-    const sortLikesBtn = document.getElementById("sortLikesBtn");
-    const sortNewBtn = document.getElementById("sortNewBtn");
-    const filterUnwatchedBtn = document.getElementById("filterUnwatchedBtn");
-    const adminToggleBtn = document.getElementById("adminToggleBtn");
-
-    const authModal = document.getElementById("authModal");
-    const authForm = document.getElementById("authForm");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const authMsg = document.getElementById("authMsg");
-
-    const punishModal = document.getElementById("punishModal");
-    const punishForm = document.getElementById("punishForm");
-    const punishTitle = document.getElementById("punishTitle");
-    const punishDesc = document.getElementById("punishDesc");
-    const punishDurationSelect = document.getElementById("punishDuration");
-    const punishMsg = document.getElementById("punishMsg");
-    const closePunishBtn = document.getElementById("closePunishBtn");
-    const confirmPunishBtn = document.getElementById("confirmPunishBtn");
 
     const CLIENT_ID_KEY = "yt_hub_client_id_v1";
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
     const LIKED_POSTS_KEY = "yt_hub_liked_posts_v1";
-    const VIEW_STATE_KEY = "yt_hub_view_state_v1";
     const CUSTOM_PREFS_KEY = "yt_hub_custom_prefs_v1";
     const RULES_COLLAPSED_KEY = "yt_hub_rules_collapsed_v1";
 
-    const COLLAPSE_POST_CHAR_LIMIT = 320;
-    const COLLAPSE_POST_LINE_LIMIT = 5;
-
-    const rulesBox = document.getElementById("rulesBox");
-    const rulesHeader = document.getElementById("rulesHeader");
-    const rulesToggleLabel = document.getElementById("rulesToggleLabel");
-
-    function applyRulesCollapsedState(collapsed) {
-      rulesBox.classList.toggle("collapsed", collapsed);
-      rulesHeader.setAttribute("aria-expanded", String(!collapsed));
-      rulesToggleLabel.textContent = collapsed ? "Развернуть" : "Свернуть";
-    }
-
-    let isRulesCollapsed = localStorage.getItem(RULES_COLLAPSED_KEY) === "1";
-    applyRulesCollapsedState(isRulesCollapsed);
-
-    function toggleRulesBox() {
-      isRulesCollapsed = !isRulesCollapsed;
-      try {
-        localStorage.setItem(RULES_COLLAPSED_KEY, isRulesCollapsed ? "1" : "0");
-      } catch {}
-      applyRulesCollapsedState(isRulesCollapsed);
-    }
-
-    rulesHeader.addEventListener("click", toggleRulesBox);
-    rulesHeader.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleRulesBox();
-      }
-    });
-
+    const DEFAULT_PREFS = {
+      palette: "purple", glowColor: "#211440", baseColor: "#0b0813",
+      bgImageSrc: "", bgImageSourceType: "none", bgDimPercent: 58,
+      chatAccent: "#a855f7", chatDensity: "normal", chatFontPx: 15
+    };
     const PALETTES = {
       purple: { glow: "#211440", base: "#0b0813" },
       cosmos: { glow: "#0f294a", base: "#060a14" },
       sunset: { glow: "#421433", base: "#120710" },
       emerald: { glow: "#0d332a", base: "#06120f" }
     };
-
     const CHAT_DENSITIES = {
       compact: { gap: "5px", padding: "6px 10px" },
       normal: { gap: "8px", padding: "9px 12px" },
       spacious: { gap: "12px", padding: "12px 15px" }
     };
 
-    const DEFAULT_PREFS = {
-      palette: "purple",
-      glowColor: "#211440",
-      baseColor: "#0b0813",
-      bgImageSrc: "",
-      bgImageSourceType: "none",
-      bgDimPercent: 58,
-      chatAccent: "#a855f7",
-      chatDensity: "normal",
-      chatFontPx: 15
-    };
+    const clientId = (() => {
+      let id = localStorage.getItem(CLIENT_ID_KEY);
+      if (!id) { id = "u_" + Math.random().toString(36).slice(2, 12); localStorage.setItem(CLIENT_ID_KEY, id); }
+      return id;
+    })();
 
-    function loadCustomPrefs() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(CUSTOM_PREFS_KEY) || "{}");
-        return { ...DEFAULT_PREFS, ...(parsed || {}) };
-      } catch {
-        return { ...DEFAULT_PREFS };
-      }
-    }
-
-    function saveCustomPrefs(prefs) {
-      try {
-        localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(prefs));
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    let customPrefs = loadCustomPrefs();
-
-    const VALID_SECTIONS = new Set(["videos", "posts", "settings"]);
-    const VALID_SORTS = new Set(["likes", "new"]);
-
-    function loadInitialViewState() {
-      let saved = {};
-      try {
-        saved = JSON.parse(localStorage.getItem(VIEW_STATE_KEY) || "{}") || {};
-      } catch {
-        saved = {};
-      }
-
-      const params = new URLSearchParams(window.location.search);
-      const urlTab = params.get("tab");
-      const urlSort = params.get("sort");
-
-      const section = VALID_SECTIONS.has(urlTab)
-        ? urlTab
-        : VALID_SECTIONS.has(saved.tab)
-          ? saved.tab
-          : "videos";
-
-      const sort = VALID_SORTS.has(urlSort)
-        ? urlSort
-        : VALID_SORTS.has(saved.sort)
-          ? saved.sort
-          : "likes";
-
-      return { section, sort };
-    }
-
-    function saveViewState(nextSection, nextSort) {
-      try {
-        localStorage.setItem(VIEW_STATE_KEY, JSON.stringify({ tab: nextSection, sort: nextSort }));
-      } catch {}
-
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("tab", nextSection);
-        url.searchParams.set("sort", nextSort);
-        window.history.replaceState({}, "", url.toString());
-      } catch {}
-    }
-
-    const initialView = loadInitialViewState();
-    let activeSection = initialView.section;
-    let sortMode = initialView.sort;
-    saveViewState(activeSection, sortMode);
-
+    let customPrefs = { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem(CUSTOM_PREFS_KEY) || "{}") };
+    let activeSection = "videos";
+    let sortMode = "likes";
     let searchQuery = "";
     let onlyUnwatched = false;
     let allVideos = [];
@@ -2327,417 +1060,110 @@
     let isLoggedIn = false;
     let currentAdminEmail = "";
     let pendingPunish = null;
+
     let uploadedPhotoDataUrl = "";
-    let uploadedPhotoSizeKb = 0;
+    let uploadedVideoFile = null;
+    let uploadedVideoObjectUrl = "";
+    let uploadedVideoDurationSec = 0;
+    const sessionPostVideos = new Map();
 
     const openComments = new Set();
     const expandedPosts = new Set();
     const commentsCache = new Map();
     const commentListeners = new Map();
 
-    const ENTRY_COOLDOWN_SEC = 20;
-    const COMMENT_COOLDOWN_SEC = 10;
-    const LIKE_COOLDOWN_MS = 350;
-    const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
-    const MAX_POST_CODE_LENGTH = 350;
-    const MAX_RAW_FILE_BYTES = 10 * 1024 * 1024;
-    const MAX_COMPRESSED_DATA_URL_LEN = 360000;
-    const MAX_BG_DATA_URL_LEN = 550000;
+    const feedEl = document.getElementById("feed");
+    const postForm = document.getElementById("postForm");
+    const videoForm = document.getElementById("videoForm");
+    const postPhotoFileInput = document.getElementById("postPhotoFile");
+    const postVideoFileInput = document.getElementById("postVideoFile");
+    const postPhotoClearBtn = document.getElementById("postPhotoClearBtn");
+    const postVideoClearBtn = document.getElementById("postVideoClearBtn");
+    const postLivePreviewBox = document.getElementById("postLivePreviewBox");
+    const postLivePreviewMedia = document.getElementById("postLivePreviewMedia");
 
-    let lastEntryAt = 0;
-    let lastCommentAt = 0;
-    let lastLikeAt = 0;
-    let lastEntryFingerprint = "";
-    let lastCommentFingerprint = "";
-
-    const BAN_OPTIONS = [
-      { value: "1d", label: "На 1 день", ms: 24 * 60 * 60 * 1000 },
-      { value: "7d", label: "На 1 неделю", ms: 7 * 24 * 60 * 60 * 1000 },
-      { value: "30d", label: "На 1 месяц", ms: 30 * 24 * 60 * 60 * 1000 },
-      { value: "perm", label: "Навсегда", ms: 100 * 365 * 24 * 60 * 60 * 1000 }
-    ];
-
-    const MUTE_OPTIONS = [
-      { value: "1h", label: "На 1 час", ms: 60 * 60 * 1000 },
-      { value: "1d", label: "На 1 день", ms: 24 * 60 * 60 * 1000 },
-      { value: "7d", label: "На 1 неделю", ms: 7 * 24 * 60 * 60 * 1000 }
-    ];
-
-    const BLOCKED_SHORTENERS = new Set([
-      "bit.ly", "www.bit.ly",
-      "tinyurl.com", "www.tinyurl.com",
-      "t.co", "www.t.co",
-      "clck.ru", "www.clck.ru",
-      "cutt.ly", "www.cutt.ly",
-      "rb.gy", "www.rb.gy",
-      "is.gd", "www.is.gd"
-    ]);
-
-    const CYRILLIC_TO_LATIN = {
-      а: "a", в: "b", с: "c", е: "e", ё: "e", н: "h", і: "i", ї: "i",
-      к: "k", м: "m", о: "o", р: "p", т: "t", х: "x", у: "y", з: "3"
-    };
-
-    const LEET_TO_CHAR = {
-      "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"
-    };
-
-    function getNextWatchedNumber(excludeId = "") {
-      let maxOrder = 0;
-      let watchedCount = 0;
-      for (const v of allVideos) {
-        if (v.id === excludeId) continue;
-        if (v.watched) watchedCount += 1;
-        const n = Number(v.watchedOrder);
-        if (Number.isInteger(n) && n > maxOrder) {
-          maxOrder = n;
-        }
-      }
-      return Math.max(maxOrder, watchedCount) + 1;
+    function escapeHtml(str = "") {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function formatWatchedLabel(item) {
-      if (!item?.watched) return "Просмотрено";
-      const orderNum = Number(item.watchedOrder);
-      return Number.isInteger(orderNum) && orderNum > 0
-        ? `✓ Просмотрено #${orderNum}`
-        : "✓ Просмотрено";
-    }
-
-    function isCollapsiblePost(text = "", hasPhoto = false) {
-      if (hasPhoto) return true;
-      const clean = String(text || "");
-      if (clean.length > COLLAPSE_POST_CHAR_LIMIT) return true;
-      const linesCount = clean.split(/\r?\n/).length;
-      return linesCount > COLLAPSE_POST_LINE_LIMIT;
-    }
-
-    function validateSafeHttpsUrl(url = "", label = "Ссылка") {
-      if (!url) return { ok: true, cleanUrl: "" };
-      if (/[@\\\s<>"]/.test(url)) {
-        return { ok: false, reason: `${label} содержит недопустимые символы.` };
-      }
-      let parsed;
-      try {
-        parsed = new URL(url.trim());
-      } catch {
-        return { ok: false, reason: `Некорректный формат ссылки для поля «${label}».` };
-      }
-      if (parsed.protocol !== "https:") {
-        return { ok: false, reason: `Разрешены только ссылки https:// (${label}).` };
-      }
-      if (parsed.username || parsed.password) {
-        return { ok: false, reason: "Ссылки с логином или паролем запрещены." };
-      }
-      const host = parsed.hostname.toLowerCase();
-      if (!host.includes(".") || /^\d+\.\d+\.\d+\.\d+$/.test(host)) {
-        return { ok: false, reason: "Укажите нормальный домен сайта." };
-      }
-      if (BLOCKED_SHORTENERS.has(host)) {
-        return { ok: false, reason: "Сокращённые ссылки запрещены ради безопасности." };
-      }
-      return { ok: true, cleanUrl: parsed.toString() };
-    }
-
-    function applyCustomPrefsToDOM() {
+    function applyCustomPrefs() {
       const root = document.documentElement;
-      root.style.setProperty("--bg-glow", customPrefs.glowColor || "#211440");
-      root.style.setProperty("--bg-base", customPrefs.baseColor || "#0b0813");
-
-      const dimVal = Math.min(85, Math.max(20, Number(customPrefs.bgDimPercent) || 58));
-      root.style.setProperty("--bg-overlay-alpha", String(dimVal / 100));
-
-      const hasBgImg = Boolean(customPrefs.bgImageSrc);
-      if (hasBgImg) {
-        const safeCssUrl = customPrefs.bgImageSrc.replace(/'/g, "%27");
-        root.style.setProperty("--bg-image", `url('${safeCssUrl}')`);
+      root.style.setProperty("--bg-glow", customPrefs.glowColor);
+      root.style.setProperty("--bg-base", customPrefs.baseColor);
+      root.style.setProperty("--bg-overlay-alpha", String((customPrefs.bgDimPercent || 58) / 100));
+      root.style.setProperty("--chat-accent", customPrefs.chatAccent);
+      root.style.setProperty("--chat-font-size", `${customPrefs.chatFontPx || 15}px`);
+      const d = CHAT_DENSITIES[customPrefs.chatDensity] || CHAT_DENSITIES.normal;
+      root.style.setProperty("--chat-gap", d.gap);
+      root.style.setProperty("--chat-padding", d.padding);
+      if (customPrefs.bgImageSrc) {
+        root.style.setProperty("--bg-image", `url('${customPrefs.bgImageSrc.replace(/'/g, "%27")}')`);
         document.body.classList.add("has-custom-bg");
-        bgClearBtn.classList.add("visible");
-        bgFileStatus.textContent = customPrefs.bgImageSourceType === "file"
-          ? "Выбрано фото с устройства"
-          : "Установлена ссылка на фон";
+        document.getElementById("bgClearBtn").classList.add("visible");
       } else {
         root.style.setProperty("--bg-image", "none");
         document.body.classList.remove("has-custom-bg");
-        bgClearBtn.classList.remove("visible");
-        bgFileStatus.textContent = "Фон по умолчанию (без картинки)";
+        document.getElementById("bgClearBtn").classList.remove("visible");
       }
-
-      const accent = /^#[0-9a-fA-F]{6}$/.test(customPrefs.chatAccent || "")
-        ? customPrefs.chatAccent
-        : "#a855f7";
-      root.style.setProperty("--chat-accent", accent);
-
-      const density = CHAT_DENSITIES[customPrefs.chatDensity] || CHAT_DENSITIES.normal;
-      root.style.setProperty("--chat-gap", density.gap);
-      root.style.setProperty("--chat-padding", density.padding);
-
-      const fontPx = Math.min(18, Math.max(13, Number(customPrefs.chatFontPx) || 15));
-      root.style.setProperty("--chat-font-size", `${fontPx}px`);
-
-      customGlowColor.value = customPrefs.glowColor || "#211440";
-      customBaseColor.value = customPrefs.baseColor || "#0b0813";
-      bgImageUrlInput.value = customPrefs.bgImageSourceType === "url" ? customPrefs.bgImageSrc : "";
-      bgDimRange.value = String(dimVal);
-      bgDimValue.textContent = `${dimVal}%`;
-      chatAccentColor.value = accent;
-      chatFontRange.value = String(fontPx);
-      chatFontValue.textContent = `${fontPx}px`;
-
-      document.querySelectorAll("[data-palette]").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-palette") === customPrefs.palette);
-      });
-
-      document.querySelectorAll("[data-chat-density]").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-chat-density") === customPrefs.chatDensity);
-      });
+      document.getElementById("bgDimValue").textContent = `${customPrefs.bgDimPercent}%`;
+      document.getElementById("chatFontValue").textContent = `${customPrefs.chatFontPx}px`;
     }
+    applyCustomPrefs();
 
-    function setSettingsMessage(text, isError = false) {
-      settingsMsg.textContent = text;
-      settingsMsg.className = isError ? "msg error" : "msg ok";
-    }
-
-    applyCustomPrefsToDOM();
-
-    document.querySelectorAll("[data-palette]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-palette");
-        const pal = PALETTES[key];
-        if (!pal) return;
-        customPrefs = {
-          ...customPrefs,
-          palette: key,
-          glowColor: pal.glow,
-          baseColor: pal.base
-        };
-        saveCustomPrefs(customPrefs);
-        applyCustomPrefsToDOM();
-        setSettingsMessage("Палитра применена.");
-      });
+    const rulesBox = document.getElementById("rulesBox");
+    let rulesCollapsed = localStorage.getItem(RULES_COLLAPSED_KEY) === "1";
+    const syncRules = () => {
+      rulesBox.classList.toggle("collapsed", rulesCollapsed);
+      document.getElementById("rulesToggleLabel").textContent = rulesCollapsed ? "Развернуть" : "Свернуть";
+    };
+    syncRules();
+    document.getElementById("rulesHeader").addEventListener("click", () => {
+      rulesCollapsed = !rulesCollapsed;
+      localStorage.setItem(RULES_COLLAPSED_KEY, rulesCollapsed ? "1" : "0");
+      syncRules();
     });
 
-    customGlowColor.addEventListener("input", () => {
-      customPrefs = { ...customPrefs, palette: "custom", glowColor: customGlowColor.value };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-    });
-
-    customBaseColor.addEventListener("input", () => {
-      customPrefs = { ...customPrefs, palette: "custom", baseColor: customBaseColor.value };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-    });
-
-    bgPickFileBtn.addEventListener("click", () => bgImageFileInput.click());
-
-    bgImageFileInput.addEventListener("change", async () => {
-      const file = bgImageFileInput.files?.[0];
-      if (!file) return;
-      bgPickFileBtn.disabled = true;
-      bgFileStatus.textContent = "Сжимаем фон...";
+    function parseYouTubeUrl(url = "") {
+      if (!url || /[@\\\s<>"]/.test(url)) return null;
       try {
-        const res = await compressImageFile(file, 1280, MAX_BG_DATA_URL_LEN);
-        customPrefs = {
-          ...customPrefs,
-          bgImageSrc: res.dataUrl,
-          bgImageSourceType: "file"
-        };
-        if (!saveCustomPrefs(customPrefs)) {
-          setSettingsMessage("Браузер не сохранил такой большой фон в localStorage, попробуйте поменьше.", true);
-        } else {
-          setSettingsMessage(`Фон установлен (~${res.sizeKb} КБ).`);
+        const u = new URL(url.trim());
+        if (u.protocol !== "https:") return null;
+        let id = "";
+        if (u.hostname === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] || "";
+        else if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(u.hostname)) {
+          if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+          else id = (u.pathname.match(/^\/(shorts|embed|live)\/([A-Za-z0-9_-]{11})$/) || [])[2] || "";
         }
-        applyCustomPrefsToDOM();
-      } catch (err) {
-        setSettingsMessage(err.message, true);
-        applyCustomPrefsToDOM();
-      } finally {
-        bgPickFileBtn.disabled = false;
-        bgImageFileInput.value = "";
-      }
-    });
-
-    bgImageUrlInput.addEventListener("change", () => {
-      const raw = bgImageUrlInput.value.trim();
-      if (!raw) {
-        customPrefs = { ...customPrefs, bgImageSrc: "", bgImageSourceType: "none" };
-        saveCustomPrefs(customPrefs);
-        applyCustomPrefsToDOM();
-        setSettingsMessage("Фон по ссылке убран.");
-        return;
-      }
-      const check = validateSafeHttpsUrl(raw, "Ссылка на фон");
-      if (!check.ok) {
-        setSettingsMessage(check.reason, true);
-        return;
-      }
-      customPrefs = {
-        ...customPrefs,
-        bgImageSrc: check.cleanUrl,
-        bgImageSourceType: "url"
-      };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-      setSettingsMessage("Ссылка на фон сохранена.");
-    });
-
-    bgClearBtn.addEventListener("click", () => {
-      customPrefs = { ...customPrefs, bgImageSrc: "", bgImageSourceType: "none" };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-      setSettingsMessage("Фон-картинка удалена.");
-    });
-
-    bgDimRange.addEventListener("input", () => {
-      customPrefs = { ...customPrefs, bgDimPercent: Number(bgDimRange.value) };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-    });
-
-    chatAccentColor.addEventListener("input", () => {
-      customPrefs = { ...customPrefs, chatAccent: chatAccentColor.value };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-    });
-
-    document.querySelectorAll("[data-chat-density]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const density = btn.getAttribute("data-chat-density");
-        if (!CHAT_DENSITIES[density]) return;
-        customPrefs = { ...customPrefs, chatDensity: density };
-        saveCustomPrefs(customPrefs);
-        applyCustomPrefsToDOM();
-        setSettingsMessage("Плотность чата обновлена.");
-      });
-    });
-
-    chatFontRange.addEventListener("input", () => {
-      customPrefs = { ...customPrefs, chatFontPx: Number(chatFontRange.value) };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-    });
-
-    resetSettingsBtn.addEventListener("click", () => {
-      customPrefs = { ...DEFAULT_PREFS };
-      saveCustomPrefs(customPrefs);
-      applyCustomPrefsToDOM();
-      setSettingsMessage("Настройки сброшены к стандартным.");
-    });
-
-    closeSettingsBtn.addEventListener("click", () => {
-      activeSection = "videos";
-      saveViewState(activeSection, sortMode);
-      syncSectionUI();
-    });
-
-    function updateCounterElement(counterEl, currentLen, maxLen) {
-      if (!counterEl) return;
-      counterEl.textContent = `${currentLen} / ${maxLen}`;
-      counterEl.classList.remove("near", "limit");
-      if (currentLen >= maxLen) {
-        counterEl.classList.add("limit");
-      } else if (currentLen >= Math.floor(maxLen * 0.85)) {
-        counterEl.classList.add("near");
-      }
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? { videoId: id, cleanUrl: u.toString() } : null;
+      } catch { return null; }
     }
 
-    function syncStaticCounters() {
-      document.querySelectorAll("[data-counter-for]").forEach((counterEl) => {
-        const inputId = counterEl.getAttribute("data-counter-for");
-        const maxLen = Number(counterEl.getAttribute("data-max")) || 0;
-        const field = document.getElementById(inputId);
-        if (field && maxLen > 0) {
-          updateCounterElement(counterEl, field.value.length, maxLen);
-        }
-      });
+    function validateSafeHttpsUrl(url = "") {
+      if (!url) return { ok: true, cleanUrl: "" };
+      try {
+        const u = new URL(url.trim());
+        if (u.protocol !== "https:" || !u.hostname.includes(".")) return { ok: false };
+        return { ok: true, cleanUrl: u.toString() };
+      } catch { return { ok: false }; }
     }
 
-    document.querySelectorAll("[data-counter-for]").forEach((counterEl) => {
-      const inputId = counterEl.getAttribute("data-counter-for");
-      const maxLen = Number(counterEl.getAttribute("data-max")) || 0;
-      const field = document.getElementById(inputId);
-      if (field && maxLen > 0) {
-        field.addEventListener("input", () => {
-          updateCounterElement(counterEl, field.value.length, maxLen);
-        });
-      }
-    });
-
-    feedEl.addEventListener("input", (e) => {
-      const commentInput = e.target.closest('input[name="text"]');
-      if (!commentInput) return;
-      const form = commentInput.closest("[data-comment-form]");
-      const key = form?.getAttribute("data-comment-form");
-      if (!key) return;
-      const counterEl = document.querySelector(`[data-comment-counter="${key}"]`);
-      const maxLen = Number(commentInput.getAttribute("maxlength")) || 500;
-      updateCounterElement(counterEl, commentInput.value.length, maxLen);
-    });
-
-    function compressImageFile(file, maxSide = 800, maxDataUrlLen = MAX_COMPRESSED_DATA_URL_LEN) {
+    function compressImageFile(file, maxSide = 800, maxLen = MAX_COMPRESSED_DATA_URL_LEN) {
       return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith("image/")) {
-          reject(new Error("Выберите файл изображения (PNG, JPG, WebP или GIF)."));
-          return;
-        }
-        if (file.size > MAX_RAW_FILE_BYTES) {
-          reject(new Error("Исходный файл слишком большой (максимум 10 МБ)."));
-          return;
-        }
-
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Не удалось прочитать файл."));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error("Файл повреждён или не является изображением."));
           img.onload = () => {
-            let width = img.width || maxSide;
-            let height = img.height || maxSide;
-
-            if (width > maxSide || height > maxSide) {
-              if (width >= height) {
-                height = Math.max(1, Math.round((height * maxSide) / width));
-                width = maxSide;
-              } else {
-                width = Math.max(1, Math.round((width * maxSide) / height));
-                height = maxSide;
-              }
+            let w = img.width, h = img.height;
+            if (w > maxSide || h > maxSide) {
+              if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+              else { w = Math.round((w * maxSide) / h); h = maxSide; }
             }
-
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) {
-              reject(new Error("Браузер не поддерживает сжатие изображений."));
-              return;
-            }
-
-            ctx.fillStyle = "#120d21";
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(img, 0, 0, width, height);
-
-            const qualities = [0.78, 0.65, 0.52, 0.4];
-            let bestDataUrl = "";
-            for (const q of qualities) {
-              const candidate = canvas.toDataURL("image/jpeg", q);
-              bestDataUrl = candidate;
-              if (candidate.length <= maxDataUrlLen) {
-                break;
-              }
-            }
-
-            if (bestDataUrl.length > maxDataUrlLen) {
-              reject(new Error("Даже после сжатия картинка слишком тяжёлая. Попробуйте другое фото."));
-              return;
-            }
-
-            const approxBytes = Math.round((bestDataUrl.length * 3) / 4);
-            resolve({
-              dataUrl: bestDataUrl,
-              sizeKb: Math.max(1, Math.round(approxBytes / 1024))
-            });
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            const dataUrl = c.toDataURL("image/jpeg", 0.72);
+            if (dataUrl.length > maxLen) return reject(new Error("Слишком тяжёлое фото."));
+            resolve(dataUrl);
           };
           img.src = String(reader.result || "");
         };
@@ -2745,1620 +1171,364 @@
       });
     }
 
-    function clearUploadedPhoto() {
-      uploadedPhotoDataUrl = "";
-      uploadedPhotoSizeKb = 0;
-      postPhotoFileInput.value = "";
-      postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
-      postPhotoClearBtn.classList.remove("visible");
-      updatePostLivePreview();
+    function getVideoDuration(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const v = document.createElement("video");
+        v.preload = "metadata";
+        v.onloadedmetadata = () => { const d = Number(v.duration || 0); URL.revokeObjectURL(url); resolve(d); };
+        v.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Не удалось прочитать видео.")); };
+        v.src = url;
+      });
     }
 
-    postPhotoPickBtn.addEventListener("click", () => {
-      postPhotoFileInput.click();
+    function updatePostPreview() {
+      const title = document.getElementById("postTitle").value.trim();
+      const text = document.getElementById("postText").value.trim();
+      const author = document.getElementById("postAuthor").value.trim() || "Аноним";
+      const photoUrl = document.getElementById("postPhoto").value.trim();
+      const imgSrc = uploadedPhotoDataUrl || (validateSafeHttpsUrl(photoUrl).ok ? validateSafeHttpsUrl(photoUrl).cleanUrl : "");
+
+      if (!title && !text && !imgSrc && !uploadedVideoObjectUrl) {
+        postLivePreviewBox.classList.remove("visible");
+        return;
+      }
+      postLivePreviewBox.classList.add("visible");
+      const titleEl = document.getElementById("postLivePreviewTitle");
+      titleEl.style.display = title ? "block" : "none";
+      titleEl.textContent = title;
+      document.getElementById("postLivePreviewText").textContent = text;
+      postLivePreviewMedia.innerHTML = "";
+      if (imgSrc) postLivePreviewMedia.innerHTML += `<div class="post-photo-frame"><img class="post-photo-img" src="${escapeHtml(imgSrc)}" alt="Превью фото" /></div>`;
+      if (uploadedVideoObjectUrl) postLivePreviewMedia.innerHTML += `<video class="post-video-player" src="${uploadedVideoObjectUrl}" controls preload="metadata"></video>`;
+      document.getElementById("postLivePreviewMeta").textContent = `Автор: ${author}${uploadedVideoObjectUrl ? ` • Видео: ${Math.round(uploadedVideoDurationSec)} сек` : ""}`;
+    }
+
+    ["postAuthor", "postTitle", "postText", "postPhoto"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updatePostPreview);
     });
 
-    postPhotoClearBtn.addEventListener("click", () => {
-      clearUploadedPhoto();
-    });
-
+    document.getElementById("postPhotoPickBtn").addEventListener("click", () => postPhotoFileInput.click());
     postPhotoFileInput.addEventListener("change", async () => {
-      const file = postPhotoFileInput.files?.[0];
-      if (!file) return;
+      const f = postPhotoFileInput.files?.[0];
+      if (!f) return;
+      uploadedPhotoDataUrl = await compressImageFile(f);
+      document.getElementById("postPhoto").value = "";
+      document.getElementById("postPhotoFileLabel").textContent = `Фото: ${f.name}`;
+      postPhotoClearBtn.classList.add("visible");
+      updatePostPreview();
+    });
+    postPhotoClearBtn.addEventListener("click", () => {
+      uploadedPhotoDataUrl = "";
+      postPhotoFileInput.value = "";
+      document.getElementById("postPhotoFileLabel").textContent = "Автосжатие до 800px";
+      postPhotoClearBtn.classList.remove("visible");
+      updatePostPreview();
+    });
+
+    document.getElementById("postVideoPickBtn").addEventListener("click", () => postVideoFileInput.click());
+    postVideoFileInput.addEventListener("change", async () => {
+      const f = postVideoFileInput.files?.[0];
       const msgEl = document.getElementById("postMsg");
       msgEl.textContent = "";
-      msgEl.className = "msg";
-
-      postPhotoPickBtn.disabled = true;
-      postPhotoFileLabel.textContent = "Сжимаем фото...";
-
+      if (!f) return;
+      if (f.size > MAX_VIDEO_BYTES) {
+        msgEl.textContent = "Видео слишком большое (лимит 80 МБ).";
+        msgEl.className = "msg error";
+        return;
+      }
       try {
-        const result = await compressImageFile(file);
-        uploadedPhotoDataUrl = result.dataUrl;
-        uploadedPhotoSizeKb = result.sizeKb;
-        postPhotoInput.value = "";
-        postPhotoFileLabel.textContent = `Файл: ${file.name} (~${result.sizeKb} КБ)`;
-        postPhotoClearBtn.classList.add("visible");
-        updatePostLivePreview();
+        const dur = await getVideoDuration(f);
+        if (!dur || dur > MAX_VIDEO_SECONDS) {
+          msgEl.textContent = "Максимальная длительность видео на пост — 5 минут (300 сек).";
+          msgEl.className = "msg error";
+          return;
+        }
+        if (uploadedVideoObjectUrl) URL.revokeObjectURL(uploadedVideoObjectUrl);
+        uploadedVideoFile = f;
+        uploadedVideoDurationSec = dur;
+        uploadedVideoObjectUrl = URL.createObjectURL(f);
+        document.getElementById("postVideoFileLabel").textContent = `Видео: ${f.name} (${Math.round(dur)} сек)`;
+        postVideoClearBtn.classList.add("visible");
+        updatePostPreview();
       } catch (err) {
-        clearUploadedPhoto();
         msgEl.textContent = err.message;
         msgEl.className = "msg error";
-      } finally {
-        postPhotoPickBtn.disabled = false;
       }
     });
-
-    function validateStoredPhotoValue(photoValue = "") {
-      const raw = String(photoValue || "").trim();
-      if (!raw) return { ok: true, src: "" };
-      if (raw.startsWith("data:image/jpeg;base64,") || raw.startsWith("data:image/webp;base64,") || raw.startsWith("data:image/png;base64,")) {
-        if (raw.length > MAX_COMPRESSED_DATA_URL_LEN) {
-          return { ok: false, reason: "Слишком большой размер встроенного изображения." };
-        }
-        return { ok: true, src: raw };
-      }
-      const urlCheck = validateSafeHttpsUrl(raw, "Фото");
-      if (!urlCheck.ok) return urlCheck;
-      return { ok: true, src: urlCheck.cleanUrl };
-    }
-
-    let photoPreviewTimer = null;
-    function updatePostLivePreview() {
-      clearTimeout(photoPreviewTimer);
-
-      const author = postAuthorInput.value.trim().slice(0, 40) || "Аноним";
-      const title = postTitleInput.value.trim().slice(0, 140);
-      const text = postTextInput.value.trim().slice(0, 1200);
-      const rawPhotoUrl = postPhotoInput.value.trim();
-      const rawLink = postLinkInput.value.trim();
-
-      const hasAnyContent = Boolean(
-        title || text || uploadedPhotoDataUrl || rawPhotoUrl || rawLink || postAuthorInput.value.trim()
-      );
-
-      if (!hasAnyContent) {
-        postLivePreviewBox.classList.remove("visible");
-        postLivePreviewPhotoWrap.style.display = "none";
-        postLivePreviewImg.removeAttribute("src");
-        postLivePreviewStatus.textContent = "";
-        postLivePreviewStatus.classList.remove("dup-warn");
-        return;
-      }
-
-      postLivePreviewBox.classList.add("visible");
-
-      if (title) {
-        postLivePreviewTitle.textContent = title;
-        postLivePreviewTitle.style.display = "block";
-      } else {
-        postLivePreviewTitle.textContent = "";
-        postLivePreviewTitle.style.display = "none";
-      }
-
-      if (text) {
-        postLivePreviewText.textContent = text;
-        postLivePreviewText.style.opacity = "1";
-      } else {
-        postLivePreviewText.textContent = "Текст вашего поста появится здесь...";
-        postLivePreviewText.style.opacity = "0.52";
-      }
-
-      const showAdminBadge = isLoggedIn || ADMIN_NICKS.has(author.toLowerCase());
-      postLivePreviewMeta.innerHTML = `Автор: ${renderAuthorWithAdminBadge(author, showAdminBadge)} • Предпросмотр`;
-
-      const statusWarnings = [];
-      const textCheck = text ? validatePostText(text) : { ok: true };
-      if (!textCheck.ok) {
-        statusWarnings.push(textCheck.reason);
-      }
-
-      const linkCheck = validatePostLink(rawLink);
-      if (rawLink) {
-        if (linkCheck.ok) {
-          postLivePreviewLinkWrap.style.display = "block";
-        } else {
-          postLivePreviewLinkWrap.style.display = "none";
-          statusWarnings.push(linkCheck.reason);
-        }
-      } else {
-        postLivePreviewLinkWrap.style.display = "none";
-      }
-
-      if (uploadedPhotoDataUrl) {
-        postLivePreviewPhotoWrap.style.display = "block";
-        postLivePreviewImg.onload = null;
-        postLivePreviewImg.onerror = null;
-        postLivePreviewImg.src = uploadedPhotoDataUrl;
-        postLivePreviewStatus.textContent = statusWarnings.join(" • ") || `Фото с устройства готово (~${uploadedPhotoSizeKb} КБ)`;
-        postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
-        return;
-      }
-
-      if (!rawPhotoUrl) {
-        postLivePreviewPhotoWrap.style.display = "none";
-        postLivePreviewImg.removeAttribute("src");
-        postLivePreviewStatus.textContent = statusWarnings.join(" • ");
-        postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
-        return;
-      }
-
-      const photoCheck = validateSafeHttpsUrl(rawPhotoUrl, "Фото");
-      if (!photoCheck.ok) {
-        postLivePreviewPhotoWrap.style.display = "none";
-        postLivePreviewImg.removeAttribute("src");
-        statusWarnings.push(photoCheck.reason);
-        postLivePreviewStatus.textContent = statusWarnings.join(" • ");
-        postLivePreviewStatus.classList.add("dup-warn");
-        return;
-      }
-
-      postLivePreviewStatus.textContent = "Проверяем изображение...";
-      postLivePreviewStatus.classList.remove("dup-warn");
-
-      photoPreviewTimer = setTimeout(() => {
-        postLivePreviewImg.onload = () => {
-          postLivePreviewPhotoWrap.style.display = "block";
-          postLivePreviewStatus.textContent = statusWarnings.join(" • ") || "Фото по ссылке готово к публикации";
-          postLivePreviewStatus.classList.toggle("dup-warn", statusWarnings.length > 0);
-        };
-        postLivePreviewImg.onerror = () => {
-          postLivePreviewPhotoWrap.style.display = "none";
-          const errList = [...statusWarnings, "Не удалось загрузить картинку по этой ссылке (проверьте прямую ссылку на изображение)"];
-          postLivePreviewStatus.textContent = errList.join(" • ");
-          postLivePreviewStatus.classList.add("dup-warn");
-        };
-        postLivePreviewImg.src = photoCheck.cleanUrl;
-      }, 220);
-    }
-
-    [postAuthorInput, postTitleInput, postTextInput, postLinkInput].forEach((el) => {
-      el.addEventListener("input", updatePostLivePreview);
+    postVideoClearBtn.addEventListener("click", () => {
+      if (uploadedVideoObjectUrl) URL.revokeObjectURL(uploadedVideoObjectUrl);
+      uploadedVideoFile = null;
+      uploadedVideoObjectUrl = "";
+      uploadedVideoDurationSec = 0;
+      postVideoFileInput.value = "";
+      document.getElementById("postVideoFileLabel").textContent = "MP4 / WebM / MOV • до 300 сек (~80 МБ)";
+      postVideoClearBtn.classList.remove("visible");
+      updatePostPreview();
     });
-
-    postPhotoInput.addEventListener("input", () => {
-      if (postPhotoInput.value.trim() && uploadedPhotoDataUrl) {
-        uploadedPhotoDataUrl = "";
-        uploadedPhotoSizeKb = 0;
-        postPhotoFileInput.value = "";
-        postPhotoFileLabel.textContent = "Автосжатие в браузере (до 800px и ~250 КБ)";
-        postPhotoClearBtn.classList.remove("visible");
-      }
-      updatePostLivePreview();
-    });
-
-    function matchesSearch(item) {
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return true;
-      const haystack = [
-        item.title || "",
-        item.text || "",
-        item.desc || "",
-        item.author || ""
-      ].join(" ").toLowerCase();
-      return haystack.includes(q);
-    }
-
-    function syncSearchClearButton() {
-      searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
-    }
-
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      syncSearchClearButton();
-      renderFeed();
-    });
-
-    searchClearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      syncSearchClearButton();
-      renderFeed();
-      searchInput.focus();
-    });
-
-    function isAdminEntry(item) {
-      if (item?.isAdminAuthor) return true;
-      const cleanNick = String(item?.author || "").trim().toLowerCase();
-      return ADMIN_NICKS.has(cleanNick);
-    }
-
-    function renderAuthorWithAdminBadge(authorName, itemOrFlag) {
-      const safeAuthor = escapeHtml(authorName || "Аноним");
-      const showBadge = typeof itemOrFlag === "boolean" ? itemOrFlag : isAdminEntry(itemOrFlag);
-      if (!showBadge) {
-        return `<b>${safeAuthor}</b>`;
-      }
-      return `<b class="admin-author-highlight">${safeAuthor}</b><span class="admin-badge-inline" title="Администратор канала">👑 Админ</span>`;
-    }
-
-    async function recordModAction(actionType, details, target = "") {
-      if (!isLoggedIn) return;
-      try {
-        await addDoc(logsRef, {
-          action: String(actionType || "Действие").slice(0, 80),
-          details: String(details || "").slice(0, 300),
-          target: String(target || "").slice(0, 120),
-          adminEmail: currentAdminEmail || "admin",
-          createdAt: serverTimestamp()
-        });
-      } catch (err) {
-        console.error("Audit log error:", err);
-      }
-    }
-
-    function renderAuditPanel() {
-      if (!isLoggedIn) return;
-      const sorted = [...modLogs].sort((a, b) => {
-        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-        return tB - tA;
-      });
-
-      auditCountEl.textContent = `Записей: ${sorted.length}`;
-
-      if (!sorted.length) {
-        auditListEl.innerHTML = `<div class="punish-empty">Действий модератора пока не зафиксировано.</div>`;
-        return;
-      }
-
-      auditListEl.innerHTML = sorted.slice(0, 40).map((entry) => `
-        <div class="audit-row">
-          <div>
-            <div>
-              <span class="audit-action-badge">${escapeHtml(entry.action || "Действие")}</span>
-              <span class="punish-user">${escapeHtml(entry.adminEmail || "Админ")}</span>
-              <span class="punish-meta">• ${formatDate(entry.createdAt)}</span>
-            </div>
-            <div class="audit-detail">${escapeHtml(entry.details || "")}</div>
-            ${entry.target ? `<div class="audit-meta">Цель: ${escapeHtml(entry.target)}</div>` : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function detectEvasion(rawText = "") {
-      const reasons = [];
-      const lower = String(rawText || "").toLowerCase();
-      if (!lower.trim()) return { suspicious: false, reasons: [] };
-
-      const homoglyphFixed = [...lower]
-        .map((ch) => CYRILLIC_TO_LATIN[ch] ?? LEET_TO_CHAR[ch] ?? ch)
-        .join("");
-
-      const collapsed = homoglyphFixed.replace(/[\s._\-/\\|+*~`^'"()[\]{}<>:;!?]+/g, "");
-
-      const riskTokens = [
-        "http", "https", "www", "tme", "telegram", "discord", "discordgg",
-        "bitly", "clckru", "tinyurl", "vkcom", "youtube", "youtu"
-      ];
-      if (riskTokens.some((token) => collapsed.includes(token))) {
-        reasons.push("скрытая ссылка/домен");
-      }
-
-      if (/(?:^|[\s._\-/])(com|net|org|ru|ua|gg|tv|me|io|xyz)(?:$|[\s._\-/])/i.test(lower)) {
-        reasons.push("разделённая зона домена");
-      }
-
-      if (/(?:[a-zа-яё0-9][\s._\-*]+){3,}[a-zа-яё0-9]/i.test(lower)) {
-        reasons.push("разбивка символами");
-      }
-
-      const mixedWords = lower
-        .split(/\s+/)
-        .filter((w) => /[a-z]/.test(w) && /[а-яё]/.test(w));
-      if (mixedWords.length > 0) {
-        reasons.push("смешение раскладок");
-      }
-
-      return {
-        suspicious: reasons.length > 0,
-        reasons
-      };
-    }
-
-    function buildEvasionBarHtml(rawText, authorName, deleteAttrs) {
-      const check = detectEvasion(rawText);
-      if (!check.suspicious) {
-        return { isSuspicious: false, html: "" };
-      }
-
-      return {
-        isSuspicious: true,
-        html: `
-          <div class="evasion-alert-bar visible">
-            <span class="evasion-alert-label">⚠ Подозрительно (${escapeHtml(check.reasons.join(", "))})</span>
-            <span class="evasion-quick-btns">
-              <button
-                type="button"
-                class="evasion-quick-btn mute"
-                data-open-punish="mute"
-                data-punish-author="${escapeHtml(authorName)}"
-              >Замутить</button>
-              <button
-                type="button"
-                class="evasion-quick-btn del"
-                ${deleteAttrs}
-              >Удалить</button>
-            </span>
-          </div>
-        `
-      };
-    }
-
-    function getClientId() {
-      let id = localStorage.getItem(CLIENT_ID_KEY);
-      if (!id) {
-        id = "u_" + Math.random().toString(36).slice(2, 12);
-        localStorage.setItem(CLIENT_ID_KEY, id);
-      }
-      return id;
-    }
-
-    const clientId = getClientId();
-
-    function canDeleteOwnItem(item) {
-      return Boolean(item?.authorClientId && item.authorClientId === clientId);
-    }
-
-    function normalizeAuthorKey(author = "") {
-      return String(author || "Аноним").trim().toLowerCase().slice(0, 40) || "аноним";
-    }
-
-    function makeDocId(prefix, key) {
-      const safe = encodeURIComponent(key).replace(/%/g, "_").slice(0, 120);
-      return `${prefix}_${safe}`;
-    }
-
-    function formatRemaining(untilMs) {
-      const diffMs = untilMs - Date.now();
-      if (diffMs <= 0) return "";
-      if (diffMs > 50 * 365 * 24 * 60 * 60 * 1000) return "навсегда";
-      const mins = Math.ceil(diffMs / 60000);
-      if (mins < 60) return `${mins} мин.`;
-      const hours = Math.ceil(diffMs / 3600000);
-      if (hours < 48) return `${hours} ч.`;
-      const days = Math.ceil(diffMs / 86400000);
-      return `${days} дн.`;
-    }
-
-    function renderPostCommentsMonitor() {
-      if (!isLoggedIn) return;
-
-      const collected = [];
-      for (const post of allPosts) {
-        const key = `youtube_posts:${post.id}`;
-        const list = commentsCache.get(key) || [];
-        const postLabel = post.title
-          ? post.title
-          : (post.text || "").slice(0, 42) + ((post.text || "").length > 42 ? "…" : "");
-
-        for (const c of list) {
-          collected.push({
-            id: c.id,
-            postId: post.id,
-            postLabel: postLabel || "Пост без заголовка",
-            author: c.author || "Аноним",
-            isAdminAuthor: Boolean(c.isAdminAuthor),
-            text: c.text || "",
-            createdAt: c.createdAt
-          });
-        }
-      }
-
-      collected.sort((a, b) => {
-        const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-        const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-        return tB - tA;
-      });
-
-      postMonitorCountEl.textContent = `Комментариев: ${collected.length}`;
-
-      if (!collected.length) {
-        postMonitorListEl.innerHTML = `<div class="punish-empty">Комментариев к постам пока нет.</div>`;
-        return;
-      }
-
-      postMonitorListEl.innerHTML = collected.slice(0, 30).map((c) => {
-        const check = detectEvasion(c.text);
-        return `
-          <div class="monitor-row ${check.suspicious ? "evasion-suspicious" : ""}">
-            <div>
-              <span class="monitor-post-tag">Пост: ${escapeHtml(c.postLabel)}</span>
-              <div>
-                <span class="comment-author">${renderAuthorWithAdminBadge(c.author, c)}</span>
-                <span class="comment-time">${formatDate(c.createdAt)}</span>
-                ${check.suspicious ? `<span class="evasion-alert-label"> • ⚠ ${escapeHtml(check.reasons.join(", "))}</span>` : ""}
-              </div>
-              <div class="monitor-text">${escapeHtml(c.text)}</div>
-            </div>
-            <div class="monitor-actions">
-              <button
-                class="comment-mute-btn"
-                type="button"
-                data-monitor-mute="${escapeHtml(c.author)}"
-              >Замутить</button>
-              <button
-                class="comment-del-btn"
-                type="button"
-                title="Удалить комментарий"
-                data-monitor-del-post="${escapeHtml(c.postId)}"
-                data-monitor-del-id="${escapeHtml(c.id)}"
-              >×</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    postMonitorListEl.addEventListener("click", async (e) => {
-      if (!isLoggedIn) return;
-
-      const muteBtn = e.target.closest("[data-monitor-mute]");
-      if (muteBtn) {
-        const author = muteBtn.getAttribute("data-monitor-mute") || "Аноним";
-        openPunishModal("mute", author);
-        return;
-      }
-
-      const delBtn = e.target.closest("[data-monitor-del-id]");
-      if (delBtn) {
-        const postId = delBtn.getAttribute("data-monitor-del-post");
-        const commentId = delBtn.getAttribute("data-monitor-del-id");
-        const list = commentsCache.get(`youtube_posts:${postId}`) || [];
-        const target = list.find((item) => item.id === commentId);
-        delBtn.disabled = true;
-        try {
-          await deleteDoc(doc(db, "youtube_posts", postId, "comments", commentId));
-          await recordModAction(
-            "Удалён комментарий к посту",
-            `Автор: ${target?.author || "Аноним"} — «${(target?.text || "").slice(0, 90)}»`,
-            postId
-          );
-        } catch (err) {
-          alert("Ошибка удаления комментария: " + err.message);
-          delBtn.disabled = false;
-        }
-      }
-    });
-
-    function renderPunishmentsPanel() {
-      const now = Date.now();
-      const validList = rawPunishments.filter((p) => typeof p.untilMs === "number" && p.untilMs > now);
-      modPanelCountEl.textContent = `Активных ограничений: ${validList.length}`;
-
-      if (!validList.length) {
-        punishListEl.innerHTML = `<div class="punish-empty">Активных банов и мутов нет.</div>`;
-        return;
-      }
-
-      punishListEl.innerHTML = validList.map((p) => {
-        const isBan = p.type === "ban";
-        const badgeClass = isBan ? "ban" : "mute";
-        const badgeText = isBan ? "Бан на видео" : "Мут в комментариях";
-        const rem = formatRemaining(p.untilMs);
-        const termText = p.label ? `${p.label} • осталось ${rem}` : `Осталось ${rem}`;
-
-        return `
-          <div class="punish-row">
-            <div class="punish-info">
-              <span class="punish-badge ${badgeClass}">${badgeText}</span>
-              <span class="punish-user">${escapeHtml(p.targetAuthor || "Аноним")}</span>
-              <span class="punish-meta">${escapeHtml(termText)}</span>
-            </div>
-            <button
-              type="button"
-              class="unpunish-btn"
-              data-unpunish-id="${escapeHtml(p.id)}"
-            >Снять</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    punishListEl.addEventListener("click", async (e) => {
-      const btn = e.target.closest("[data-unpunish-id]");
-      if (!btn || !isLoggedIn) return;
-      const docId = btn.getAttribute("data-unpunish-id");
-      const target = rawPunishments.find((p) => p.id === docId);
-      btn.disabled = true;
-      try {
-        await deleteDoc(doc(db, "moderation_bans", docId));
-        await recordModAction(
-          "Снято ограничение",
-          `Снят ${target?.type === "ban" ? "бан на видео" : "мут в комментариях"} с «${target?.targetAuthor || "Аноним"}»`,
-          target?.targetAuthor || docId
-        );
-      } catch (err) {
-        alert("Ошибка снятия ограничения: " + err.message);
-        btn.disabled = false;
-      }
-    });
-
-    function getActivePunishment(type, author = "") {
-      const prefix = type === "ban" ? "video" : "mute";
-      const now = Date.now();
-      const authorKey = normalizeAuthorKey(author);
-      const candidates = [
-        `${prefix}:nick:${authorKey}`,
-        `${prefix}:client:${clientId}`
-      ];
-      if (authorKey === "аноним") {
-        candidates.push(`${prefix}:nick:аноним`);
-      }
-
-      for (const k of candidates) {
-        const entry = activeBans.get(k);
-        if (entry && entry.untilMs > now) {
-          return entry;
-        }
-      }
-      return null;
-    }
-
-    const getLiked = (key) => {
-      try {
-        return JSON.parse(localStorage.getItem(key) || "[]");
-      } catch {
-        return [];
-      }
-    };
-    const saveLiked = (key, arr) => {
-      localStorage.setItem(key, JSON.stringify(arr));
-    };
-
-    function escapeHtml(str = "") {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function hasForbiddenCommentLink(text = "") {
-      return /(https?:\/\/|www\.|discord\.gg\/|t\.me\/)/i.test(text);
-    }
-
-    function hasRepeatedCharSpam(text = "") {
-      return /(.)\1{14,}/.test(text);
-    }
-
-    function validateCommentText(text = "") {
-      const trimmed = String(text || "").trim();
-      if (!trimmed) {
-        return { ok: false, reason: "Напишите текст комментария." };
-      }
-
-      const hasHtmlTag = /<\s*\/?\s*[a-zA-Z!][^>]*>/.test(trimmed);
-      const hasMarkupOrCode = /(<!doctype|<html|<head|<body|<style|<script|font-family\s*:|box-sizing\s*:|background-color\s*:|border-radius\s*:|margin\s*:|padding\s*:|display\s*:\s*flex|\{\s*[a-zA-Z-]+\s*:|\b(function|const|let|var|document\.|window\.)\b|=>)/i.test(trimmed);
-
-      if (hasHtmlTag || hasMarkupOrCode) {
-        return { ok: false, reason: "В комментариях запрещён код и HTML/CSS-разметка." };
-      }
-
-      return { ok: true };
-    }
-
-    function validatePostText(text = "") {
-      const trimmed = String(text || "").trim();
-      if (!trimmed) {
-        return { ok: false, reason: "Напишите текст поста." };
-      }
-
-      const hasPageSkeleton = /(<!doctype|<html|<head|<body|<style|<script)/i.test(trimmed);
-      if (hasPageSkeleton) {
-        return { ok: false, reason: "Целые HTML/CSS-простыни и каркасы страниц в постах запрещены." };
-      }
-
-      const codeLikeMatches = trimmed.match(/(<[^>]+>|\{\s*[a-zA-Z-]+\s*:|\b(function|const|let|var|document\.|window\.)\b|=>)/gi) || [];
-      if (codeLikeMatches.length >= 2 && trimmed.length > MAX_POST_CODE_LENGTH) {
-        return {
-          ok: false,
-          reason: `Слишком большой фрагмент кода в посте — допускается максимум короткий код до ${MAX_POST_CODE_LENGTH} символов.`
-        };
-      }
-
-      if (trimmed.length > MAX_POST_CODE_LENGTH && /\{[\s\S]{120,}\}/.test(trimmed)) {
-        return {
-          ok: false,
-          reason: `Большие блоки кода/стилей в постах запрещены (лимит для кода — до ${MAX_POST_CODE_LENGTH} символов).`
-        };
-      }
-
-      return { ok: true };
-    }
-
-    function checkCooldown(lastTimestamp, cooldownSec) {
-      const elapsedSec = Math.floor((Date.now() - lastTimestamp) / 1000);
-      const left = cooldownSec - elapsedSec;
-      return left > 0 ? left : 0;
-    }
-
-    function parseYouTubeUrl(url = "") {
-      if (!url || /[@\\\s<>"]/.test(url)) return null;
-      let parsed;
-      try {
-        parsed = new URL(url.trim());
-      } catch {
-        return null;
-      }
-      if (parsed.protocol !== "https:") return null;
-      if (parsed.username || parsed.password) return null;
-
-      const host = parsed.hostname.toLowerCase();
-      let videoId = "";
-
-      if (host === "youtu.be") {
-        const parts = parsed.pathname.split("/").filter(Boolean);
-        videoId = parts[0] || "";
-      } else if (host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com") {
-        if (parsed.pathname === "/watch") {
-          videoId = parsed.searchParams.get("v") || "";
-        } else {
-          const match = parsed.pathname.match(/^\/(shorts|embed|live)\/([A-Za-z0-9_-]{11})$/);
-          if (match) videoId = match[2];
-        }
-      } else {
-        return null;
-      }
-
-      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
-
-      return {
-        videoId,
-        cleanUrl: parsed.toString()
-      };
-    }
-
-    function findRecentVideoDuplicate(videoId) {
-      if (!videoId) return null;
-      const now = Date.now();
-      for (const v of allVideos) {
-        const parsed = parseYouTubeUrl(v.link || "");
-        if (!parsed || parsed.videoId !== videoId) continue;
-        const createdMs = v.createdAt?.toMillis ? v.createdAt.toMillis() : now;
-        if (now - createdMs < DUPLICATE_VIDEO_WINDOW_MS) {
-          return v;
-        }
-      }
-      return null;
-    }
-
-    function validatePostLink(url = "") {
-      return validateSafeHttpsUrl(url, "Ссылка");
-    }
-
-    function getYouTubeThumbUrl(videoId) {
-      return `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
-    }
-
-    function updateVideoPreview() {
-      const yt = parseYouTubeUrl(videoLinkInput.value);
-      if (!yt) {
-        videoPreviewBox.classList.remove("visible");
-        videoPreviewImg.removeAttribute("src");
-        videoPreviewCaption.classList.remove("dup-warn");
-        return;
-      }
-      videoPreviewBox.classList.add("visible");
-      videoPreviewImg.src = getYouTubeThumbUrl(yt.videoId);
-
-      const dup = findRecentVideoDuplicate(yt.videoId);
-      if (dup) {
-        videoPreviewCaption.textContent = "Это видео уже есть в предложке (повторно можно отправить через 24 часа).";
-        videoPreviewCaption.classList.add("dup-warn");
-      } else {
-        videoPreviewCaption.textContent = `Подтверждено видео YouTube (${yt.videoId}) — превью загружено`;
-        videoPreviewCaption.classList.remove("dup-warn");
-      }
-    }
-
-    videoLinkInput.addEventListener("input", updateVideoPreview);
-
-    function syncSortButtons() {
-      sortLikesBtn.classList.toggle("active", sortMode === "likes");
-      sortNewBtn.classList.toggle("active", sortMode === "new");
-    }
 
     function syncSectionUI() {
       const isVideos = activeSection === "videos";
       const isPosts = activeSection === "posts";
       const isSettings = activeSection === "settings";
-
-      tabVideosBtn.classList.toggle("active", isVideos);
-      tabPostsBtn.classList.toggle("active", isPosts);
-      tabSettingsBtn.classList.toggle("active", isSettings);
-
-      openComposerBtn.textContent = isPosts ? "+ Написать пост" : "+ Отправить видео";
-      openComposerBtn.style.display = isSettings ? "none" : "inline-block";
-
-      settingsPanel.classList.toggle("open", isSettings);
-      feedControls.classList.toggle("hidden", isSettings);
+      document.getElementById("tabVideosBtn").classList.toggle("active", isVideos);
+      document.getElementById("tabPostsBtn").classList.toggle("active", isPosts);
+      document.getElementById("tabSettingsBtn").classList.toggle("active", isSettings);
+      document.getElementById("settingsPanel").classList.toggle("open", isSettings);
+      document.getElementById("feedControls").classList.toggle("hidden", isSettings);
       feedEl.classList.toggle("hidden", isSettings);
-
-      if (!isSettings) {
-        searchInput.placeholder = isVideos
-          ? "Поиск видео по названию, описанию и нику автора..."
-          : "Поиск постов по заголовку, тексту и нику автора...";
-      }
-
-      syncSortButtons();
-
-      if (!isVideos) {
-        onlyUnwatched = false;
-        filterUnwatchedBtn.classList.remove("active");
-      }
-
+      const cta = document.getElementById("openComposerBtn");
+      cta.style.display = isSettings ? "none" : "inline-block";
+      cta.textContent = isPosts ? "+ Написать пост" : "+ Отправить видео";
       videoForm.classList.remove("open");
       postForm.classList.remove("open");
-
-      if (!isSettings) {
-        renderFeed();
-      }
+      if (!isSettings) renderFeed();
     }
 
-    syncSectionUI();
+    document.getElementById("tabVideosBtn").addEventListener("click", () => { activeSection = "videos"; syncSectionUI(); });
+    document.getElementById("tabPostsBtn").addEventListener("click", () => { activeSection = "posts"; syncSectionUI(); });
+    document.getElementById("tabSettingsBtn").addEventListener("click", () => { activeSection = "settings"; syncSectionUI(); });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => { activeSection = "videos"; syncSectionUI(); });
+    document.getElementById("openComposerBtn").addEventListener("click", () => {
+      if (activeSection === "videos") videoForm.classList.toggle("open");
+      else postForm.classList.toggle("open");
+    });
+    document.querySelectorAll("[data-close-composer]").forEach((b) => b.addEventListener("click", () => { videoForm.classList.remove("open"); postForm.classList.remove("open"); }));
 
-    tabVideosBtn.addEventListener("click", () => {
-      activeSection = "videos";
-      saveViewState(activeSection, sortMode);
-      syncSectionUI();
+    document.querySelectorAll("[data-palette]").forEach((btn) => btn.addEventListener("click", () => {
+      const p = PALETTES[btn.dataset.palette];
+      if (!p) return;
+      customPrefs = { ...customPrefs, palette: btn.dataset.palette, glowColor: p.glow, baseColor: p.base };
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    }));
+    document.getElementById("bgPickFileBtn").addEventListener("click", () => document.getElementById("bgImageFile").click());
+    document.getElementById("bgImageFile").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      customPrefs = { ...customPrefs, bgImageSrc: await compressImageFile(f, 1280, MAX_BG_DATA_URL_LEN), bgImageSourceType: "file" };
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
+    document.getElementById("bgClearBtn").addEventListener("click", () => {
+      customPrefs = { ...customPrefs, bgImageSrc: "", bgImageSourceType: "none" };
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
+    document.getElementById("bgDimRange").addEventListener("input", (e) => {
+      customPrefs.bgDimPercent = Number(e.target.value);
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
+    document.getElementById("chatAccentColor").addEventListener("input", (e) => {
+      customPrefs.chatAccent = e.target.value;
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
+    document.querySelectorAll("[data-chat-density]").forEach((btn) => btn.addEventListener("click", () => {
+      customPrefs.chatDensity = btn.dataset.chatDensity;
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    }));
+    document.getElementById("chatFontRange").addEventListener("input", (e) => {
+      customPrefs.chatFontPx = Number(e.target.value);
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
+    document.getElementById("resetSettingsBtn").addEventListener("click", () => {
+      customPrefs = { ...DEFAULT_PREFS };
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
     });
 
-    tabPostsBtn.addEventListener("click", () => {
-      activeSection = "posts";
-      saveViewState(activeSection, sortMode);
-      syncSectionUI();
-    });
-
-    tabSettingsBtn.addEventListener("click", () => {
-      activeSection = "settings";
-      saveViewState(activeSection, sortMode);
-      syncSectionUI();
-    });
-
-    filterUnwatchedBtn.addEventListener("click", () => {
-      onlyUnwatched = !onlyUnwatched;
-      filterUnwatchedBtn.classList.toggle("active", onlyUnwatched);
-      renderFeed();
-    });
-
-    openComposerBtn.addEventListener("click", () => {
-      if (activeSection === "settings") return;
-      if (activeSection === "videos") {
-        postForm.classList.remove("open");
-        videoForm.classList.toggle("open");
-        if (videoForm.classList.contains("open")) {
-          syncStaticCounters();
-          document.getElementById("videoTitle").focus();
-        }
-      } else {
-        videoForm.classList.remove("open");
-        postForm.classList.toggle("open");
-        if (postForm.classList.contains("open")) {
-          syncStaticCounters();
-          updatePostLivePreview();
-          document.getElementById("postText").focus();
-        }
-      }
-    });
-
-    document.querySelectorAll("[data-close-composer]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        videoForm.classList.remove("open");
-        postForm.classList.remove("open");
-      });
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      isLoggedIn = Boolean(user);
-      currentAdminEmail = user?.email || "";
-      document.body.classList.toggle("admin-mode", isLoggedIn);
-      adminToggleBtn.classList.toggle("active", isLoggedIn);
-      adminToggleBtn.textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
-      if (!isLoggedIn && onlyUnwatched) {
-        onlyUnwatched = false;
-        filterUnwatchedBtn.classList.remove("active");
-      }
-      if (isLoggedIn) {
-        allPosts.forEach((p) => ensureCommentsSubscription("youtube_posts", p.id));
-        renderPunishmentsPanel();
-        renderPostCommentsMonitor();
-        renderAuditPanel();
-      }
-      updatePostLivePreview();
-      if (activeSection !== "settings") {
-        renderFeed();
-      }
-    });
-
-    function formatDate(ts) {
-      if (!ts?.toDate) return "только что";
-      return ts.toDate().toLocaleString("ru-RU", {
-        day: "2-digit",
-        month: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+    async function sendDiscordNotification(payload) {
+      if (!DISCORD_NOTIFY_URL) return;
+      try { await fetch(DISCORD_NOTIFY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } catch {}
     }
 
-    function sortItems(items) {
-      return [...items].sort((a, b) => {
-        if (sortMode === "likes") {
-          const diff = (b.likes || 0) - (a.likes || 0);
-          if (diff !== 0) return diff;
-        }
-        const timeA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-        const timeB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-        return timeB - timeA;
-      });
+    async function recordModAction(action, details, target = "") {
+      if (!isLoggedIn) return;
+      try { await addDoc(logsRef, { action, details, target, adminEmail: currentAdminEmail, createdAt: serverTimestamp() }); } catch {}
     }
 
     function ensureCommentsSubscription(colName, itemId) {
       const key = `${colName}:${itemId}`;
       if (commentListeners.has(key)) return;
-
-      const commentsCol = collection(db, colName, itemId, "comments");
-      const unsub = onSnapshot(commentsCol, (snapshot) => {
-        const list = snapshot.docs
-          .map((d) => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => {
-            const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : Date.now();
-            const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : Date.now();
-            return tA - tB;
-          });
+      const unsub = onSnapshot(collection(db, colName, itemId, "comments"), (snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         commentsCache.set(key, list);
-        renderCommentsBox(colName, itemId);
-        if (colName === "youtube_posts" && isLoggedIn) {
-          renderPostCommentsMonitor();
+        const listEl = document.querySelector(`[data-comments-list="${key}"]`);
+        if (listEl) {
+          listEl.innerHTML = list.length ? list.map((c) => `
+            <div class="comment-item">
+              <div><b>${escapeHtml(c.author || "Аноним")}</b>: <span class="comment-text">${escapeHtml(c.text)}</span></div>
+              <div class="comment-mod-actions">
+                <button class="comment-del-btn" type="button" data-del-comment-col="${colName}" data-del-comment-item="${itemId}" data-del-comment-id="${c.id}">×</button>
+              </div>
+            </div>
+          `).join("") : `<div class="comment-empty">Комментариев пока нет.</div>`;
         }
-      }, (err) => {
-        console.error("Comments error:", err);
       });
-
       commentListeners.set(key, unsub);
     }
 
-    function renderCommentsBox(colName, itemId) {
-      const key = `${colName}:${itemId}`;
-      const listEl = document.querySelector(`[data-comments-list="${key}"]`);
-      const countEl = document.querySelector(`[data-comment-count="${key}"]`);
-      const comments = commentsCache.get(key) || [];
-
-      if (countEl) {
-        countEl.textContent = comments.length > 0 ? `(${comments.length})` : "";
-      }
-
-      if (!listEl) return;
-
-      if (!comments.length) {
-        listEl.innerHTML = `<div class="comment-empty">Комментариев пока нет — напишите что-нибудь первым!</div>`;
-        return;
-      }
-
-      listEl.innerHTML = comments.map((c) => {
-        const authorName = c.author || "Аноним";
-        const evasion = buildEvasionBarHtml(
-          c.text || "",
-          authorName,
-          `data-del-comment-col="${escapeHtml(colName)}" data-del-comment-item="${escapeHtml(itemId)}" data-del-comment-id="${escapeHtml(c.id)}"`
-        );
-
-        return `
-          <div class="comment-item ${evasion.isSuspicious ? "evasion-suspicious" : ""}">
-            <div class="comment-body">
-              <span class="comment-author">${renderAuthorWithAdminBadge(authorName, c)}</span>
-              <span class="comment-time">${formatDate(c.createdAt)}</span>
-              <div class="comment-text">${escapeHtml(c.text)}</div>
-              ${evasion.html}
-            </div>
-            <div class="comment-mod-actions">
-              <button
-                class="comment-mute-btn"
-                type="button"
-                data-open-punish="mute"
-                data-punish-author="${escapeHtml(authorName)}"
-              >Замутить</button>
-              <button
-                class="comment-del-btn"
-                type="button"
-                title="Удалить комментарий"
-                data-del-comment-col="${colName}"
-                data-del-comment-item="${itemId}"
-                data-del-comment-id="${c.id}"
-              >×</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function buildFooterAndCommentsHtml(colName, itemId, placeholderText) {
-      const key = `${colName}:${itemId}`;
-      const isOpen = openComments.has(key);
-      const cached = commentsCache.get(key);
-      const countBadge = cached && cached.length > 0 ? `(${cached.length})` : "";
-
-      return `
-        <div class="entry-footer">
-          <button
-            class="leave-comment-btn ${isOpen ? "open" : ""}"
-            data-toggle-comments="${key}"
-            type="button"
-          >
-            💬 Оставить комментарий <span data-comment-count="${key}">${countBadge}</span>
-          </button>
-        </div>
-        <div class="comments-panel ${isOpen ? "open" : ""}" data-comments-panel="${key}">
-          <div class="comments-list" data-comments-list="${key}">
-            ${cached ? "" : `<div class="comment-empty">Загрузка комментариев...</div>`}
-          </div>
-          <div class="comment-form-wrap">
-            <form class="comment-form" data-comment-form="${key}" data-col="${colName}" data-item-id="${itemId}">
-              <input type="text" name="author" placeholder="Ваш ник (необязательно)" maxlength="40" />
-              <input type="text" name="text" placeholder="${placeholderText}" maxlength="500" required />
-              <button type="submit" class="comment-send-btn">Отправить</button>
-            </form>
-            <span class="char-counter" data-comment-counter="${key}">0 / 500</span>
-          </div>
-          <div class="comment-status" data-comment-status="${key}"></div>
-        </div>
-      `;
-    }
-
     function renderFeed() {
-      if (activeSection === "settings") return;
-      const hasSearch = searchQuery.trim().length > 0;
-
+      const q = searchQuery.trim().toLowerCase();
       if (activeSection === "videos") {
-        const likedIds = getLiked(LIKED_VIDEOS_KEY);
-        const totalCount = allVideos.length;
-        const watchedCount = allVideos.filter((v) => Boolean(v.watched)).length;
-        const filtered = allVideos
-          .filter((v) => (!onlyUnwatched || !v.watched))
-          .filter(matchesSearch);
-        const sorted = sortItems(filtered);
-
-        const baseCountText = isLoggedIn
-          ? `Видео: ${sorted.length} (Просмотрено: ${watchedCount} / ${totalCount})`
-          : `Видео в списке: ${sorted.length}`;
-        countLabel.textContent = hasSearch ? `${baseCountText} • по запросу` : baseCountText;
-
-        if (!sorted.length) {
-          feedEl.innerHTML = hasSearch
-            ? `<div class="empty">По запросу «${escapeHtml(searchQuery.trim())}» ничего не найдено.</div>`
-            : onlyUnwatched
-              ? `<div class="empty">Все видео уже отмечены как просмотренные!</div>`
-              : `<div class="empty">Видео пока нет. Нажмите «+ Отправить видео», чтобы добавить первое!</div>`;
-          return;
-        }
-
-        feedEl.innerHTML = sorted.map((item, idx) => {
-          const liked = likedIds.includes(item.id);
-          const isWatched = Boolean(item.watched);
-          const watchedLabel = formatWatchedLabel(item);
-          const isOwn = canDeleteOwnItem(item);
+        const liked = JSON.parse(localStorage.getItem(LIKED_VIDEOS_KEY) || "[]");
+        const list = allVideos.filter((v) => (!onlyUnwatched || !v.watched) && (!q || `${v.title} ${v.desc} ${v.author}`.toLowerCase().includes(q)));
+        document.getElementById("countLabel").textContent = `Видео: ${list.length}`;
+        feedEl.innerHTML = list.length ? list.map((item) => {
           const yt = parseYouTubeUrl(item.link);
-          const safeLink = yt ? escapeHtml(yt.cleanUrl) : "";
-          const thumbUrl = yt ? getYouTubeThumbUrl(yt.videoId) : "";
-          const authorName = item.author || "Аноним";
-          const combinedText = `${item.title || ""} ${item.desc || ""} ${item.link || ""}`;
-          const evasion = buildEvasionBarHtml(
-            combinedText,
-            authorName,
-            `data-del-collection="youtube_ideas" data-del-id="${escapeHtml(item.id)}"`
-          );
-
-          const thumbHtml = thumbUrl
-            ? `<a class="thumb-wrap" href="${safeLink}" target="_blank" rel="noopener noreferrer">
-                 <img src="${thumbUrl}" alt="${escapeHtml(item.title)}" loading="lazy" />
-               </a>`
-            : `<div class="thumb-wrap"><div class="no-thumb">Некорректная ссылка YouTube</div></div>`;
-
-          const watchedBadgeHtml = isWatched
-            ? `<span class="watched-badge">${escapeHtml(watchedLabel)}</span>`
-            : "";
-
           return `
-            <article class="entry-shell ${isWatched ? "watched-card" : ""} ${evasion.isSuspicious ? "evasion-suspicious" : ""}" style="--stagger-i: ${Math.min(idx, 10)}" data-id="${item.id}">
+            <article class="entry-shell ${item.watched ? "watched-card" : ""}">
               <div class="video-top">
-                ${thumbHtml}
+                <div class="thumb-wrap">${yt ? `<img src="https://img.youtube.com/vi/${yt.videoId}/hqdefault.jpg" alt="" />` : `<div class="no-thumb">Нет превью</div>`}</div>
                 <div>
-                  <div class="item-title">${escapeHtml(item.title)}${watchedBadgeHtml}</div>
+                  <div class="item-title">${escapeHtml(item.title)} ${item.watched ? `<span class="watched-badge">✓ Просмотрено</span>` : ""}</div>
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
-                  ${safeLink ? `<a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a><br>` : ""}
-                  <div class="item-meta">Автор: ${renderAuthorWithAdminBadge(authorName, item)} • ${formatDate(item.createdAt)}</div>
-                  ${evasion.html}
+                  ${yt ? `<a class="item-link" href="${escapeHtml(yt.cleanUrl)}" target="_blank" rel="noopener noreferrer">▶ Смотреть на YouTube</a>` : ""}
+                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b></div>
                 </div>
                 <div class="item-actions">
-                  <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">
-                    ♥ ${item.likes || 0}
-                  </button>
-                  <button class="mod-btn watch-btn ${isWatched ? "active" : ""}" data-toggle-watched="${item.id}" type="button">
-                    ${escapeHtml(watchedLabel)}
-                  </button>
-                  <button class="mod-btn ban-btn" data-open-punish="ban" data-punish-author="${escapeHtml(authorName)}" type="button">Забанить</button>
-                  <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="like-btn ${liked.includes(item.id) ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">♥ ${item.likes || 0}</button>
+                  <button class="mod-btn watch-btn ${item.watched ? "active" : ""}" data-toggle-watched="${item.id}" type="button">${item.watched ? "✓ Просмотрено" : "Просмотрено"}</button>
+                  <button class="mod-btn del-btn ${item.authorClientId === clientId ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildFooterAndCommentsHtml("youtube_ideas", item.id, "Напишите что-нибудь про это видео (без кода и ссылок)...")}
+              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_ideas:${item.id}" type="button">💬 Комментарии</button></div>
+              <div class="comments-panel" data-comments-panel="youtube_ideas:${item.id}">
+                <div class="comments-list" data-comments-list="youtube_ideas:${item.id}"></div>
+                <form class="comment-form" data-comment-form="youtube_ideas:${item.id}" data-col="youtube_ideas" data-item-id="${item.id}">
+                  <input type="text" name="author" placeholder="Ваш ник" maxlength="40" />
+                  <input type="text" name="text" placeholder="Комментарий (без ссылок и кода)" maxlength="500" required />
+                  <button class="comment-send-btn" type="submit">Отправить</button>
+                </form>
+              </div>
             </article>
           `;
-        }).join("");
-
-        sorted.forEach((item) => {
-          ensureCommentsSubscription("youtube_ideas", item.id);
-          renderCommentsBox("youtube_ideas", item.id);
-        });
+        }).join("") : `<div class="empty">Видео пока нет.</div>`;
+        list.forEach((i) => ensureCommentsSubscription("youtube_ideas", i.id));
       } else {
-        const likedIds = getLiked(LIKED_POSTS_KEY);
-        const filtered = allPosts.filter(matchesSearch);
-        const sorted = sortItems(filtered);
-        countLabel.textContent = hasSearch
-          ? `Найдено постов: ${sorted.length}`
-          : `Постов: ${sorted.length}`;
-
-        if (!sorted.length) {
-          feedEl.innerHTML = hasSearch
-            ? `<div class="empty">По запросу «${escapeHtml(searchQuery.trim())}» постов не найдено.</div>`
-            : `<div class="empty">Постов пока нет. Нажмите «+ Написать пост», чтобы начать обсуждение!</div>`;
-          return;
-        }
-
-        feedEl.innerHTML = sorted.map((item, idx) => {
-          const liked = likedIds.includes(item.id);
-          const isOwn = canDeleteOwnItem(item);
-          const photoCheck = validateStoredPhotoValue(item.photoUrl);
-          const safePhoto = photoCheck.ok && photoCheck.src ? escapeHtml(photoCheck.src) : "";
-          const linkCheck = validatePostLink(item.link);
-          const safeLink = linkCheck.ok && linkCheck.cleanUrl ? escapeHtml(linkCheck.cleanUrl) : "";
-          const authorName = item.author || "Аноним";
-          const combinedText = `${item.title || ""} ${item.text || ""} ${item.link || ""}`;
-          const evasion = buildEvasionBarHtml(
-            combinedText,
-            authorName,
-            `data-del-collection="youtube_posts" data-del-id="${escapeHtml(item.id)}"`
-          );
-
-          const canCollapse = isCollapsiblePost(item.text || "", Boolean(safePhoto));
-          const isExpanded = expandedPosts.has(item.id);
-          const isCollapsedNow = canCollapse && !isExpanded;
-
-          const photoHtml = safePhoto
-            ? `<div class="post-photo-wrap">
-                 <div class="post-photo-frame">
-                   <img class="post-photo-img" src="${safePhoto}" alt="Фото к посту" loading="lazy" draggable="false" />
-                 </div>
-               </div>`
-            : "";
-
-          const expandBtnHtml = canCollapse
-            ? `<button
-                 type="button"
-                 class="post-expand-btn"
-                 data-toggle-post-expand="${escapeHtml(item.id)}"
-                 aria-expanded="${String(isExpanded)}"
-               >
-                 <span>${isExpanded ? "▲ Свернуть" : "▼ Показать полностью"}</span>
-                 ${!isExpanded && safePhoto ? `<span class="post-expand-hint">(есть фото)</span>` : ""}
-               </button>`
-            : "";
-
+        const liked = JSON.parse(localStorage.getItem(LIKED_POSTS_KEY) || "[]");
+        const list = allPosts.filter((p) => !q || `${p.title} ${p.text} ${p.author}`.toLowerCase().includes(q));
+        document.getElementById("countLabel").textContent = `Постов: ${list.length}`;
+        feedEl.innerHTML = list.length ? list.map((item) => {
+          const videoSrc = item.videoUrl || sessionPostVideos.get(item.id) || "";
+          const canCollapse = Boolean(item.photoUrl || videoSrc || (item.text || "").length > 320);
+          const isCollapsed = canCollapse && !expandedPosts.has(item.id);
           return `
-            <article class="entry-shell ${evasion.isSuspicious ? "evasion-suspicious" : ""}" style="--stagger-i: ${Math.min(idx, 10)}" data-id="${item.id}">
+            <article class="entry-shell">
               <div class="post-top">
                 <div class="post-body-col">
                   ${item.title ? `<div class="item-title">${escapeHtml(item.title)}</div>` : ""}
-                  <div class="post-collapsible-body ${isCollapsedNow ? "is-collapsed" : ""}" data-post-body="${escapeHtml(item.id)}">
+                  <div class="post-collapsible-body ${isCollapsed ? "is-collapsed" : ""}" data-post-body="${item.id}">
                     <div class="item-text">${escapeHtml(item.text)}</div>
-                    ${photoHtml}
+                    <div class="post-media-stack">
+                      ${item.photoUrl ? `<div class="post-photo-frame"><img class="post-photo-img" src="${escapeHtml(item.photoUrl)}" alt="Фото поста" /></div>` : ""}
+                      ${videoSrc ? `<video class="post-video-player" src="${escapeHtml(videoSrc)}" controls preload="metadata"></video>` : ""}
+                    </div>
                   </div>
-                  ${expandBtnHtml}
-                  ${safeLink ? `<div><a class="item-link" href="${safeLink}" target="_blank" rel="noopener noreferrer">🔗 Открыть ссылку</a></div>` : ""}
-                  <div class="item-meta">Автор: ${renderAuthorWithAdminBadge(authorName, item)} • ${formatDate(item.createdAt)}</div>
-                  ${evasion.html}
+                  ${canCollapse ? `<button type="button" class="post-expand-btn" data-toggle-post-expand="${item.id}">${expandedPosts.has(item.id) ? "▲ Свернуть" : "▼ Показать полностью"}</button>` : ""}
+                  ${item.link ? `<div><a class="item-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">🔗 Ссылка</a></div>` : ""}
+                  <div class="item-meta">Автор: <b>${escapeHtml(item.author || "Аноним")}</b>${item.videoDurationSec ? ` • ${item.videoDurationSec} сек` : ""}</div>
                 </div>
                 <div class="item-actions">
-                  <button class="like-btn ${liked ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">
-                    ♥ ${item.likes || 0}
-                  </button>
-                  <button class="mod-btn del-btn ${isOwn ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="like-btn ${liked.includes(item.id) ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">♥ ${item.likes || 0}</button>
+                  <button class="mod-btn del-btn ${item.authorClientId === clientId ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              ${buildFooterAndCommentsHtml("youtube_posts", item.id, "Напишите комментарий к посту (без кода и ссылок)...")}
+              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_posts:${item.id}" type="button">💬 Комментарии</button></div>
+              <div class="comments-panel" data-comments-panel="youtube_posts:${item.id}">
+                <div class="comments-list" data-comments-list="youtube_posts:${item.id}"></div>
+                <form class="comment-form" data-comment-form="youtube_posts:${item.id}" data-col="youtube_posts" data-item-id="${item.id}">
+                  <input type="text" name="author" placeholder="Ваш ник" maxlength="40" />
+                  <input type="text" name="text" placeholder="Комментарий (без ссылок и кода)" maxlength="500" required />
+                  <button class="comment-send-btn" type="submit">Отправить</button>
+                </form>
+              </div>
             </article>
           `;
-        }).join("");
-
-        sorted.forEach((item) => {
-          ensureCommentsSubscription("youtube_posts", item.id);
-          renderCommentsBox("youtube_posts", item.id);
-        });
+        }).join("") : `<div class="empty">Постов пока нет.</div>`;
+        list.forEach((i) => ensureCommentsSubscription("youtube_posts", i.id));
       }
     }
-
-    onSnapshot(videosRef, (snapshot) => {
-      allVideos = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      updateVideoPreview();
-      if (activeSection === "videos") renderFeed();
-    }, (err) => {
-      if (activeSection === "videos") {
-        feedEl.innerHTML = `<div class="empty">Ошибка загрузки видео: ${escapeHtml(err.message)}</div>`;
-      }
-    });
-
-    onSnapshot(postsRef, (snapshot) => {
-      allPosts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      if (isLoggedIn) {
-        allPosts.forEach((p) => ensureCommentsSubscription("youtube_posts", p.id));
-        renderPostCommentsMonitor();
-      }
-      if (activeSection === "posts") renderFeed();
-    }, (err) => {
-      if (activeSection === "posts") {
-        feedEl.innerHTML = `<div class="empty">Ошибка загрузки постов: ${escapeHtml(err.message)}</div>`;
-      }
-    });
-
-    onSnapshot(bansRef, (snapshot) => {
-      const nextMap = new Map();
-      const list = [];
-      snapshot.docs.forEach((d) => {
-        const data = d.data();
-        if (data.key && typeof data.untilMs === "number") {
-          nextMap.set(data.key, {
-            untilMs: data.untilMs,
-            label: data.label || ""
-          });
-        }
-        list.push({ id: d.id, ...data });
-      });
-      activeBans = nextMap;
-      rawPunishments = list;
-      renderPunishmentsPanel();
-    }, (err) => {
-      console.error("Bans listener error:", err);
-    });
-
-    onSnapshot(logsRef, (snapshot) => {
-      modLogs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      if (isLoggedIn) {
-        renderAuditPanel();
-      }
-    }, (err) => {
-      console.error("Mod logs listener error:", err);
-    });
-
-    function openPunishModal(type, author) {
-      if (!isLoggedIn) return;
-      pendingPunish = { type, author: author || "Аноним" };
-      punishMsg.textContent = "";
-      punishMsg.className = "msg";
-
-      const isBan = type === "ban";
-      const options = isBan ? BAN_OPTIONS : MUTE_OPTIONS;
-
-      punishTitle.textContent = isBan ? "Забанить на отправку видео" : "Замутить в комментариях";
-      punishDesc.textContent = isBan
-        ? `Пользователь «${pendingPunish.author}» не сможет отправлять видео до окончания срока.`
-        : `Пользователь «${pendingPunish.author}» не сможет писать комментарии до окончания срока.`;
-
-      punishDurationSelect.innerHTML = options
-        .map((opt) => `<option value="${opt.value}">${opt.label}</option>`)
-        .join("");
-
-      punishModal.classList.add("open");
-    }
-
-    closePunishBtn.addEventListener("click", () => {
-      punishModal.classList.remove("open");
-      pendingPunish = null;
-    });
-
-    punishModal.addEventListener("click", (e) => {
-      if (e.target === punishModal) {
-        punishModal.classList.remove("open");
-        pendingPunish = null;
-      }
-    });
-
-    punishForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isLoggedIn || !pendingPunish) return;
-
-      const { type, author } = pendingPunish;
-      const isBan = type === "ban";
-      const options = isBan ? BAN_OPTIONS : MUTE_OPTIONS;
-      const chosen = options.find((o) => o.value === punishDurationSelect.value) || options[0];
-      const untilMs = Date.now() + chosen.ms;
-
-      confirmPunishBtn.disabled = true;
-      punishMsg.textContent = "";
-      punishMsg.className = "msg";
-
-      try {
-        const prefix = isBan ? "video" : "mute";
-        const nickKey = `${prefix}:nick:${normalizeAuthorKey(author)}`;
-        await setDoc(doc(db, "moderation_bans", makeDocId("nick", nickKey)), {
-          key: nickKey,
-          type,
-          targetAuthor: author,
-          label: chosen.label,
-          untilMs,
-          updatedAt: serverTimestamp()
-        });
-
-        await recordModAction(
-          isBan ? "Выдан бан на видео" : "Выдан мут в комментариях",
-          `Пользователь: «${author}» — срок: ${chosen.label}`,
-          author
-        );
-
-        punishModal.classList.remove("open");
-        pendingPunish = null;
-      } catch (err) {
-        punishMsg.textContent = "Ошибка сохранения: " + err.message;
-        punishMsg.className = "msg error";
-      } finally {
-        confirmPunishBtn.disabled = false;
-      }
-    });
 
     videoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msgEl = document.getElementById("videoMsg");
-      const btn = document.getElementById("videoSubmitBtn");
-      msgEl.textContent = "";
-      msgEl.className = "msg";
-
-      const author = document.getElementById("videoAuthor").value.trim().slice(0, 40) || "Аноним";
-      const title = document.getElementById("videoTitle").value.trim().slice(0, 140);
-      const rawLink = document.getElementById("videoLink").value.trim().slice(0, 200);
-      const desc = document.getElementById("videoDesc").value.trim().slice(0, 600);
-
-      const banInfo = getActivePunishment("ban", author);
-      if (banInfo) {
-        const rem = formatRemaining(banInfo.untilMs);
-        msgEl.textContent = `Вам запрещено отправлять видео${rem ? ` (осталось примерно ${rem})` : ""}.`;
-        msgEl.className = "msg error";
-        return;
-      }
-
-      const waitSec = checkCooldown(lastEntryAt, ENTRY_COOLDOWN_SEC);
-      if (waitSec > 0) {
-        msgEl.textContent = `Антиспам: подождите ${waitSec} сек. перед следующей отправкой.`;
-        msgEl.className = "msg error";
-        return;
-      }
-
-      if (!title || !rawLink) {
-        msgEl.textContent = "Укажите название и ссылку на видео YouTube.";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      if (hasRepeatedCharSpam(title) || hasRepeatedCharSpam(desc)) {
-        msgEl.textContent = "Обнаружен повтор символов — уберите спам.";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      const yt = parseYouTubeUrl(rawLink);
-      if (!yt) {
-        msgEl.textContent = "Принимаются только настоящие ссылки на YouTube (youtube.com или youtu.be).";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      const dupVideo = findRecentVideoDuplicate(yt.videoId);
-      if (dupVideo) {
-        msgEl.textContent = "Это видео уже есть в предложке (повторно можно отправить через 24 часа).";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      const fp = `video:${yt.videoId}:${title.toLowerCase()}`;
-      if (fp === lastEntryFingerprint) {
-        msgEl.textContent = "Это видео уже было отправлено вами только что.";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      btn.disabled = true;
-      try {
-        await addDoc(videosRef, {
-          author,
-          authorClientId: clientId,
-          isAdminAuthor: isLoggedIn,
-          title,
-          link: yt.cleanUrl,
-          desc,
-          likes: 0,
-          watched: false,
-          watchedOrder: null,
-          createdAt: serverTimestamp()
-        });
-        lastEntryAt = Date.now();
-        lastEntryFingerprint = fp;
-        videoForm.reset();
-        syncStaticCounters();
-        updateVideoPreview();
-        videoForm.classList.remove("open");
-        msgEl.textContent = "Видео добавлено!";
-        msgEl.className = "msg ok";
-
-        void sendDiscordNotification({
-          eventType: "video",
-          author,
-          title,
-          link: yt.cleanUrl,
-          desc
-        });
-      } catch (err) {
-        msgEl.textContent = "Ссылка отклонена правилами безопасности или произошла ошибка: " + err.message;
-        msgEl.className = "msg error";
-      } finally {
-        btn.disabled = false;
-      }
+      const yt = parseYouTubeUrl(document.getElementById("videoLink").value.trim());
+      if (!yt) return;
+      const author = document.getElementById("videoAuthor").value.trim() || "Аноним";
+      const title = document.getElementById("videoTitle").value.trim();
+      const desc = document.getElementById("videoDesc").value.trim();
+      await addDoc(videosRef, { author, authorClientId: clientId, isAdminAuthor: isLoggedIn, title, link: yt.cleanUrl, desc, likes: 0, watched: false, createdAt: serverTimestamp() });
+      videoForm.reset(); videoForm.classList.remove("open");
+      void sendDiscordNotification({ eventType: "video", author, title, link: yt.cleanUrl, desc });
     });
 
     postForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("postMsg");
-      const btn = document.getElementById("postSubmitBtn");
-      msgEl.textContent = "";
-      msgEl.className = "msg";
+      const author = document.getElementById("postAuthor").value.trim() || "Аноним";
+      const title = document.getElementById("postTitle").value.trim();
+      const text = document.getElementById("postText").value.trim();
+      const photoUrlInput = document.getElementById("postPhoto").value.trim();
+      const linkInput = document.getElementById("postLink").value.trim();
+      const photoFinal = uploadedPhotoDataUrl || (validateSafeHttpsUrl(photoUrlInput).ok ? validateSafeHttpsUrl(photoUrlInput).cleanUrl : "");
+      const linkFinal = validateSafeHttpsUrl(linkInput).ok ? validateSafeHttpsUrl(linkInput).cleanUrl : "";
 
-      const waitSec = checkCooldown(lastEntryAt, ENTRY_COOLDOWN_SEC);
-      if (waitSec > 0) {
-        msgEl.textContent = `Антиспам: подождите ${waitSec} сек. перед публикацией следующего поста.`;
-        msgEl.className = "msg error";
-        return;
-      }
+      // При подключении Firebase Storage загрузи uploadedVideoFile и запиши downloadURL в videoUrl.
+      const refDoc = await addDoc(postsRef, {
+        author, authorClientId: clientId, isAdminAuthor: isLoggedIn,
+        title, text, photoUrl: photoFinal, link: linkFinal,
+        videoUrl: "", videoDurationSec: uploadedVideoFile ? Math.round(uploadedVideoDurationSec) : 0,
+        likes: 0, createdAt: serverTimestamp()
+      });
 
-      const author = postAuthorInput.value.trim().slice(0, 40) || "Аноним";
-      const title = postTitleInput.value.trim().slice(0, 140);
-      const text = postTextInput.value.trim().slice(0, 1200);
-      const rawPhotoUrl = postPhotoInput.value.trim().slice(0, 400);
-      const rawLink = postLinkInput.value.trim().slice(0, 300);
-
-      const postCheck = validatePostText(text);
-      if (!postCheck.ok) {
-        msgEl.textContent = postCheck.reason;
-        msgEl.className = "msg error";
-        return;
-      }
-
-      if (hasRepeatedCharSpam(title) || hasRepeatedCharSpam(text)) {
-        msgEl.textContent = "Обнаружен повтор символов — уберите спам.";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      let finalPhotoValue = "";
-      if (uploadedPhotoDataUrl) {
-        const filePhotoCheck = validateStoredPhotoValue(uploadedPhotoDataUrl);
-        if (!filePhotoCheck.ok) {
-          msgEl.textContent = filePhotoCheck.reason;
-          msgEl.className = "msg error";
-          return;
-        }
-        finalPhotoValue = filePhotoCheck.src;
-      } else if (rawPhotoUrl) {
-        const photoCheck = validateSafeHttpsUrl(rawPhotoUrl, "Фото");
-        if (!photoCheck.ok) {
-          msgEl.textContent = photoCheck.reason;
-          msgEl.className = "msg error";
-          return;
-        }
-        finalPhotoValue = photoCheck.cleanUrl;
-      }
-
-      const linkCheck = validatePostLink(rawLink);
-      if (!linkCheck.ok) {
-        msgEl.textContent = linkCheck.reason;
-        msgEl.className = "msg error";
-        return;
-      }
-
-      const photoFp = finalPhotoValue.startsWith("data:")
-        ? `file:${finalPhotoValue.length}:${finalPhotoValue.slice(-24)}`
-        : finalPhotoValue;
-      const fp = `post:${text.toLowerCase()}:${photoFp}:${linkCheck.cleanUrl}`;
-      if (fp === lastEntryFingerprint) {
-        msgEl.textContent = "Такой пост уже был опубликован только что.";
-        msgEl.className = "msg error";
-        return;
-      }
-
-      btn.disabled = true;
-      try {
-        await addDoc(postsRef, {
-          author,
-          authorClientId: clientId,
-          isAdminAuthor: isLoggedIn,
-          title,
-          text,
-          photoUrl: finalPhotoValue,
-          link: linkCheck.cleanUrl,
-          likes: 0,
-          createdAt: serverTimestamp()
-        });
-        lastEntryAt = Date.now();
-        lastEntryFingerprint = fp;
-        postForm.reset();
-        clearUploadedPhoto();
-        syncStaticCounters();
-        postForm.classList.remove("open");
+      if (uploadedVideoObjectUrl) {
+        sessionPostVideos.set(refDoc.id, uploadedVideoObjectUrl);
+        msgEl.textContent = "Пост опубликован! Видео доступно в плеере текущей сессии (для постоянного хранения подключите Firebase Storage).";
+      } else {
         msgEl.textContent = "Пост опубликован!";
-        msgEl.className = "msg ok";
-
-        void sendDiscordNotification({
-          eventType: "post",
-          author,
-          title,
-          text,
-          link: linkCheck.cleanUrl,
-          hasPhoto: Boolean(finalPhotoValue)
-        });
-      } catch (err) {
-        msgEl.textContent = "Ошибка публикации: " + err.message;
-        msgEl.className = "msg error";
-      } finally {
-        btn.disabled = false;
       }
+      msgEl.className = "msg ok";
+      uploadedPhotoDataUrl = ""; uploadedVideoFile = null; uploadedVideoObjectUrl = ""; uploadedVideoDurationSec = 0;
+      postPhotoClearBtn.classList.remove("visible"); postVideoClearBtn.classList.remove("visible");
+      postLivePreviewBox.classList.remove("visible");
+      postForm.reset(); postForm.classList.remove("open");
+      renderFeed();
+      void sendDiscordNotification({ eventType: "post", author, title, text, link: linkFinal });
     });
 
     feedEl.addEventListener("click", async (e) => {
-      const expandBtn = e.target.closest("[data-toggle-post-expand]");
-      if (expandBtn) {
-        const postId = expandBtn.getAttribute("data-toggle-post-expand");
-        const bodyEl = document.querySelector(`[data-post-body="${postId}"]`);
-        const postItem = allPosts.find((p) => p.id === postId);
-        const hasPhoto = Boolean(postItem?.photoUrl);
-
-        if (expandedPosts.has(postId)) {
-          expandedPosts.delete(postId);
-          bodyEl?.classList.add("is-collapsed");
-          expandBtn.setAttribute("aria-expanded", "false");
-          expandBtn.innerHTML = `<span>▼ Показать полностью</span>${hasPhoto ? `<span class="post-expand-hint">(есть фото)</span>` : ""}`;
-        } else {
-          expandedPosts.add(postId);
-          bodyEl?.classList.remove("is-collapsed");
-          expandBtn.setAttribute("aria-expanded", "true");
-          expandBtn.innerHTML = `<span>▲ Свернуть</span>`;
-        }
+      const exp = e.target.closest("[data-toggle-post-expand]");
+      if (exp) { const id = exp.dataset.togglePostExpand; expandedPosts.has(id) ? expandedPosts.delete(id) : expandedPosts.add(id); renderFeed(); return; }
+      const tog = e.target.closest("[data-toggle-comments]");
+      if (tog) { document.querySelector(`[data-comments-panel="${tog.dataset.toggleComments}"]`)?.classList.toggle("open"); return; }
+      const like = e.target.closest("[data-like-id]");
+      if (like) {
+        const id = like.dataset.likeId, col = like.dataset.likeCollection;
+        const key = col === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
+        const arr = JSON.parse(localStorage.getItem(key) || "[]");
+        const exists = arr.includes(id);
+        localStorage.setItem(key, JSON.stringify(exists ? arr.filter((x) => x !== id) : [...arr, id]));
+        await updateDoc(doc(db, col, id), { likes: increment(exists ? -1 : 1) });
         return;
       }
-
-      const watchBtn = e.target.closest("[data-toggle-watched]");
-      if (watchBtn && isLoggedIn) {
-        const id = watchBtn.getAttribute("data-toggle-watched");
-        const target = allVideos.find((v) => v.id === id);
-        const nextWatched = !Boolean(target?.watched);
-        const nextWatchedOrder = nextWatched
-          ? (Number.isInteger(Number(target?.watchedOrder)) && Number(target?.watchedOrder) > 0
-              ? Number(target.watchedOrder)
-              : getNextWatchedNumber(id))
-          : null;
-
-        watchBtn.disabled = true;
-        try {
-          await updateDoc(doc(db, "youtube_ideas", id), {
-            watched: nextWatched,
-            watchedOrder: nextWatchedOrder
-          });
-          await recordModAction(
-            nextWatched ? `Отмечено просмотренным #${nextWatchedOrder}` : "Снята отметка просмотра",
-            `Видео: «${target?.title || id}»${nextWatched ? ` (№${nextWatchedOrder})` : ""}`,
-            id
-          );
-        } catch (err) {
-          alert("Ошибка обновления статуса: " + err.message);
-        } finally {
-          watchBtn.disabled = false;
-        }
+      const watch = e.target.closest("[data-toggle-watched]");
+      if (watch && isLoggedIn) {
+        const id = watch.dataset.toggleWatched;
+        const cur = allVideos.find((v) => v.id === id);
+        await updateDoc(doc(db, "youtube_ideas", id), { watched: !cur?.watched });
         return;
       }
-
-      const punishBtn = e.target.closest("[data-open-punish]");
-      if (punishBtn && isLoggedIn) {
-        const type = punishBtn.getAttribute("data-open-punish");
-        const author = punishBtn.getAttribute("data-punish-author") || "Аноним";
-        openPunishModal(type, author);
-        return;
-      }
-
-      const toggleBtn = e.target.closest("[data-toggle-comments]");
-      if (toggleBtn) {
-        const key = toggleBtn.getAttribute("data-toggle-comments");
-        const panel = document.querySelector(`[data-comments-panel="${key}"]`);
-        if (openComments.has(key)) {
-          openComments.delete(key);
-          toggleBtn.classList.remove("open");
-          panel?.classList.remove("open");
-        } else {
-          openComments.add(key);
-          toggleBtn.classList.add("open");
-          panel?.classList.add("open");
-          panel?.querySelector('input[name="text"]')?.focus();
-        }
-        return;
-      }
-
-      const likeBtn = e.target.closest("[data-like-id]");
-      if (likeBtn) {
-        if (Date.now() - lastLikeAt < LIKE_COOLDOWN_MS) return;
-        lastLikeAt = Date.now();
-
-        const id = likeBtn.getAttribute("data-like-id");
-        const colName = likeBtn.getAttribute("data-like-collection");
-        const storageKey = colName === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
-        const likedIds = getLiked(storageKey);
-        const alreadyLiked = likedIds.includes(id);
-        const delta = alreadyLiked ? -1 : 1;
-
-        const nextLiked = alreadyLiked
-          ? likedIds.filter((x) => x !== id)
-          : [...likedIds, id];
-        saveLiked(storageKey, nextLiked);
-
-        likeBtn.classList.remove("pop");
-        void likeBtn.offsetWidth;
-        likeBtn.classList.add("pop");
-
-        try {
-          await updateDoc(doc(db, colName, id), {
-            likes: increment(delta)
-          });
-        } catch (err) {
-          console.error(err);
-        }
-        return;
-      }
-
-      const delBtn = e.target.closest("[data-del-id]");
-      if (delBtn) {
-        const id = delBtn.getAttribute("data-del-id");
-        const colName = delBtn.getAttribute("data-del-collection");
-        const list = colName === "youtube_posts" ? allPosts : allVideos;
-        const target = list.find((item) => item.id === id);
-        if (!isLoggedIn && !canDeleteOwnItem(target)) return;
-        try {
-          await deleteDoc(doc(db, colName, id));
-          if (isLoggedIn) {
-            const label = colName === "youtube_posts"
-              ? `Пост: «${(target?.title || target?.text || id).slice(0, 80)}»`
-              : `Видео: «${target?.title || id}»`;
-            await recordModAction(
-              colName === "youtube_posts" ? "Удалён пост" : "Удалено видео",
-              `${label} (автор: ${target?.author || "Аноним"})`,
-              id
-            );
-          }
-        } catch (err) {
-          alert("Ошибка удаления: " + err.message);
-        }
-        return;
-      }
-
-      const delCommentBtn = e.target.closest("[data-del-comment-id]");
-      if (delCommentBtn && isLoggedIn) {
-        const colName = delCommentBtn.getAttribute("data-del-comment-col");
-        const itemId = delCommentBtn.getAttribute("data-del-comment-item");
-        const commentId = delCommentBtn.getAttribute("data-del-comment-id");
-        const list = commentsCache.get(`${colName}:${itemId}`) || [];
-        const target = list.find((c) => c.id === commentId);
-        try {
-          await deleteDoc(doc(db, colName, itemId, "comments", commentId));
-          await recordModAction(
-            "Удалён комментарий",
-            `Автор: ${target?.author || "Аноним"} — «${(target?.text || "").slice(0, 90)}»`,
-            `${colName}/${itemId}`
-          );
-        } catch (err) {
-          alert("Ошибка удаления комментария: " + err.message);
-        }
+      const del = e.target.closest("[data-del-id]");
+      if (del) {
+        const id = del.dataset.delId, col = del.dataset.delCollection;
+        const item = (col === "youtube_posts" ? allPosts : allVideos).find((x) => x.id === id);
+        if (!isLoggedIn && item?.authorClientId !== clientId) return;
+        await deleteDoc(doc(db, col, id));
+        await recordModAction("Удаление", id, col);
       }
     });
 
@@ -4366,165 +1536,44 @@
       const form = e.target.closest("[data-comment-form]");
       if (!form) return;
       e.preventDefault();
-
-      const key = form.getAttribute("data-comment-form");
-      const colName = form.getAttribute("data-col");
-      const itemId = form.getAttribute("data-item-id");
-      const statusEl = document.querySelector(`[data-comment-status="${key}"]`);
-      const counterEl = document.querySelector(`[data-comment-counter="${key}"]`);
-      const sendBtn = form.querySelector(".comment-send-btn");
-
-      const authorInput = form.querySelector('input[name="author"]');
-      const textInput = form.querySelector('input[name="text"]');
-
-      const author = (authorInput?.value || "").trim().slice(0, 40) || "Аноним";
-      const text = (textInput?.value || "").trim().slice(0, 500);
-
-      if (statusEl) {
-        statusEl.textContent = "";
-        statusEl.className = "comment-status";
-      }
-
-      const muteInfo = getActivePunishment("mute", author);
-      if (muteInfo) {
-        const rem = formatRemaining(muteInfo.untilMs);
-        if (statusEl) {
-          statusEl.textContent = `Вы замучены в комментариях${rem ? ` (осталось примерно ${rem})` : ""}.`;
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      const waitSec = checkCooldown(lastCommentAt, COMMENT_COOLDOWN_SEC);
-      if (waitSec > 0) {
-        if (statusEl) {
-          statusEl.textContent = `Подождите ${waitSec} сек. перед следующим комментарием.`;
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      const commentCheck = validateCommentText(text);
-      if (!commentCheck.ok) {
-        if (statusEl) {
-          statusEl.textContent = commentCheck.reason;
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      if (hasForbiddenCommentLink(text)) {
-        if (statusEl) {
-          statusEl.textContent = "Ссылки в комментариях запрещены (антиспам).";
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      if (hasRepeatedCharSpam(text)) {
-        if (statusEl) {
-          statusEl.textContent = "Слишком много повторяющихся символов подряд.";
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      const fp = `${key}:${text.toLowerCase()}`;
-      if (fp === lastCommentFingerprint) {
-        if (statusEl) {
-          statusEl.textContent = "Вы уже отправили такой же комментарий.";
-          statusEl.className = "comment-status error";
-        }
-        return;
-      }
-
-      if (sendBtn) sendBtn.disabled = true;
-      try {
-        await addDoc(collection(db, colName, itemId, "comments"), {
-          author,
-          isAdminAuthor: isLoggedIn,
-          text,
-          createdAt: serverTimestamp()
-        });
-        lastCommentAt = Date.now();
-        lastCommentFingerprint = fp;
-        if (textInput) {
-          textInput.value = "";
-          updateCounterElement(counterEl, 0, Number(textInput.getAttribute("maxlength")) || 500);
-        }
-
-        const isPost = colName === "youtube_posts";
-        const parentItem = (isPost ? allPosts : allVideos).find((entry) => entry.id === itemId);
-        const parentTitle = parentItem?.title
-          ? parentItem.title
-          : (parentItem?.text || parentItem?.desc || "").slice(0, 90);
-
-        void sendDiscordNotification({
-          eventType: "comment",
-          targetType: isPost ? "post" : "video",
-          targetTitle: parentTitle || (isPost ? "Пост без заголовка" : "Видео без названия"),
-          author,
-          text
-        });
-      } catch (err) {
-        if (statusEl) {
-          statusEl.textContent = "Не удалось отправить комментарий: " + err.message;
-          statusEl.className = "comment-status error";
-        }
-      } finally {
-        if (sendBtn) sendBtn.disabled = false;
-      }
+      const text = form.querySelector('input[name="text"]').value.trim();
+      if (!text || /(https?:\/\/|www\.|<script|<html)/i.test(text)) return;
+      const author = form.querySelector('input[name="author"]').value.trim() || "Аноним";
+      await addDoc(collection(db, form.dataset.col, form.dataset.itemId, "comments"), { author, text, createdAt: serverTimestamp() });
+      form.querySelector('input[name="text"]').value = "";
     });
 
-    sortLikesBtn.addEventListener("click", () => {
-      sortMode = "likes";
-      saveViewState(activeSection, sortMode);
-      syncSortButtons();
-      renderFeed();
-    });
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderFeed(); });
+    document.getElementById("sortLikesBtn").addEventListener("click", () => { sortMode = "likes"; renderFeed(); });
+    document.getElementById("sortNewBtn").addEventListener("click", () => { sortMode = "new"; renderFeed(); });
+    document.getElementById("filterUnwatchedBtn").addEventListener("click", () => { onlyUnwatched = !onlyUnwatched; renderFeed(); });
 
-    sortNewBtn.addEventListener("click", () => {
-      sortMode = "new";
-      saveViewState(activeSection, sortMode);
-      syncSortButtons();
-      renderFeed();
-    });
+    onSnapshot(videosRef, (s) => { allVideos = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeSection === "videos") renderFeed(); });
+    onSnapshot(postsRef, (s) => { allPosts = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeSection === "posts") renderFeed(); });
+    onSnapshot(bansRef, (s) => { rawPunishments = s.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("modPanelCount").textContent = `Активных ограничений: ${rawPunishments.length}`; });
+    onSnapshot(logsRef, (s) => { modLogs = s.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("auditCount").textContent = `Записей: ${modLogs.length}`; });
 
-    adminToggleBtn.addEventListener("click", async () => {
-      if (isLoggedIn) {
-        await signOut(auth);
-        return;
-      }
-      authMsg.textContent = "";
-      authForm.reset();
-      authModal.classList.add("open");
+    const authModal = document.getElementById("authModal");
+    document.getElementById("adminToggleBtn").addEventListener("click", async () => {
+      if (isLoggedIn) await signOut(auth);
+      else authModal.classList.add("open");
     });
-
-    closeModalBtn.addEventListener("click", () => {
-      authModal.classList.remove("open");
-    });
-
-    authModal.addEventListener("click", (e) => {
-      if (e.target === authModal) {
-        authModal.classList.remove("open");
-      }
-    });
-
-    authForm.addEventListener("submit", async (e) => {
+    document.getElementById("closeModalBtn").addEventListener("click", () => authModal.classList.remove("open"));
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      authMsg.textContent = "";
-      authMsg.className = "msg";
-
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPass").value;
-
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
         authModal.classList.remove("open");
-      } catch (err) {
-        authMsg.textContent = "Ошибка входа: проверьте email и пароль.";
-        authMsg.className = "msg error";
+      } catch {
+        document.getElementById("authMsg").textContent = "Ошибка входа.";
       }
+    });
+    onAuthStateChanged(auth, (u) => {
+      isLoggedIn = Boolean(u);
+      currentAdminEmail = u?.email || "";
+      document.body.classList.toggle("admin-mode", isLoggedIn);
+      document.getElementById("adminToggleBtn").textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
+      renderFeed();
     });
   </script>
 </body>
