@@ -1051,7 +1051,7 @@
     });
 
     function parseYouTubeUrl(url = "") {
-      if (!url || /[@\\\s<>"]/.test(url)) return null;
+      if (!url || /[@\\s<>"]/.test(url)) return null;
       try {
         const u = new URL(url.trim());
         if (u.protocol !== "https:") return null;
@@ -1291,7 +1291,15 @@
 
     async function recordModAction(action, details, target = "") {
       if (!isLoggedIn) return;
-      try { await addDoc(logsRef, { action, details, target, adminEmail: currentAdminEmail, createdAt: serverTimestamp() }); } catch {}
+      try {
+        await addDoc(logsRef, {
+          action,
+          details: String(details || "").slice(0, 300),
+          target: String(target || "").slice(0, 120),
+          adminEmail: currentAdminEmail,
+          createdAt: serverTimestamp()
+        });
+      } catch {}
     }
 
     function renderPunishments() {
@@ -1328,16 +1336,27 @@
         const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
         return tb - ta;
       });
-      listEl.innerHTML = sorted.map((log) => `
-        <div class="audit-row">
-          <div>
-            <span class="audit-action-badge">${escapeHtml(log.action || "Действие")}</span>
-            <span class="punish-meta">${escapeHtml(log.target || "")}</span>
-            <div class="audit-detail">${escapeHtml(log.details || "")}</div>
-            <div class="audit-meta">${escapeHtml(log.adminEmail || "")} • ${escapeHtml(formatTimestamp(log.createdAt))}</div>
+      listEl.innerHTML = sorted.map((log) => {
+        const raw = String(log.details || "");
+        const photoHttpsMatch = raw.match(/photo:(https:\/\/[^\s|\]]+)/);
+        const hasAttachedPhoto = /photo:attached/.test(raw);
+        const cleanDetails = raw.replace(/\s*\[[^\]]*\]\s*$/, "").trim() || raw;
+        const mediaHtml = photoHttpsMatch
+          ? `<div class="post-photo-frame" style="margin-top:8px;"><img class="post-photo-img" style="max-height:140px;" src="${escapeHtml(photoHttpsMatch[1])}" alt="Фото из удалённого поста" onerror="this.closest('.post-photo-frame').remove()" /></div>`
+          : (hasAttachedPhoto ? `<div class="audit-meta">🖼️ К посту было прикреплено фото (в лог не сохраняется)</div>` : "");
+        return `
+          <div class="audit-row">
+            <div style="flex:1;min-width:0;">
+              <span class="audit-action-badge">${escapeHtml(log.action || "Действие")}</span>
+              <span class="punish-meta">${escapeHtml(log.target || "")}</span>
+              <div class="audit-detail">${escapeHtml(cleanDetails)}</div>
+              ${mediaHtml}
+              <div class="audit-meta">${escapeHtml(log.adminEmail || "")} • ${escapeHtml(formatTimestamp(log.createdAt))}</div>
+            </div>
+            <button class="comment-del-btn" type="button" data-del-log-id="${escapeHtml(log.id)}" title="Удалить запись из журнала">×</button>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function subscribeAdminLogs() {
@@ -1558,9 +1577,25 @@
       }
       const del = e.target.closest("[data-del-id]");
       if (del && isLoggedIn) {
-        const id = del.dataset.delId, col = del.dataset.delCollection;
+        const id = del.dataset.delId;
+        const col = del.dataset.delCollection;
+        const sourceList = col === "youtube_posts" ? allPosts : allVideos;
+        const item = sourceList.find((x) => x.id === id);
+
+        const author = (item?.author || "Аноним").slice(0, 35);
+        const title = (item?.title || "").trim();
+        const body = (item?.text || item?.desc || "").trim().replace(/\s+/g, " ");
+        const mediaFlags = [
+          item?.photoUrl ? (item.photoUrl.startsWith("https://") ? `photo:${item.photoUrl}` : "photo:attached") : "",
+          item?.videoDurationSec ? `video:${item.videoDurationSec}s` : "",
+          item?.link ? `yt:${item.link}` : ""
+        ].filter(Boolean).join(" | ");
+
+        const textPart = [title, body].filter(Boolean).join(" — ");
+        const details = `${author}: ${textPart}${mediaFlags ? ` [${mediaFlags}]` : ""}`.slice(0, 300) || id;
+
         await deleteDoc(doc(db, col, id));
-        await recordModAction("Удаление", id, col);
+        await recordModAction("Удаление", details, col);
         return;
       }
       const delComment = e.target.closest("[data-del-comment-id]");
@@ -1568,6 +1603,16 @@
         const { delCommentCol, delCommentItem, delCommentId } = delComment.dataset;
         await deleteDoc(doc(db, delCommentCol, delCommentItem, "comments", delCommentId));
         await recordModAction("Удаление комментария", delCommentId, `${delCommentCol}/${delCommentItem}`);
+      }
+    });
+
+    document.getElementById("auditList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-del-log-id]");
+      if (!btn || !isLoggedIn) return;
+      try {
+        await deleteDoc(doc(db, "moderation_logs", btn.dataset.delLogId));
+      } catch (err) {
+        console.error("delete log error:", err);
       }
     });
 
