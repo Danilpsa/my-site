@@ -125,26 +125,6 @@
 
     body.admin-mode .admin-header-badge { display: inline-flex; }
 
-    .admin-badge-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #fef08a;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(234, 179, 8, 0.24));
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      vertical-align: middle;
-      margin-left: 5px;
-    }
-
-    .admin-author-highlight {
-      color: #f3e8ff;
-      text-shadow: 0 0 12px rgba(192, 132, 252, 0.35);
-    }
-
     h1 { font-size: 1.9rem; color: #e4d6ff; letter-spacing: -0.02em; }
     .subtitle { color: #a89ec9; font-size: 0.95rem; margin-top: 4px; }
 
@@ -299,7 +279,6 @@
     .settings-section { padding: 14px 0; border-bottom: 1px solid rgba(139, 92, 246, 0.18); }
     .settings-section:last-of-type { border-bottom: none; }
     .settings-label { display: block; font-size: 0.95rem; font-weight: 700; color: #e9d5ff; margin-bottom: 8px; }
-    .settings-sub { font-size: 0.82rem; color: #9e93c4; margin-bottom: 10px; }
 
     .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 12px; }
 
@@ -318,7 +297,6 @@
       text-align: left;
     }
 
-    .palette-btn.active { border-color: #c084fc; background: rgba(126, 34, 206, 0.28); box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.25); }
     .swatch-dot { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; }
 
     .custom-colors-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
@@ -403,39 +381,9 @@
 
     .audit-detail { font-size: 0.88rem; color: #e2e8f0; margin-top: 4px; line-height: 1.38; word-break: break-word; }
     .audit-meta { font-size: 0.78rem; color: #94a3b8; margin-top: 3px; }
-    .punish-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.9rem; }
-    .punish-badge { padding: 3px 9px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; }
-    .punish-badge.ban { background: rgba(220, 38, 38, 0.22); border: 1px solid rgba(248, 113, 113, 0.45); color: #fca5a5; }
-    .punish-badge.mute { background: rgba(217, 119, 6, 0.22); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; }
-    .punish-user { font-weight: 700; color: #f3e8ff; }
     .punish-meta { color: #9e93c4; font-size: 0.84rem; }
-
-    .monitor-post-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      color: #c4b5fd;
-      background: rgba(126, 34, 206, 0.25);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 6px;
-      padding: 2px 8px;
-      margin-bottom: 4px;
-    }
-
-    .monitor-text { font-size: var(--chat-font-size); color: #f5f2ff; margin-top: 3px; line-height: 1.4; word-break: break-word; }
-    .monitor-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-
-    .unpunish-btn {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #86efac;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
     .punish-empty { font-size: 0.88rem; color: #968cb8; padding: 4px 2px; }
+
     .composer-card { display: none; }
     .composer-card.open { display: block; animation: panelReveal 0.24s ease both; }
     .composer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -483,9 +431,6 @@
 
     .photo-clear-btn.visible { display: inline-block; }
     .photo-hint { font-size: 0.8rem; color: #9e93c4; }
-    .char-counter { align-self: flex-end; font-size: 0.76rem; color: #8d82b0; }
-    .char-counter.near { color: #fbbf24; }
-    .char-counter.limit { color: #f87171; font-weight: 600; }
 
     input, textarea, select {
       width: 100%;
@@ -520,7 +465,6 @@
     .preview-box.visible { display: flex; }
     .preview-box img { width: 168px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #1a1230; flex-shrink: 0; }
     .preview-caption { font-size: 0.86rem; color: #c4b5fd; }
-    .preview-caption.dup-warn { color: #fca5a5; font-weight: 600; }
 
     .post-live-preview {
       display: none;
@@ -548,9 +492,6 @@
       padding: 3px 10px;
       margin-bottom: 10px;
     }
-
-    .live-preview-status { font-size: 0.82rem; color: #c4b5fd; margin-top: 8px; }
-    .live-preview-status.dup-warn { color: #fca5a5; font-weight: 600; }
 
     .post-media-stack { margin: 6px 0 10px; display: flex; flex-direction: column; gap: 10px; }
 
@@ -656,7 +597,6 @@
     }
 
     .entry-shell.watched-card { opacity: 0.72; border-color: rgba(34, 197, 94, 0.28); }
-    body.admin-mode .evasion-suspicious { border-left: 3px solid #f59e0b !important; border-color: rgba(245, 158, 11, 0.48); background: rgba(42, 27, 16, 0.42); }
 
     .watched-badge {
       display: inline-block;
@@ -693,28 +633,22 @@
     .watch-btn { border: 1px solid rgba(74, 222, 128, 0.45); background: rgba(20, 83, 45, 0.28); color: #86efac; }
     .watch-btn.active { background: #16a34a; border-color: #4ade80; color: #fff; }
     .del-btn { border: 1px solid rgba(239, 68, 68, 0.45); background: rgba(127, 29, 29, 0.25); color: #fca5a5; }
-    .ban-btn { border: 1px solid rgba(245, 158, 11, 0.5); background: rgba(120, 53, 15, 0.28); color: #fcd34d; }
     body.admin-mode .mod-btn { display: inline-block; }
 
     .entry-footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(139, 92, 246, 0.16); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .leave-comment-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--chat-accent) 45%, transparent); background: color-mix(in srgb, var(--chat-accent) 18%, transparent); color: #e9d5ff; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
-    .leave-comment-btn.open { background: var(--chat-accent); color: #fff; }
 
     .comments-panel { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--chat-accent) 25%, transparent); }
     .comments-panel.open { display: block; animation: panelReveal 0.22s ease both; }
     .comments-list { display: flex; flex-direction: column; gap: var(--chat-gap); margin-bottom: 12px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
 
     .comment-item { background: rgba(15, 10, 27, 0.9); border: 1px solid color-mix(in srgb, var(--chat-accent) 28%, transparent); border-left: 3px solid var(--chat-accent); border-radius: 10px; padding: var(--chat-padding); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .comment-author { font-size: 0.82rem; font-weight: 700; color: #e9d5ff; }
-    .comment-time { font-size: 0.76rem; color: #7d739e; margin-left: 6px; }
     .comment-text { font-size: var(--chat-font-size); color: #ebe6fa; margin-top: 3px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
 
     .comment-mod-actions { display: none; gap: 6px; flex-shrink: 0; }
     body.admin-mode .comment-mod-actions { display: flex; }
-    .comment-mute-btn { background: rgba(120, 53, 15, 0.32); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; border-radius: 6px; padding: 2px 8px; font-size: 0.76rem; cursor: pointer; }
     .comment-del-btn { background: rgba(127, 29, 29, 0.28); border: 1px solid rgba(239, 68, 68, 0.45); color: #fca5a5; border-radius: 6px; padding: 2px 7px; font-size: 0.76rem; cursor: pointer; }
 
-    .comment-form-wrap { display: flex; flex-direction: column; gap: 4px; }
     .comment-form { display: grid; grid-template-columns: 185px 1fr auto; gap: 8px; align-items: center; }
     .comment-form input { padding: 10px 12px; font-size: var(--chat-font-size); }
     .comment-send-btn { padding: 10px 16px; border-radius: 10px; border: none; background: linear-gradient(135deg, #7e22ce, var(--chat-accent)); color: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
@@ -726,13 +660,10 @@
     .modal-backdrop.open { display: flex; animation: backdropFade 0.18s ease both; }
     .modal { width: 100%; max-width: 390px; background: #171226; border: 1px solid rgba(168, 85, 247, 0.4); border-radius: 16px; padding: 22px; animation: modalPop 0.2s ease both; }
     .modal h2 { font-size: 1.2rem; color: #e9d5ff; margin-bottom: 10px; }
-    .modal-desc { font-size: 0.88rem; color: #b5accf; margin-bottom: 12px; line-height: 1.4; }
-    .modal label { display: block; font-size: 0.82rem; color: #c4b5fd; margin-bottom: 6px; }
-    .modal input, .modal select { margin-bottom: 12px; }
+    .modal input { margin-bottom: 12px; }
     .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
     .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; }
     .btn-primary { background: #9333ea; color: #fff; }
-    .btn-warn { background: #d97706; color: #fff; }
     .btn-secondary { background: #271e3d; color: #cfc6ea; }
 
     .msg { margin-top: 10px; font-size: 0.9rem; min-height: 20px; }
@@ -859,7 +790,7 @@
         </div>
         <div class="chat-opts-grid">
           <button type="button" class="tab-btn" data-chat-density="compact">Компактный</button>
-          <button type="button" class="tab-btn" data-chat-density="normal">Обычный</button>
+          <button type="button" class="tab-btn active" data-chat-density="normal">Обычный</button>
           <button type="button" class="tab-btn" data-chat-density="spacious">Просторный</button>
         </div>
         <div class="range-row">
@@ -929,7 +860,6 @@
         <div class="item-text" id="postLivePreviewText"></div>
         <div class="post-media-stack" id="postLivePreviewMedia"></div>
         <div class="item-meta" id="postLivePreviewMeta"></div>
-        <div class="live-preview-status" id="postLivePreviewStatus"></div>
       </div>
 
       <button class="submit-btn" id="postSubmitBtn" type="submit">Опубликовать пост</button>
@@ -967,28 +897,16 @@
     </form>
   </div>
 
-  <div class="modal-backdrop" id="punishModal">
-    <form class="modal" id="punishForm">
-      <h2 id="punishTitle">Выдать наказание</h2>
-      <p class="modal-desc" id="punishDesc"></p>
-      <label for="punishDuration">Срок:</label>
-      <select id="punishDuration"></select>
-      <div class="msg" id="punishMsg"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="closePunishBtn">Отмена</button>
-        <button type="submit" class="btn-warn" id="confirmPunishBtn">Применить</button>
-      </div>
-    </form>
-  </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, doc, setDoc, updateDoc, deleteDoc, increment, serverTimestamp
+      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const ADMIN_UID = "8kqylFkRyMUXdWDQiCLaBKw61hd2";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCnT1P9lctKLrSzD5REm_S5PNyypqD0vtI",
@@ -1003,8 +921,6 @@
     const DISCORD_NOTIFY_URL = "https://hub-discord-notify.danilzdanov38.workers.dev/";
     const MAX_VIDEO_SECONDS = 300;
     const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
-    const DUPLICATE_VIDEO_WINDOW_MS = 24 * 60 * 60 * 1000;
-    const MAX_POST_CODE_LENGTH = 350;
     const MAX_COMPRESSED_DATA_URL_LEN = 360000;
     const MAX_BG_DATA_URL_LEN = 550000;
 
@@ -1016,7 +932,6 @@
     const postsRef = collection(db, "youtube_posts");
     const bansRef = collection(db, "moderation_bans");
     const logsRef = collection(db, "moderation_logs");
-    const ADMIN_NICKS = new Set(["admin", "админ", "luntickq", "lyntickq", "danilpsa"]);
 
     const CLIENT_ID_KEY = "yt_hub_client_id_v1";
     const LIKED_VIDEOS_KEY = "yt_hub_liked_videos_v1";
@@ -1054,12 +969,11 @@
     let onlyUnwatched = false;
     let allVideos = [];
     let allPosts = [];
-    let activeBans = new Map();
     let rawPunishments = [];
     let modLogs = [];
     let isLoggedIn = false;
     let currentAdminEmail = "";
-    let pendingPunish = null;
+    let logsUnsub = null;
 
     let uploadedPhotoDataUrl = "";
     let uploadedVideoFile = null;
@@ -1067,9 +981,7 @@
     let uploadedVideoDurationSec = 0;
     const sessionPostVideos = new Map();
 
-    const openComments = new Set();
     const expandedPosts = new Set();
-    const commentsCache = new Map();
     const commentListeners = new Map();
 
     const feedEl = document.getElementById("feed");
@@ -1084,6 +996,12 @@
 
     function escapeHtml(str = "") {
       return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "только что";
+      const d = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+      return Number.isNaN(d.getTime()) ? "" : d.toLocaleString("ru-RU");
     }
 
     function applyCustomPrefs() {
@@ -1105,8 +1023,16 @@
         document.body.classList.remove("has-custom-bg");
         document.getElementById("bgClearBtn").classList.remove("visible");
       }
+      document.getElementById("customGlowColor").value = customPrefs.glowColor;
+      document.getElementById("customBaseColor").value = customPrefs.baseColor;
+      document.getElementById("chatAccentColor").value = customPrefs.chatAccent;
+      document.getElementById("bgDimRange").value = customPrefs.bgDimPercent;
+      document.getElementById("chatFontRange").value = customPrefs.chatFontPx;
       document.getElementById("bgDimValue").textContent = `${customPrefs.bgDimPercent}%`;
       document.getElementById("chatFontValue").textContent = `${customPrefs.chatFontPx}px`;
+      document.querySelectorAll("[data-chat-density]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.chatDensity === customPrefs.chatDensity);
+      });
     }
     applyCustomPrefs();
 
@@ -1115,6 +1041,7 @@
     const syncRules = () => {
       rulesBox.classList.toggle("collapsed", rulesCollapsed);
       document.getElementById("rulesToggleLabel").textContent = rulesCollapsed ? "Развернуть" : "Свернуть";
+      document.getElementById("rulesHeader").setAttribute("aria-expanded", String(!rulesCollapsed));
     };
     syncRules();
     document.getElementById("rulesHeader").addEventListener("click", () => {
@@ -1165,8 +1092,10 @@
             if (dataUrl.length > maxLen) return reject(new Error("Слишком тяжёлое фото."));
             resolve(dataUrl);
           };
+          img.onerror = () => reject(new Error("Не удалось прочитать изображение."));
           img.src = String(reader.result || "");
         };
+        reader.onerror = () => reject(new Error("Ошибка чтения файла."));
         reader.readAsDataURL(file);
       });
     }
@@ -1187,7 +1116,8 @@
       const text = document.getElementById("postText").value.trim();
       const author = document.getElementById("postAuthor").value.trim() || "Аноним";
       const photoUrl = document.getElementById("postPhoto").value.trim();
-      const imgSrc = uploadedPhotoDataUrl || (validateSafeHttpsUrl(photoUrl).ok ? validateSafeHttpsUrl(photoUrl).cleanUrl : "");
+      const photoCheck = validateSafeHttpsUrl(photoUrl);
+      const imgSrc = uploadedPhotoDataUrl || (photoCheck.ok ? photoCheck.cleanUrl : "");
 
       if (!title && !text && !imgSrc && !uploadedVideoObjectUrl) {
         postLivePreviewBox.classList.remove("visible");
@@ -1211,12 +1141,19 @@
     document.getElementById("postPhotoPickBtn").addEventListener("click", () => postPhotoFileInput.click());
     postPhotoFileInput.addEventListener("change", async () => {
       const f = postPhotoFileInput.files?.[0];
+      const msgEl = document.getElementById("postMsg");
+      msgEl.textContent = "";
       if (!f) return;
-      uploadedPhotoDataUrl = await compressImageFile(f);
-      document.getElementById("postPhoto").value = "";
-      document.getElementById("postPhotoFileLabel").textContent = `Фото: ${f.name}`;
-      postPhotoClearBtn.classList.add("visible");
-      updatePostPreview();
+      try {
+        uploadedPhotoDataUrl = await compressImageFile(f);
+        document.getElementById("postPhoto").value = "";
+        document.getElementById("postPhotoFileLabel").textContent = `Фото: ${f.name}`;
+        postPhotoClearBtn.classList.add("visible");
+        updatePostPreview();
+      } catch (err) {
+        msgEl.textContent = err.message;
+        msgEl.className = "msg error";
+      }
     });
     postPhotoClearBtn.addEventListener("click", () => {
       uploadedPhotoDataUrl = "";
@@ -1306,9 +1243,15 @@
     document.getElementById("bgImageFile").addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      customPrefs = { ...customPrefs, bgImageSrc: await compressImageFile(f, 1280, MAX_BG_DATA_URL_LEN), bgImageSourceType: "file" };
-      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
-      applyCustomPrefs();
+      try {
+        customPrefs = { ...customPrefs, bgImageSrc: await compressImageFile(f, 1280, MAX_BG_DATA_URL_LEN), bgImageSourceType: "file" };
+        localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+        applyCustomPrefs();
+      } catch (err) {
+        const m = document.getElementById("settingsMsg");
+        m.textContent = err.message;
+        m.className = "msg error";
+      }
     });
     document.getElementById("bgClearBtn").addEventListener("click", () => {
       customPrefs = { ...customPrefs, bgImageSrc: "", bgImageSourceType: "none" };
@@ -1351,12 +1294,72 @@
       try { await addDoc(logsRef, { action, details, target, adminEmail: currentAdminEmail, createdAt: serverTimestamp() }); } catch {}
     }
 
+    function renderPunishments() {
+      const listEl = document.getElementById("punishList");
+      const countEl = document.getElementById("modPanelCount");
+      if (!listEl || !countEl) return;
+      countEl.textContent = `Активных ограничений: ${rawPunishments.length}`;
+      if (!rawPunishments.length) {
+        listEl.innerHTML = `<div class="punish-empty">Активных банов и мутов нет.</div>`;
+        return;
+      }
+      listEl.innerHTML = rawPunishments.map((p) => `
+        <div class="punish-row">
+          <div>
+            <span class="audit-action-badge">${escapeHtml(p.type || "Ограничение")}</span>
+            <span class="punish-meta">${escapeHtml(p.target || p.id)}</span>
+            <div class="audit-detail">${escapeHtml(p.reason || "")}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAuditLogs() {
+      const listEl = document.getElementById("auditList");
+      const countEl = document.getElementById("auditCount");
+      if (!listEl || !countEl) return;
+      countEl.textContent = `Записей: ${modLogs.length}`;
+      if (!modLogs.length) {
+        listEl.innerHTML = `<div class="punish-empty">Записей пока нет.</div>`;
+        return;
+      }
+      const sorted = [...modLogs].sort((a, b) => {
+        const ta = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
+        const tb = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
+        return tb - ta;
+      });
+      listEl.innerHTML = sorted.map((log) => `
+        <div class="audit-row">
+          <div>
+            <span class="audit-action-badge">${escapeHtml(log.action || "Действие")}</span>
+            <span class="punish-meta">${escapeHtml(log.target || "")}</span>
+            <div class="audit-detail">${escapeHtml(log.details || "")}</div>
+            <div class="audit-meta">${escapeHtml(log.adminEmail || "")} • ${escapeHtml(formatTimestamp(log.createdAt))}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function subscribeAdminLogs() {
+      if (logsUnsub) { logsUnsub(); logsUnsub = null; }
+      if (!isLoggedIn) {
+        modLogs = [];
+        renderAuditLogs();
+        return;
+      }
+      logsUnsub = onSnapshot(logsRef, (s) => {
+        modLogs = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAuditLogs();
+      }, (err) => {
+        console.error("logs snapshot error:", err);
+      });
+    }
+
     function ensureCommentsSubscription(colName, itemId) {
       const key = `${colName}:${itemId}`;
       if (commentListeners.has(key)) return;
       const unsub = onSnapshot(collection(db, colName, itemId, "comments"), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        commentsCache.set(key, list);
         const listEl = document.querySelector(`[data-comments-list="${key}"]`);
         if (listEl) {
           listEl.innerHTML = list.length ? list.map((c) => `
@@ -1372,11 +1375,24 @@
       commentListeners.set(key, unsub);
     }
 
+    function sortItems(items) {
+      const copy = [...items];
+      if (sortMode === "new") {
+        return copy.sort((a, b) => (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0) - (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0));
+      }
+      return copy.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+    }
+
     function renderFeed() {
       const q = searchQuery.trim().toLowerCase();
+      document.getElementById("sortLikesBtn").classList.toggle("active", sortMode === "likes");
+      document.getElementById("sortNewBtn").classList.toggle("active", sortMode === "new");
+      document.getElementById("filterUnwatchedBtn").classList.toggle("active", onlyUnwatched);
+
       if (activeSection === "videos") {
         const liked = JSON.parse(localStorage.getItem(LIKED_VIDEOS_KEY) || "[]");
-        const list = allVideos.filter((v) => (!onlyUnwatched || !v.watched) && (!q || `${v.title} ${v.desc} ${v.author}`.toLowerCase().includes(q)));
+        const filtered = allVideos.filter((v) => (!onlyUnwatched || !v.watched) && (!q || `${v.title} ${v.desc} ${v.author}`.toLowerCase().includes(q)));
+        const list = sortItems(filtered);
         document.getElementById("countLabel").textContent = `Видео: ${list.length}`;
         feedEl.innerHTML = list.length ? list.map((item) => {
           const yt = parseYouTubeUrl(item.link);
@@ -1393,7 +1409,7 @@
                 <div class="item-actions">
                   <button class="like-btn ${liked.includes(item.id) ? "liked" : ""}" data-like-collection="youtube_ideas" data-like-id="${item.id}" type="button">♥ ${item.likes || 0}</button>
                   <button class="mod-btn watch-btn ${item.watched ? "active" : ""}" data-toggle-watched="${item.id}" type="button">${item.watched ? "✓ Просмотрено" : "Просмотрено"}</button>
-                  <button class="mod-btn del-btn ${item.authorClientId === clientId ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn del-btn ${isLoggedIn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_ideas:${item.id}" type="button">💬 Комментарии</button></div>
@@ -1404,6 +1420,7 @@
                   <input type="text" name="text" placeholder="Комментарий (без ссылок и кода)" maxlength="500" required />
                   <button class="comment-send-btn" type="submit">Отправить</button>
                 </form>
+                <div class="comment-status" data-comment-status="youtube_ideas:${item.id}"></div>
               </div>
             </article>
           `;
@@ -1411,7 +1428,8 @@
         list.forEach((i) => ensureCommentsSubscription("youtube_ideas", i.id));
       } else {
         const liked = JSON.parse(localStorage.getItem(LIKED_POSTS_KEY) || "[]");
-        const list = allPosts.filter((p) => !q || `${p.title} ${p.text} ${p.author}`.toLowerCase().includes(q));
+        const filtered = allPosts.filter((p) => !q || `${p.title} ${p.text} ${p.author}`.toLowerCase().includes(q));
+        const list = sortItems(filtered);
         document.getElementById("countLabel").textContent = `Постов: ${list.length}`;
         feedEl.innerHTML = list.length ? list.map((item) => {
           const videoSrc = item.videoUrl || sessionPostVideos.get(item.id) || "";
@@ -1435,7 +1453,7 @@
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${liked.includes(item.id) ? "liked" : ""}" data-like-collection="youtube_posts" data-like-id="${item.id}" type="button">♥ ${item.likes || 0}</button>
-                  <button class="mod-btn del-btn ${item.authorClientId === clientId ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
+                  <button class="mod-btn del-btn ${isLoggedIn ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
               <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_posts:${item.id}" type="button">💬 Комментарии</button></div>
@@ -1446,6 +1464,7 @@
                   <input type="text" name="text" placeholder="Комментарий (без ссылок и кода)" maxlength="500" required />
                   <button class="comment-send-btn" type="submit">Отправить</button>
                 </form>
+                <div class="comment-status" data-comment-status="youtube_posts:${item.id}"></div>
               </div>
             </article>
           `;
@@ -1456,38 +1475,53 @@
 
     videoForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const msgEl = document.getElementById("videoMsg");
+      msgEl.textContent = "";
       const yt = parseYouTubeUrl(document.getElementById("videoLink").value.trim());
-      if (!yt) return;
+      if (!yt) {
+        msgEl.textContent = "Введите корректную HTTPS-ссылку на YouTube.";
+        msgEl.className = "msg error";
+        return;
+      }
       const author = document.getElementById("videoAuthor").value.trim() || "Аноним";
       const title = document.getElementById("videoTitle").value.trim();
       const desc = document.getElementById("videoDesc").value.trim();
       await addDoc(videosRef, { author, authorClientId: clientId, isAdminAuthor: isLoggedIn, title, link: yt.cleanUrl, desc, likes: 0, watched: false, createdAt: serverTimestamp() });
       videoForm.reset(); videoForm.classList.remove("open");
+      msgEl.textContent = "Видео отправлено!";
+      msgEl.className = "msg ok";
       void sendDiscordNotification({ eventType: "video", author, title, link: yt.cleanUrl, desc });
     });
 
     postForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const msgEl = document.getElementById("postMsg");
+      msgEl.textContent = "";
       const author = document.getElementById("postAuthor").value.trim() || "Аноним";
       const title = document.getElementById("postTitle").value.trim();
       const text = document.getElementById("postText").value.trim();
       const photoUrlInput = document.getElementById("postPhoto").value.trim();
       const linkInput = document.getElementById("postLink").value.trim();
-      const photoFinal = uploadedPhotoDataUrl || (validateSafeHttpsUrl(photoUrlInput).ok ? validateSafeHttpsUrl(photoUrlInput).cleanUrl : "");
-      const linkFinal = validateSafeHttpsUrl(linkInput).ok ? validateSafeHttpsUrl(linkInput).cleanUrl : "";
+      const photoCheck = validateSafeHttpsUrl(photoUrlInput);
+      const linkCheck = validateSafeHttpsUrl(linkInput);
+      if (!photoCheck.ok || !linkCheck.ok) {
+        msgEl.textContent = "Проверьте ссылки: допускаются только HTTPS-адреса.";
+        msgEl.className = "msg error";
+        return;
+      }
+      const photoFinal = uploadedPhotoDataUrl || photoCheck.cleanUrl;
+      const linkFinal = linkCheck.cleanUrl;
 
-      // При подключении Firebase Storage загрузи uploadedVideoFile и запиши downloadURL в videoUrl.
       const refDoc = await addDoc(postsRef, {
         author, authorClientId: clientId, isAdminAuthor: isLoggedIn,
         title, text, photoUrl: photoFinal, link: linkFinal,
-        videoUrl: "", videoDurationSec: uploadedVideoFile ? Math.round(uploadedVideoDurationSec) : 0,
+        videoDurationSec: uploadedVideoFile ? Math.round(uploadedVideoDurationSec) : 0,
         likes: 0, createdAt: serverTimestamp()
       });
 
       if (uploadedVideoObjectUrl) {
         sessionPostVideos.set(refDoc.id, uploadedVideoObjectUrl);
-        msgEl.textContent = "Пост опубликован! Видео доступно в плеере текущей сессии (для постоянного хранения подключите Firebase Storage).";
+        msgEl.textContent = "Пост опубликован! Видео доступно в плеере текущей сессии.";
       } else {
         msgEl.textContent = "Пост опубликован!";
       }
@@ -1523,12 +1557,17 @@
         return;
       }
       const del = e.target.closest("[data-del-id]");
-      if (del) {
+      if (del && isLoggedIn) {
         const id = del.dataset.delId, col = del.dataset.delCollection;
-        const item = (col === "youtube_posts" ? allPosts : allVideos).find((x) => x.id === id);
-        if (!isLoggedIn && item?.authorClientId !== clientId) return;
         await deleteDoc(doc(db, col, id));
         await recordModAction("Удаление", id, col);
+        return;
+      }
+      const delComment = e.target.closest("[data-del-comment-id]");
+      if (delComment && isLoggedIn) {
+        const { delCommentCol, delCommentItem, delCommentId } = delComment.dataset;
+        await deleteDoc(doc(db, delCommentCol, delCommentItem, "comments", delCommentId));
+        await recordModAction("Удаление комментария", delCommentId, `${delCommentCol}/${delCommentItem}`);
       }
     });
 
@@ -1536,22 +1575,39 @@
       const form = e.target.closest("[data-comment-form]");
       if (!form) return;
       e.preventDefault();
+      const statusEl = document.querySelector(`[data-comment-status="${form.dataset.commentForm}"]`);
       const text = form.querySelector('input[name="text"]').value.trim();
-      if (!text || /(https?:\/\/|www\.|<script|<html)/i.test(text)) return;
+      if (!text || /(https?:\/\/|www\.|<script|<html)/i.test(text)) {
+        if (statusEl) { statusEl.textContent = "Ссылки и код в комментариях запрещены."; statusEl.className = "comment-status error"; }
+        return;
+      }
+      if (statusEl) statusEl.textContent = "";
       const author = form.querySelector('input[name="author"]').value.trim() || "Аноним";
       await addDoc(collection(db, form.dataset.col, form.dataset.itemId, "comments"), { author, text, createdAt: serverTimestamp() });
       form.querySelector('input[name="text"]').value = "";
     });
 
-    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderFeed(); });
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      searchClearBtn.classList.toggle("visible", Boolean(searchQuery));
+      renderFeed();
+    });
+    searchClearBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.remove("visible");
+      renderFeed();
+    });
+
     document.getElementById("sortLikesBtn").addEventListener("click", () => { sortMode = "likes"; renderFeed(); });
     document.getElementById("sortNewBtn").addEventListener("click", () => { sortMode = "new"; renderFeed(); });
     document.getElementById("filterUnwatchedBtn").addEventListener("click", () => { onlyUnwatched = !onlyUnwatched; renderFeed(); });
 
     onSnapshot(videosRef, (s) => { allVideos = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeSection === "videos") renderFeed(); });
     onSnapshot(postsRef, (s) => { allPosts = s.docs.map((d) => ({ id: d.id, ...d.data() })); if (activeSection === "posts") renderFeed(); });
-    onSnapshot(bansRef, (s) => { rawPunishments = s.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("modPanelCount").textContent = `Активных ограничений: ${rawPunishments.length}`; });
-    onSnapshot(logsRef, (s) => { modLogs = s.docs.map((d) => ({ id: d.id, ...d.data() })); document.getElementById("auditCount").textContent = `Записей: ${modLogs.length}`; });
+    onSnapshot(bansRef, (s) => { rawPunishments = s.docs.map((d) => ({ id: d.id, ...d.data() })); renderPunishments(); });
 
     const authModal = document.getElementById("authModal");
     document.getElementById("adminToggleBtn").addEventListener("click", async () => {
@@ -1561,18 +1617,22 @@
     document.getElementById("closeModalBtn").addEventListener("click", () => authModal.classList.remove("open"));
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const authMsg = document.getElementById("authMsg");
+      authMsg.textContent = "";
       try {
         await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value.trim(), document.getElementById("adminPass").value);
         authModal.classList.remove("open");
       } catch {
-        document.getElementById("authMsg").textContent = "Ошибка входа.";
+        authMsg.textContent = "Ошибка входа.";
+        authMsg.className = "msg error";
       }
     });
     onAuthStateChanged(auth, (u) => {
-      isLoggedIn = Boolean(u);
-      currentAdminEmail = u?.email || "";
+      isLoggedIn = Boolean(u && u.uid === ADMIN_UID);
+      currentAdminEmail = isLoggedIn ? (u.email || "") : "";
       document.body.classList.toggle("admin-mode", isLoggedIn);
       document.getElementById("adminToggleBtn").textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
+      subscribeAdminLogs();
       renderFeed();
     });
   </script>
