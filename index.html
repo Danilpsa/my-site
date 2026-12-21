@@ -1700,14 +1700,30 @@
       }
     });
 
+    function hasBlockedCommentLinkOrCode(rawText = "") {
+      const normalized = String(rawText)
+        .toLowerCase()
+        .replace(/[\u200b-\u200f\u2060\ufeff]/g, "")
+        .replace(/\s+/g, " ");
+
+      if (/(<\s*script|<\s*html|<\s*iframe|javascript:|on\w+\s*=)/i.test(normalized)) {
+        return true;
+      }
+      if (/(https?:\/\/|wss?:\/\/|ftp:\/\/|www\.)/i.test(normalized)) {
+        return true;
+      }
+      const compact = normalized.replace(/\s*([./:])\s*/g, "$1");
+      return /(discord\.gg|discord\.com\/invite|discordapp\.com\/invite|t\.me|telegram\.me|telegram\.dog|vk\.cc|bit\.ly|tinyurl\.com|clck\.ru|cutt\.ly|rb\.gy|is\.gd|youtu\.be|youtube\.com\/|steamcommunity\.com\/)/i.test(compact);
+    }
+
     feedEl.addEventListener("submit", async (e) => {
       const form = e.target.closest("[data-comment-form]");
       if (!form) return;
       e.preventDefault();
       const statusEl = document.querySelector(`[data-comment-status="${form.dataset.commentForm}"]`);
       const text = form.querySelector('input[name="text"]').value.trim();
-      if (!text || /(https?:\/\/|www\.|<script|<html)/i.test(text)) {
-        if (statusEl) { statusEl.textContent = "Ссылки и код в комментариях запрещены."; statusEl.className = "comment-status error"; }
+      if (!text || hasBlockedCommentLinkOrCode(text)) {
+        if (statusEl) { statusEl.textContent = "Ссылки, инвайты и код в комментариях запрещены."; statusEl.className = "comment-status error"; }
         return;
       }
       if (statusEl) statusEl.textContent = "";
