@@ -983,6 +983,13 @@
 
     const expandedPosts = new Set();
     const commentListeners = new Map();
+    const commentCounts = new Map();
+
+    function syncCommentCountBadge(key) {
+      const count = commentCounts.get(key) || 0;
+      const btn = document.querySelector(`[data-comments-count="${key}"]`);
+      if (btn) btn.textContent = `💬 Комментарии (${count})`;
+    }
 
     const videoLinkInput = document.getElementById("videoLink");
     const videoPreviewBox = document.getElementById("videoPreviewBox");
@@ -1448,9 +1455,14 @@
 
     function ensureCommentsSubscription(colName, itemId) {
       const key = `${colName}:${itemId}`;
-      if (commentListeners.has(key)) return;
+      if (commentListeners.has(key)) {
+        syncCommentCountBadge(key);
+        return;
+      }
       const unsub = onSnapshot(collection(db, colName, itemId, "comments"), (snap) => {
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        commentCounts.set(key, list.length);
+        syncCommentCountBadge(key);
         const listEl = document.querySelector(`[data-comments-list="${key}"]`);
         if (listEl) {
           listEl.innerHTML = list.length ? list.map((c) => `
@@ -1503,7 +1515,7 @@
                   <button class="mod-btn del-btn ${isLoggedIn ? "visible-btn" : ""}" data-del-collection="youtube_ideas" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_ideas:${item.id}" type="button">💬 Комментарии</button></div>
+              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_ideas:${item.id}" data-comments-count="youtube_ideas:${item.id}" type="button">💬 Комментарии (0)</button></div>
               <div class="comments-panel" data-comments-panel="youtube_ideas:${item.id}">
                 <div class="comments-list" data-comments-list="youtube_ideas:${item.id}"></div>
                 <form class="comment-form" data-comment-form="youtube_ideas:${item.id}" data-col="youtube_ideas" data-item-id="${item.id}">
@@ -1547,7 +1559,7 @@
                   <button class="mod-btn del-btn ${isLoggedIn ? "visible-btn" : ""}" data-del-collection="youtube_posts" data-del-id="${item.id}" type="button">Удалить</button>
                 </div>
               </div>
-              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_posts:${item.id}" type="button">💬 Комментарии</button></div>
+              <div class="entry-footer"><button class="leave-comment-btn" data-toggle-comments="youtube_posts:${item.id}" data-comments-count="youtube_posts:${item.id}" type="button">💬 Комментарии (0)</button></div>
               <div class="comments-panel" data-comments-panel="youtube_posts:${item.id}">
                 <div class="comments-list" data-comments-list="youtube_posts:${item.id}"></div>
                 <form class="comment-form" data-comment-form="youtube_posts:${item.id}" data-col="youtube_posts" data-item-id="${item.id}">
