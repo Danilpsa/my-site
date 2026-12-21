@@ -984,6 +984,41 @@
     const expandedPosts = new Set();
     const commentListeners = new Map();
 
+    const videoLinkInput = document.getElementById("videoLink");
+    const videoPreviewBox = document.getElementById("videoPreviewBox");
+    const videoPreviewImg = document.getElementById("videoPreviewImg");
+    const videoPreviewCaption = document.getElementById("videoPreviewCaption");
+
+    function updateVideoPreview() {
+      if (!videoLinkInput || !videoPreviewBox || !videoPreviewImg || !videoPreviewCaption) return;
+      const raw = videoLinkInput.value.trim();
+      if (!raw) {
+        videoPreviewBox.classList.remove("visible");
+        videoPreviewImg.removeAttribute("src");
+        videoPreviewCaption.textContent = "";
+        return;
+      }
+      const yt = parseYouTubeUrl(raw);
+      videoPreviewBox.classList.add("visible");
+      if (yt) {
+        videoPreviewImg.src = `https://img.youtube.com/vi/${yt.videoId}/hqdefault.jpg`;
+        videoPreviewImg.onerror = () => {
+          if (!videoPreviewImg.dataset.fb) {
+            videoPreviewImg.dataset.fb = "1";
+            videoPreviewImg.src = `https://img.youtube.com/vi/${yt.videoId}/mqdefault.jpg`;
+          } else {
+            videoPreviewImg.removeAttribute("src");
+          }
+        };
+        delete videoPreviewImg.dataset.fb;
+        videoPreviewCaption.textContent = `YouTube ID: ${yt.videoId}`;
+      } else {
+        delete videoPreviewImg.dataset.fb;
+        videoPreviewImg.removeAttribute("src");
+        videoPreviewCaption.textContent = "Ссылка не распознана как корректный HTTPS YouTube-URL";
+      }
+    }
+
     const feedEl = document.getElementById("feed");
     const postForm = document.getElementById("postForm");
     const videoForm = document.getElementById("videoForm");
@@ -1049,6 +1084,9 @@
       localStorage.setItem(RULES_COLLAPSED_KEY, rulesCollapsed ? "1" : "0");
       syncRules();
     });
+    videoLinkInput?.addEventListener("input", updateVideoPreview);
+    videoForm?.addEventListener("reset", () => setTimeout(updateVideoPreview, 0));
+
 
     function parseYouTubeUrl(url = "") {
       if (!url || /[@\\s<>"]/.test(url)) return null;
@@ -1258,6 +1296,26 @@
       localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
       applyCustomPrefs();
     });
+    document.getElementById("bgImageUrl").addEventListener("change", (e) => {
+      const val = e.target.value.trim();
+      const check = validateSafeHttpsUrl(val);
+      const m = document.getElementById("settingsMsg");
+      if (!val) {
+        customPrefs = { ...customPrefs, bgImageSrc: "", bgImageSourceType: "none" };
+        localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+        applyCustomPrefs();
+        return;
+      }
+      if (!check.ok) {
+        m.textContent = "Введите корректную HTTPS-ссылку на фон.";
+        m.className = "msg error";
+        return;
+      }
+      m.textContent = "";
+      customPrefs = { ...customPrefs, bgImageSrc: check.cleanUrl, bgImageSourceType: "url" };
+      localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
+      applyCustomPrefs();
+    });
     document.getElementById("bgDimRange").addEventListener("input", (e) => {
       customPrefs.bgDimPercent = Number(e.target.value);
       localStorage.setItem(CUSTOM_PREFS_KEY, JSON.stringify(customPrefs));
@@ -1418,7 +1476,7 @@
           return `
             <article class="entry-shell ${item.watched ? "watched-card" : ""}">
               <div class="video-top">
-                <div class="thumb-wrap">${yt ? `<img src="https://img.youtube.com/vi/${yt.videoId}/hqdefault.jpg" alt="" />` : `<div class="no-thumb">Нет превью</div>`}</div>
+                <div class="thumb-wrap">${yt ? `<img src="https://img.youtube.com/vi/${yt.videoId}/hqdefault.jpg" alt="" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://img.youtube.com/vi/${yt.videoId}/mqdefault.jpg';}else{this.closest('.thumb-wrap').innerHTML='<div class=\\'no-thumb\\'>Нет превью</div>';}" />` : `<div class="no-thumb">Нет превью</div>`}</div>
                 <div>
                   <div class="item-title">${escapeHtml(item.title)} ${item.watched ? `<span class="watched-badge">✓ Просмотрено</span>` : ""}</div>
                   ${item.desc ? `<div class="item-text">${escapeHtml(item.desc)}</div>` : ""}
