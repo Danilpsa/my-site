@@ -1001,12 +1001,14 @@
       const yt = parseYouTubeUrl(raw);
       videoPreviewBox.classList.add("visible");
       if (yt) {
+        videoPreviewImg.style.display = "block";
         videoPreviewImg.src = `https://img.youtube.com/vi/${yt.videoId}/hqdefault.jpg`;
         videoPreviewImg.onerror = () => {
           if (!videoPreviewImg.dataset.fb) {
             videoPreviewImg.dataset.fb = "1";
             videoPreviewImg.src = `https://img.youtube.com/vi/${yt.videoId}/mqdefault.jpg`;
           } else {
+            videoPreviewImg.style.display = "none";
             videoPreviewImg.removeAttribute("src");
           }
         };
@@ -1014,6 +1016,7 @@
         videoPreviewCaption.textContent = `YouTube ID: ${yt.videoId}`;
       } else {
         delete videoPreviewImg.dataset.fb;
+        videoPreviewImg.style.display = "none";
         videoPreviewImg.removeAttribute("src");
         videoPreviewCaption.textContent = "Ссылка не распознана как корректный HTTPS YouTube-URL";
       }
@@ -1089,18 +1092,29 @@
 
 
     function parseYouTubeUrl(url = "") {
-      if (!url || /[@\\s<>"]/.test(url)) return null;
+      const raw = String(url || "").trim();
+      if (!raw || /[@\s<>"]/.test(raw)) return null;
       try {
-        const u = new URL(url.trim());
+        const u = new URL(raw);
         if (u.protocol !== "https:") return null;
+        const host = u.hostname.replace(/^(www\.|m\.)/, "");
         let id = "";
-        if (u.hostname === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] || "";
-        else if (["youtube.com", "www.youtube.com", "m.youtube.com"].includes(u.hostname)) {
-          if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
-          else id = (u.pathname.match(/^\/(shorts|embed|live)\/([A-Za-z0-9_-]{11})$/) || [])[2] || "";
+        if (host === "youtu.be") {
+          id = u.pathname.split("/").filter(Boolean)[0] || "";
+        } else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+          if (u.pathname === "/watch") {
+            id = u.searchParams.get("v") || "";
+          } else {
+            const m = u.pathname.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{11})(?:\/|$)/);
+            id = m ? m[2] : "";
+          }
         }
-        return /^[A-Za-z0-9_-]{11}$/.test(id) ? { videoId: id, cleanUrl: u.toString() } : null;
-      } catch { return null; }
+        return /^[A-Za-z0-9_-]{11}$/.test(id)
+          ? { videoId: id, cleanUrl: `https://www.youtube.com/watch?v=${id}` }
+          : null;
+      } catch {
+        return null;
+      }
     }
 
     function validateSafeHttpsUrl(url = "") {
