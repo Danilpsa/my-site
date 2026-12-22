@@ -900,11 +900,12 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, increment, serverTimestamp
+      getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
     const ADMIN_UID = "8kqylFkRyMUXdWDQiCLaBKw61hd2";
 
@@ -927,6 +928,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
     const auth = getAuth(app);
+    const functions = getFunctions(app);
+    const toggleLikeOnServer = httpsCallable(functions, "toggleLike");
 
     const videosRef = collection(db, "youtube_ideas");
     const postsRef = collection(db, "youtube_posts");
@@ -973,6 +976,26 @@
     let modLogs = [];
     let isLoggedIn = false;
     let currentAdminEmail = "";
+    let anonymousSignInPending = false;
+
+    async function ensureAuthenticatedUser() {
+      if (auth.currentUser) return auth.currentUser;
+      if (anonymousSignInPending) {
+        await new Promise((resolve, reject) => {
+          const stop = onAuthStateChanged(auth, (user) => {
+            if (user) { stop(); resolve(user); }
+          }, (error) => { stop(); reject(error); });
+        });
+        return auth.currentUser;
+      }
+      anonymousSignInPending = true;
+      try {
+        const result = await signInAnonymously(auth);
+        return result.user;
+      } finally {
+        anonymousSignInPending = false;
+      }
+    }
     let logsUnsub = null;
 
     let uploadedPhotoDataUrl = "";
@@ -1589,7 +1612,8 @@
       const author = document.getElementById("videoAuthor").value.trim() || "Аноним";
       const title = document.getElementById("videoTitle").value.trim();
       const desc = document.getElementById("videoDesc").value.trim();
-      await addDoc(videosRef, { author, authorClientId: clientId, isAdminAuthor: isLoggedIn, title, link: yt.cleanUrl, desc, likes: 0, watched: false, createdAt: serverTimestamp() });
+      const user = await ensureAuthenticatedUser();
+      await addDoc(videosRef, { author, authorUid: user.uid, authorClientId: clientId, isAdminAuthor: isLoggedIn, title, link: yt.cleanUrl, desc, likes: 0, watched: false, createdAt: serverTimestamp() });
       videoForm.reset(); videoForm.classList.remove("open");
       msgEl.textContent = "Видео отправлено!";
       msgEl.className = "msg ok";
@@ -1615,8 +1639,9 @@
       const photoFinal = uploadedPhotoDataUrl || photoCheck.cleanUrl;
       const linkFinal = linkCheck.cleanUrl;
 
+      const user = await ensureAuthenticatedUser();
       const refDoc = await addDoc(postsRef, {
-        author, authorClientId: clientId, isAdminAuthor: isLoggedIn,
+        author, authorUid: user.uid, authorClientId: clientId, isAdminAuthor: isLoggedIn,
         title, text, photoUrl: photoFinal, link: linkFinal,
         videoDurationSec: uploadedVideoFile ? Math.round(uploadedVideoDurationSec) : 0,
         likes: 0, createdAt: serverTimestamp()
@@ -1645,11 +1670,19 @@
       const like = e.target.closest("[data-like-id]");
       if (like) {
         const id = like.dataset.likeId, col = like.dataset.likeCollection;
-        const key = col === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
-        const arr = JSON.parse(localStorage.getItem(key) || "[]");
-        const exists = arr.includes(id);
-        localStorage.setItem(key, JSON.stringify(exists ? arr.filter((x) => x !== id) : [...arr, id]));
-        await updateDoc(doc(db, col, id), { likes: increment(exists ? -1 : 1) });
+        try {
+          await ensureAuthenticatedUser();
+          const result = await toggleLikeOnServer({ collectionName: col, itemId: id });
+          const key = col === "youtube_posts" ? LIKED_POSTS_KEY : LIKED_VIDEOS_KEY;
+          const arr = JSON.parse(localStorage.getItem(key) || "[]");
+          const next = result.data.liked
+            ? (arr.includes(id) ? arr : [...arr, id])
+            : arr.filter((x) => x !== id);
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch (error) {
+          console.error("Не удалось изменить лайк:", error);
+          alert("Не удалось поставить лайк. Попробуйте ещё раз.");
+        }
         return;
       }
       const watch = e.target.closest("[data-toggle-watched]");
@@ -1728,8 +1761,14 @@
       }
       if (statusEl) statusEl.textContent = "";
       const author = form.querySelector('input[name="author"]').value.trim() || "Аноним";
-      await addDoc(collection(db, form.dataset.col, form.dataset.itemId, "comments"), { author, text, createdAt: serverTimestamp() });
-      form.querySelector('input[name="text"]').value = "";
+      try {
+        const user = await ensureAuthenticatedUser();
+        await addDoc(collection(db, form.dataset.col, form.dataset.itemId, "comments"), { author, authorUid: user.uid, text, createdAt: serverTimestamp() });
+        form.querySelector('input[name="text"]').value = "";
+      } catch (error) {
+        console.error("comment create error:", error);
+        if (statusEl) { statusEl.textContent = "Не удалось отправить комментарий. Попробуйте позже."; statusEl.className = "comment-status error"; }
+      }
     });
 
     const searchInput = document.getElementById("searchInput");
@@ -1772,8 +1811,13 @@
         authMsg.className = "msg error";
       }
     });
-    onAuthStateChanged(auth, (u) => {
-      isLoggedIn = Boolean(u && u.uid === ADMIN_UID);
+    onAuthStateChanged(auth, async (u) => {
+      if (!u) {
+        try { await ensureAuthenticatedUser(); }
+        catch (error) { console.error("Anonymous authentication failed:", error); }
+        return;
+      }
+      isLoggedIn = Boolean(u.uid === ADMIN_UID);
       currentAdminEmail = isLoggedIn ? (u.email || "") : "";
       document.body.classList.toggle("admin-mode", isLoggedIn);
       document.getElementById("adminToggleBtn").textContent = isLoggedIn ? "Выйти из админки" : "Вход для админа";
